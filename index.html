@@ -1,0 +1,3740 @@
+<!DOCTYPE html>
+<html lang="ko" data-wide>
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<title>리센느(RESCENE) 일정·이벤트 모음</title>
+<meta name="description" content="리센느(RESCENE) 일정, 이벤트, 투표 마감을 한곳에 모은 비공식 팬 페이지. 오늘 챙길 것부터 참여 가능한 투표까지 30분마다 업데이트됩니다.">
+<meta property="og:type" content="website">
+<meta property="og:title" content="리센느(RESCENE) 일정·이벤트 모음">
+<meta property="og:description" content="오늘 챙길 것, 투표 마감, 다가오는 일정까지 한눈에. 리마인을 위한 일정 모음 페이지.">
+<meta property="og:url" content="https://yoon-remine.github.io/rescene-board/">
+<meta property="og:image" content="https://yoon-remine.github.io/rescene-board/og.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="canonical" href="https://yoon-remine.github.io/rescene-board/">
+<link rel="icon" href="favicon.ico" sizes="any">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<meta name="google-site-verification" content="SeDRwDw0tI77cTl6LwuiZWoVKeCraPP96RQKgOcH8JY" />
+<meta name="naver-site-verification" content="d8a547b217def6b81cc9de6d7966c6c1652a9109" />
+<style>
+  :root {
+    --bg: #faf7fc;
+    --bg-card: #ffffff;
+    --bg-soft: #f3ecf9;
+    --hero: linear-gradient(135deg, #2d1b4e 0%, #522d80 55%, #7b43a8 100%);
+    --text: #1f162b;
+    --text-sub: #6b5b7b;
+    --text-muted: #9889a8;
+    --border: #e8dff2;
+    --accent: #7c3aed;
+    --accent-soft: #ede9fe;
+    --accent-text: #5b21b6;
+    --pink: #db2777;
+    --pink-soft: #fce7f3;
+    --green: #059669;
+    --green-soft: #d1fae5;
+    --amber: #d97706;
+    --amber-soft: #fef3c7;
+    --blue: #2563eb;
+    --blue-soft: #dbeafe;
+    --gray: #64748b;
+    --gray-soft: #f1f5f9;
+    --shadow: 0 4px 18px rgba(45, 27, 78, 0.06);
+    --radius: 18px;
+  }
+
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --bg: #130e1c;
+      --bg-card: #1d152a;
+      --bg-soft: #281e39;
+      --hero: linear-gradient(135deg, #24143f 0%, #3f2268 60%, #5b2f87 100%);
+      --text: #f5effb;
+      --text-sub: #c2b3d4;
+      --text-muted: #8b7b9e;
+      --border: #332647;
+      --accent: #a78bfa;
+      --accent-soft: rgba(167, 139, 250, 0.16);
+      --accent-text: #ddd6fe;
+      --pink: #f472b6;
+      --pink-soft: rgba(244, 114, 182, 0.15);
+      --green: #34d399;
+      --green-soft: rgba(52, 211, 153, 0.15);
+      --amber: #fbbf24;
+      --amber-soft: rgba(251, 191, 36, 0.15);
+      --blue: #60a5fa;
+      --blue-soft: rgba(96, 165, 250, 0.15);
+      --gray: #94a3b8;
+      --gray-soft: rgba(148, 163, 184, 0.15);
+      --shadow: 0 6px 22px rgba(0, 0, 0, 0.35);
+    }
+  }
+
+  * {
+    box-sizing: border-box;
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  html, body {
+    margin: 0;
+    padding: 0;
+    background: var(--bg);
+    color: var(--text);
+    font-family: 'Pretendard', -apple-system, BlinkMacSystemFont, sans-serif;
+    line-height: 1.48;
+    /* 한글 단어 음절 단위 끊김 방지 */
+    word-break: keep-all;
+    overflow-wrap: break-word;
+  }
+
+  /* 가로 넘침은 html에서만 잘라 사이드바 sticky가 동작하도록 둔다 */
+  html { overflow-x: hidden; }
+
+  .wrap {
+    max-width: 980px;
+    margin: 0 auto;
+    padding: 16px 16px calc(32px + env(safe-area-inset-bottom));
+  }
+
+  /* Hero */
+  .hero {
+    position: relative;
+    background: var(--hero);
+    color: #fff;
+    border-radius: 22px;
+    padding: 22px 20px 18px;
+    box-shadow: 0 12px 30px rgba(45, 27, 78, 0.22);
+    overflow: hidden;
+    margin-bottom: 16px;
+  }
+
+  .hero::after {
+    content: "";
+    position: absolute;
+    top: -45px;
+    right: -35px;
+    width: 170px;
+    height: 170px;
+    border-radius: 50%;
+    background: radial-gradient(circle, rgba(244, 114, 182, 0.3) 0%, transparent 70%);
+    pointer-events: none;
+  }
+
+  .hero-top {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    gap: 12px;
+  }
+
+  .hero-kicker {
+    font-size: 11px;
+    letter-spacing: 0.08em;
+    color: #e9d5ff;
+    font-weight: 700;
+    margin-bottom: 4px;
+  }
+
+  .hero-title {
+    font-family: 'Hahmlet', 'Pretendard', serif;
+    font-size: 21px;
+    font-weight: 700;
+    margin: 0;
+    line-height: 1.25;
+  }
+
+  .hero-sub {
+    font-size: 12px;
+    color: #e9d5ff;
+    margin-top: 6px;
+  }
+
+  /* 묶어서 줄바꿈할 구간 (날짜·공연명·지역 문구) */
+  .nb {
+    white-space: nowrap;
+  }
+
+  .hero-src {
+    margin-top: 8px;
+    font-size: 11.5px;
+    color: #ddd6fe;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 6px;
+  }
+
+  .hero-src a {
+    color: #fff;
+    text-decoration: underline;
+    text-underline-offset: 2px;
+  }
+
+  .last-checked {
+    margin-top: 8px;
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    font-size: 11.5px;
+    font-weight: 600;
+    color: #f3e8ff;
+    background: rgba(15, 23, 42, 0.22);
+    border: 1px solid rgba(255, 255, 255, 0.2);
+    border-radius: 999px;
+    padding: 4px 10px;
+  }
+
+  .pulse-dot {
+    width: 7px;
+    height: 7px;
+    border-radius: 50%;
+    background: #4ade80;
+    box-shadow: 0 0 0 2px rgba(74, 222, 128, 0.28);
+    flex-shrink: 0;
+  }
+
+  .creator-bar {
+    margin-top: 10px;
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 4px;
+    background: rgba(255, 255, 255, 0.12);
+    border: 1px solid rgba(255, 255, 255, 0.22);
+    border-radius: 10px;
+    padding: 7px 11px;
+    font-size: 11.5px;
+    color: #f3e8ff;
+    width: fit-content;
+    max-width: 100%;
+  }
+
+  .creator-label {
+    font-weight: 700;
+    font-size: 11px;
+    color: #e9d5ff;
+  }
+
+  .creator-accounts {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 4px 12px;
+  }
+
+  .creator-group {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    white-space: nowrap;
+  }
+
+  .creator-link {
+    color: #fff;
+    text-decoration: underline;
+    text-underline-offset: 2px;
+    font-weight: 600;
+    overflow-wrap: anywhere;
+  }
+
+  .creator-link:hover {
+    opacity: 0.85;
+  }
+
+  .dday-pill {
+    flex-shrink: 0;
+    background: rgba(255, 255, 255, 0.16);
+    border: 1px solid rgba(255, 255, 255, 0.25);
+    border-radius: 14px;
+    padding: 8px 12px;
+    text-align: center;
+  }
+
+  .dday-num {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 19px;
+    font-weight: 700;
+    line-height: 1.1;
+  }
+
+  .dday-label {
+    font-size: 10px;
+    color: #e9d5ff;
+    margin-top: 2px;
+  }
+
+  .hero-stats {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 8px;
+    margin-top: 14px;
+    padding-top: 14px;
+    border-top: 1px dashed rgba(255, 255, 255, 0.25);
+  }
+
+  .stat-box {
+    background: rgba(255, 255, 255, 0.1);
+    border-radius: 12px;
+    padding: 8px 10px;
+    text-align: center;
+  }
+
+  .stat-val {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 16px;
+    font-weight: 700;
+  }
+
+  .stat-lbl {
+    font-size: 11px;
+    color: #ddd6fe;
+  }
+
+  /* 상단 배너 통계 카드 → 해당 탭으로 이동 (v1.6.40) */
+  .stat-box[data-goto] {
+    cursor: pointer;
+    box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0);
+    transition: background 0.18s ease, box-shadow 0.18s ease, transform 0.12s ease;
+    -webkit-tap-highlight-color: transparent;
+    -webkit-user-select: none;
+    user-select: none;
+  }
+
+  @media (hover: hover) {
+    .stat-box[data-goto]:hover {
+      background: rgba(255, 255, 255, 0.18);
+      box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.4);
+    }
+  }
+
+  .stat-box[data-goto]:active {
+    background: rgba(255, 255, 255, 0.26);
+    box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.55);
+    transform: translateY(1px);
+  }
+
+  .stat-box[data-goto]:focus-visible {
+    outline: 2px solid rgba(255, 255, 255, 0.85);
+    outline-offset: 2px;
+  }
+
+  /* Today Box */
+  .today-box {
+    background: linear-gradient(135deg, #fff7ed 0%, #fffbeb 100%);
+    border: 1.5px solid #fed7aa;
+    border-radius: 16px;
+    padding: 14px 16px;
+    margin-bottom: 14px;
+    box-shadow: 0 2px 10px rgba(234, 88, 12, 0.06);
+  }
+
+  .today-head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 10px;
+  }
+
+  .today-title {
+    font-size: 14px;
+    font-weight: 800;
+    color: #9a3412;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+  }
+
+  .today-date {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 11px;
+    font-weight: 700;
+    color: #c2410c;
+    background: #ffedd5;
+    padding: 2px 8px;
+    border-radius: 999px;
+  }
+
+  .today-list {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 8px;
+  }
+
+  .today-item {
+    background: #fff;
+    border: 1px solid #fed7aa;
+    border-radius: 10px;
+    padding: 10px 12px;
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+  }
+
+  .today-tag {
+    display: inline-block;
+    width: fit-content;
+    font-size: 10.5px;
+    font-weight: 700;
+    padding: 2px 7px;
+    border-radius: 999px;
+    background: #fff1f2;
+    color: #be123c;
+  }
+
+  .today-tag.live {
+    background: #fef2f2;
+    color: #dc2626;
+  }
+
+  .today-tag.vote {
+    background: var(--accent-soft);
+    color: var(--accent-text);
+  }
+
+  .today-name {
+    font-size: 13px;
+    font-weight: 700;
+    color: var(--text);
+  }
+
+  .today-sub {
+    font-size: 12px;
+    color: var(--text-sub);
+  }
+
+  /* v1.6.41 · 오늘 챙길 것 → 실제 투표·참여 페이지 바로가기 */
+  .today-item.today-link {
+    color: inherit;
+    text-decoration: none;
+    cursor: pointer;
+    transition: border-color 0.15s ease, background 0.15s ease, transform 0.12s ease;
+  }
+
+  .today-item.today-link:active {
+    transform: translateY(1px);
+  }
+
+  .today-item.today-link:focus-visible {
+    outline: 2px solid #ea580c;
+    outline-offset: 2px;
+  }
+
+  @media (hover: hover) {
+    .today-item.today-link:hover {
+      border-color: #fdba74;
+      background: #fffaf3;
+      box-shadow: 0 2px 8px rgba(234, 88, 12, 0.1);
+    }
+  }
+
+  .today-go {
+    align-self: flex-end;
+    margin-top: 2px;
+    display: inline-flex;
+    align-items: center;
+    gap: 3px;
+    font-size: 10.5px;
+    font-weight: 800;
+    line-height: 1.3;
+    padding: 3px 9px;
+    border-radius: 999px;
+    background: #ffedd5;
+    border: 1px solid #fed7aa;
+    color: #c2410c;
+    white-space: nowrap;
+    transition: background 0.15s ease, border-color 0.15s ease;
+  }
+
+  .today-item.today-link:active .today-go,
+  .today-item.today-link:focus-visible .today-go {
+    background: #fed7aa;
+    border-color: #fdba74;
+  }
+
+  .today-links {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 4px;
+    margin-top: 3px;
+  }
+
+  .today-chip {
+    display: inline-flex;
+    align-items: center;
+    gap: 2px;
+    font-size: 10.5px;
+    font-weight: 800;
+    line-height: 1.3;
+    padding: 3px 9px;
+    border-radius: 999px;
+    background: #ffedd5;
+    border: 1px solid #fed7aa;
+    color: #c2410c;
+    text-decoration: none;
+    white-space: nowrap;
+    transition: background 0.15s ease, border-color 0.15s ease;
+  }
+
+  .today-chip:active {
+    background: #fed7aa;
+    border-color: #fdba74;
+  }
+
+  .today-chip:focus-visible {
+    outline: 2px solid #ea580c;
+    outline-offset: 2px;
+  }
+
+  @media (hover: hover) {
+    .today-chip:hover {
+      background: #fed7aa;
+      border-color: #fdba74;
+    }
+  }
+
+  .today-item.is-past .today-go,
+  .today-item.is-past .today-chip {
+    background: #e2e8f0;
+    border-color: #cbd5e1;
+    color: #64748b;
+  }
+
+  @media (max-width: 640px) {
+    .today-list { grid-template-columns: 1fr; }
+  }
+
+  /* Tabs */
+  .tabs-bar {
+    display: flex;
+    gap: 8px;
+    margin-bottom: 16px;
+    background: var(--bg-soft);
+    padding: 5px;
+    border-radius: 14px;
+  }
+
+  .tab-btn {
+    flex: 1;
+    border: 0;
+    background: transparent;
+    color: var(--text-sub);
+    font-family: inherit;
+    font-size: 13px;
+    font-weight: 600;
+    padding: 9px 6px;
+    border-radius: 10px;
+    cursor: pointer;
+    transition: background 0.15s ease, color 0.15s ease;
+  }
+
+  .tab-btn.active {
+    background: var(--bg-card);
+    color: var(--accent-text);
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.06);
+  }
+
+  .panel { display: none; }
+  .panel.active { display: block; }
+
+  .card {
+    background: var(--bg-card);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 16px;
+    box-shadow: var(--shadow);
+    margin-bottom: 14px;
+  }
+
+  .card-head {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 8px;
+    margin-bottom: 12px;
+  }
+
+  .card-title {
+    font-size: 16px;
+    font-weight: 700;
+    margin: 0;
+  }
+
+  .pill {
+    font-size: 11px;
+    font-weight: 700;
+    padding: 3px 9px;
+    border-radius: 999px;
+    background: var(--accent-soft);
+    color: var(--accent-text);
+    white-space: nowrap;
+  }
+
+  .pill.pink { background: var(--pink-soft); color: var(--pink); }
+  .pill.amber { background: var(--amber-soft); color: var(--amber); }
+  .pill.green { background: var(--green-soft); color: var(--green); }
+
+  /* Source row & badges */
+  .src-row {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 6px;
+    margin-top: 8px;
+    padding-top: 8px;
+    border-top: 1px dashed var(--border);
+    font-size: 11.5px;
+    color: var(--text-muted);
+  }
+
+  .src-badge {
+    font-size: 10.5px;
+    font-weight: 700;
+    padding: 2px 7px;
+    border-radius: 6px;
+    letter-spacing: -0.01em;
+  }
+
+  .src-badge.official { background: var(--green-soft); color: var(--green); }
+  .src-badge.mall { background: var(--accent-soft); color: var(--accent-text); }
+  .src-badge.press { background: var(--blue-soft); color: var(--blue); }
+  .src-badge.unverified { background: var(--gray-soft); color: var(--gray); }
+  .src-badge.anniv { background: var(--pink-soft); color: var(--pink); }
+
+  .src-link {
+    font-size: 11.5px;
+    font-weight: 600;
+    color: var(--accent);
+    text-decoration: none;
+    overflow-wrap: anywhere;
+  }
+
+  .src-link:hover { text-decoration: underline; }
+
+  /* Event items */
+  .ev-grid {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 10px;
+  }
+
+  @media (min-width: 720px) {
+    .ev-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  }
+
+  .ev-item {
+    padding: 13px;
+    border-radius: 14px;
+    background: var(--bg);
+    border: 1px solid var(--border);
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+  }
+
+  .ev-item.urgent {
+    border-color: var(--pink);
+  }
+
+  .ev-top {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    gap: 8px;
+    margin-bottom: 5px;
+  }
+
+  .ev-name {
+    font-size: 14px;
+    font-weight: 700;
+  }
+
+  .ev-due {
+    flex-shrink: 0;
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 11px;
+    font-weight: 700;
+    padding: 2px 7px;
+    border-radius: 6px;
+    background: var(--pink-soft);
+    color: var(--pink);
+  }
+
+  .ev-due.normal {
+    background: var(--amber-soft);
+    color: var(--amber);
+  }
+
+  .ev-desc {
+    font-size: 12.5px;
+    color: var(--text-sub);
+  }
+
+  .ev-period {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 11px;
+    font-weight: 600;
+    color: var(--accent-text);
+    margin-bottom: 5px;
+  }
+
+  /* Filter Bar & FCFS Badge */
+  .filter-bar {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+    margin-bottom: 12px;
+  }
+
+  .filter-btn {
+    border: 1px solid var(--border);
+    background: var(--bg);
+    color: var(--text-sub);
+    font-family: inherit;
+    font-size: 12px;
+    font-weight: 600;
+    padding: 6px 12px;
+    border-radius: 999px;
+    cursor: pointer;
+    transition: all 0.15s ease;
+  }
+
+  .filter-btn.active {
+    background: var(--accent-soft);
+    border-color: var(--accent);
+    color: var(--accent-text);
+  }
+
+  .filter-btn.fcfs.active {
+    background: #fef2f2;
+    border-color: #f87171;
+    color: #dc2626;
+  }
+
+  .fcfs-badge {
+    display: inline-block;
+    font-size: 10.5px;
+    font-weight: 700;
+    padding: 2px 6px;
+    border-radius: 6px;
+    background: #fef2f2;
+    color: #dc2626;
+    border: 1px solid #fecaca;
+    margin-left: 5px;
+    vertical-align: middle;
+  }
+
+  .ev-meta-chip {
+    display: inline-flex;
+    align-items: center;
+    font-size: 11px;
+    font-weight: 600;
+    padding: 2px 8px;
+    border-radius: 999px;
+    background: var(--bg-soft);
+    color: var(--text-sub);
+    margin: 2px 0 5px;
+  }
+
+  .ev-meta-chip.vote {
+    background: var(--accent-soft);
+    color: var(--accent-text);
+  }
+
+  .is-hidden {
+    display: none !important;
+  }
+
+  /* Timeline */
+  .timeline {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+  }
+
+  .tl-year-divider {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin: 14px 0 2px;
+  }
+
+  .tl-year-divider:first-child {
+    margin-top: 2px;
+  }
+
+  .tl-year-badge {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 13px;
+    font-weight: 800;
+    color: #fff;
+    background: var(--accent);
+    padding: 4px 12px;
+    border-radius: 999px;
+    letter-spacing: 0.02em;
+    flex-shrink: 0;
+  }
+
+  .tl-year-line {
+    flex: 1;
+    height: 1.5px;
+    background: var(--accent-soft);
+    border-radius: 999px;
+  }
+
+  .tl-month-divider {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    margin: 6px 0 0;
+    padding-left: 2px;
+  }
+
+  .tl-month-label {
+    font-size: 12.5px;
+    font-weight: 700;
+    color: var(--accent-text);
+    background: var(--accent-soft);
+    padding: 2px 10px;
+    border-radius: 8px;
+    flex-shrink: 0;
+  }
+
+  .tl-month-line {
+    flex: 1;
+    height: 1px;
+    background: var(--border);
+  }
+
+  .tl-item {
+    display: flex;
+    gap: 12px;
+    padding: 12px;
+    border-radius: 14px;
+    background: var(--bg);
+    border: 1px solid var(--border);
+  }
+
+  .tl-item.today {
+    border-color: var(--accent);
+    background: var(--accent-soft);
+  }
+
+  .tl-item.anniversary {
+    border: 1.5px solid rgba(219, 39, 119, 0.78);
+    background: linear-gradient(135deg, rgba(252, 231, 243, 0.55) 0%, rgba(250, 247, 252, 0.9) 100%);
+  }
+
+  .tl-item.anniversary .tl-date {
+    border-color: rgba(219, 39, 119, 0.55);
+    background: var(--pink-soft);
+  }
+
+  .tl-item.anniversary .tl-day {
+    color: var(--pink);
+  }
+
+  @media (prefers-color-scheme: dark) {
+    .tl-item.anniversary {
+      border-color: rgba(244, 114, 182, 0.78);
+      background: linear-gradient(135deg, rgba(244, 114, 182, 0.14) 0%, rgba(29, 21, 42, 0.9) 100%);
+    }
+  }
+
+  .tl-date {
+    flex-shrink: 0;
+    width: 64px;
+    text-align: center;
+    padding: 6px 4px;
+    border-radius: 10px;
+    background: var(--bg-card);
+    border: 1px solid var(--border);
+    align-self: flex-start;
+  }
+
+  .tl-day {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 13px;
+    font-weight: 700;
+    color: var(--accent-text);
+  }
+
+  .tl-time {
+    font-size: 11px;
+    color: var(--text-muted);
+    margin-top: 1px;
+  }
+
+  .tl-info { flex: 1; min-width: 0; }
+
+  .tl-title {
+    font-size: 14px;
+    font-weight: 700;
+    margin-bottom: 3px;
+  }
+
+  .tl-desc {
+    font-size: 12.5px;
+    color: var(--text-sub);
+  }
+
+  /* 보기 전환 (목록형 / 달력형) */
+  .view-toggle {
+    display: inline-flex;
+    gap: 4px;
+    background: var(--bg-soft);
+    padding: 4px;
+    border-radius: 999px;
+    margin: 0 0 12px;
+    max-width: 100%;
+  }
+
+  .view-btn {
+    border: 0;
+    background: transparent;
+    color: var(--text-sub);
+    font-family: inherit;
+    font-size: 12.5px;
+    font-weight: 700;
+    padding: 7px 14px;
+    border-radius: 999px;
+    cursor: pointer;
+    white-space: nowrap;
+    transition: background 0.15s ease, color 0.15s ease;
+  }
+
+  .view-btn.active {
+    background: var(--bg-card);
+    color: var(--accent-text);
+    box-shadow: 0 2px 8px rgba(45, 27, 78, 0.1);
+  }
+
+  /* 달력형 보기 */
+  .cal-view {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+  }
+
+  .cal-toolbar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    flex-wrap: wrap;
+  }
+
+  .cal-nav {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+  }
+
+  .cal-nav-btn {
+    width: 30px;
+    height: 30px;
+    flex: 0 0 auto;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border: 1px solid var(--border);
+    border-radius: 9px;
+    background: var(--bg-card);
+    color: var(--accent-text);
+    font-family: inherit;
+    font-size: 11px;
+    font-weight: 700;
+    cursor: pointer;
+    -webkit-appearance: none;
+    appearance: none;
+  }
+
+  .cal-nav-btn:disabled { opacity: 0.32; cursor: default; }
+
+  .cal-title {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 14.5px;
+    font-weight: 800;
+    color: var(--text);
+    min-width: 96px;
+    text-align: center;
+  }
+
+  .cal-today-btn {
+    border: 1px solid var(--accent);
+    background: var(--accent-soft);
+    color: var(--accent-text);
+    font-family: inherit;
+    font-size: 11.5px;
+    font-weight: 700;
+    padding: 6px 12px;
+    border-radius: 999px;
+    cursor: pointer;
+    white-space: nowrap;
+  }
+
+  .cal-filters {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 5px;
+    padding-bottom: 2px;
+  }
+
+  .cal-filters::-webkit-scrollbar { display: none; }
+
+  .cal-filter {
+    flex: 0 0 auto;
+    display: inline-flex;
+    align-items: center;
+    border: 1px solid var(--border);
+    background: var(--bg);
+    color: var(--text-sub);
+    font-family: inherit;
+    font-size: 11.5px;
+    font-weight: 700;
+    padding: 5px 10px;
+    border-radius: 999px;
+    cursor: pointer;
+    white-space: nowrap;
+  }
+
+  .cal-filter.active {
+    border-color: var(--accent);
+    background: var(--accent-soft);
+    color: var(--accent-text);
+  }
+
+  .cal-filter[data-cat="air"].active { border-color: var(--blue); background: var(--blue-soft); color: var(--blue); }
+  .cal-filter[data-cat="show"].active { border-color: var(--amber); background: var(--amber-soft); color: var(--amber); }
+  .cal-filter[data-cat="fansign"].active { border-color: var(--green); background: var(--green-soft); color: var(--green); }
+  .cal-filter[data-cat="anniv"].active { border-color: var(--pink); background: var(--pink-soft); color: var(--pink); }
+  .cal-filter[data-cat="etc"].active { border-color: var(--gray); background: var(--gray-soft); color: var(--gray); }
+
+  .cal-dot {
+    display: inline-block;
+    width: 6px;
+    height: 6px;
+    border-radius: 50%;
+    margin-right: 4px;
+    flex: 0 0 auto;
+  }
+
+  .cal-dot.air { background: var(--blue); }
+  .cal-dot.show { background: var(--amber); }
+  .cal-dot.fansign { background: var(--green); }
+  .cal-dot.anniv { background: var(--pink); }
+  .cal-dot.etc { background: var(--gray); }
+
+  .cal-week-head {
+    display: grid;
+    grid-template-columns: repeat(7, minmax(0, 1fr));
+    gap: 4px;
+    padding: 0 1px;
+  }
+
+  .cal-week-head span {
+    text-align: center;
+    font-size: 11px;
+    font-weight: 700;
+    color: var(--text-muted);
+  }
+
+  .cal-week-head span.sun { color: var(--pink); }
+  .cal-week-head span.sat { color: var(--blue); }
+
+  .cal-grid {
+    display: grid;
+    grid-template-columns: repeat(7, minmax(0, 1fr));
+    gap: 4px;
+  }
+
+  .cal-cell {
+    min-width: 0;
+    min-height: 68px;
+    padding: 4px 3px;
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+    overflow: hidden;
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    background: var(--bg-soft);
+    color: var(--text);
+    font-family: inherit;
+    text-align: left;
+    cursor: pointer;
+    -webkit-appearance: none;
+    appearance: none;
+    transition: border-color 0.15s ease, background 0.15s ease;
+  }
+
+  .cal-cell:focus-visible {
+    outline: 2px solid var(--accent);
+    outline-offset: 1px;
+  }
+
+  .cal-cell.is-blank {
+    background: transparent;
+    border-color: transparent;
+    cursor: default;
+  }
+
+  .cal-cell.has-event { background: var(--bg-card); }
+
+  .cal-cell.is-selected {
+    border-color: var(--accent);
+    background: var(--accent-soft);
+  }
+
+  .cal-daynum {
+    flex: 0 0 auto;
+    width: 20px;
+    height: 20px;
+    line-height: 20px;
+    border-radius: 50%;
+    text-align: center;
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 11px;
+    font-weight: 700;
+    color: var(--text-sub);
+  }
+
+  .cal-cell.is-sun .cal-daynum { color: var(--pink); }
+  .cal-cell.is-sat .cal-daynum { color: var(--blue); }
+
+  .cal-cell.is-today .cal-daynum {
+    background: #7c3aed;
+    color: #fff;
+  }
+
+  .cal-chip {
+    min-width: 0;
+    max-width: 100%;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+    font-size: 9.5px;
+    font-weight: 700;
+    line-height: 1.4;
+    padding: 1px 4px;
+    border-radius: 5px;
+  }
+
+  .cal-chip.cat-air { background: var(--blue-soft); color: var(--blue); }
+  .cal-chip.cat-show { background: var(--amber-soft); color: var(--amber); }
+  .cal-chip.cat-fansign { background: var(--green-soft); color: var(--green); }
+  .cal-chip.cat-anniv { background: var(--pink-soft); color: var(--pink); }
+  .cal-chip.cat-etc { background: var(--gray-soft); color: var(--gray); }
+
+  .cal-more {
+    font-size: 9.5px;
+    font-weight: 700;
+    color: var(--text-muted);
+    padding-left: 3px;
+  }
+
+  .cal-month-note {
+    font-size: 12px;
+    color: var(--text-muted);
+    text-align: center;
+    padding: 6px 0;
+  }
+
+  .cal-detail {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    border-top: 1px dashed var(--border);
+    padding-top: 10px;
+  }
+
+  .cal-detail-head {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 8px;
+    flex-wrap: wrap;
+  }
+
+  .cal-detail-date { font-size: 13px; font-weight: 800; color: var(--accent-text); }
+  .cal-detail-count { font-size: 11px; font-weight: 600; color: var(--text-muted); }
+
+  .cal-detail-card {
+    padding: 11px 12px;
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    background: var(--bg);
+  }
+
+  .cal-detail-card.anniversary {
+    border: 1.5px solid rgba(219, 39, 119, 0.78);
+    background: linear-gradient(135deg, rgba(252, 231, 243, 0.55) 0%, rgba(250, 247, 252, 0.9) 100%);
+  }
+
+  @media (prefers-color-scheme: dark) {
+    .cal-detail-card.anniversary {
+      border-color: rgba(244, 114, 182, 0.78);
+      background: linear-gradient(135deg, rgba(244, 114, 182, 0.14) 0%, rgba(29, 21, 42, 0.9) 100%);
+    }
+  }
+
+  .cal-detail-top {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 6px;
+    margin-bottom: 5px;
+  }
+
+  .cal-cat-chip {
+    font-size: 10px;
+    font-weight: 700;
+    padding: 2px 7px;
+    border-radius: 6px;
+  }
+
+  .cal-cat-chip.cat-air { background: var(--blue-soft); color: var(--blue); }
+  .cal-cat-chip.cat-show { background: var(--amber-soft); color: var(--amber); }
+  .cal-cat-chip.cat-fansign { background: var(--green-soft); color: var(--green); }
+  .cal-cat-chip.cat-anniv { background: var(--pink-soft); color: var(--pink); }
+  .cal-cat-chip.cat-etc { background: var(--gray-soft); color: var(--gray); }
+
+  .cal-detail-time {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 10.5px;
+    font-weight: 700;
+    color: var(--accent-text);
+  }
+
+  .cal-detail-title { font-size: 13.5px; font-weight: 700; margin-bottom: 3px; }
+  .cal-detail-desc { font-size: 12px; color: var(--text-sub); }
+  .cal-detail-empty {
+    font-size: 12.5px;
+    color: var(--text-muted);
+    text-align: center;
+    padding: 14px 0;
+  }
+
+  .cal-undated {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    border-top: 1px dashed var(--border);
+    padding-top: 10px;
+  }
+
+  .cal-undated-title {
+    align-self: flex-start;
+    font-size: 12px;
+    font-weight: 800;
+    color: var(--accent-text);
+    background: var(--accent-soft);
+    padding: 3px 10px;
+    border-radius: 8px;
+  }
+
+  @media (max-width: 560px) {
+    .view-toggle { display: flex; width: 100%; }
+    .view-btn { flex: 1; text-align: center; }
+    .cal-grid, .cal-week-head { gap: 3px; }
+    .cal-cell { min-height: 58px; padding: 3px 2px; border-radius: 9px; }
+    .cal-daynum { width: 18px; height: 18px; line-height: 18px; font-size: 10.5px; }
+    .cal-chip { font-size: 9px; padding: 1px 3px; }
+    .cal-more { font-size: 9px; padding-left: 2px; }
+  }
+
+  /* Goods */
+  .goods-grid {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 10px;
+  }
+
+  @media (min-width: 600px) {
+    .goods-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  }
+
+  .goods-card {
+    background: var(--bg);
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    padding: 13px;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+  }
+
+  .goods-name {
+    font-size: 14px;
+    font-weight: 700;
+    margin-bottom: 4px;
+  }
+
+  .goods-desc {
+    font-size: 12.5px;
+    color: var(--text-sub);
+    line-height: 1.55;
+    word-break: keep-all;
+  }
+
+  .goods-lines {
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+    margin-top: 6px;
+    font-size: 12.5px;
+    color: var(--text-sub);
+    line-height: 1.5;
+    word-break: keep-all;
+  }
+
+  .goods-line strong {
+    color: var(--text);
+    font-weight: 700;
+    margin-right: 4px;
+  }
+
+  .goods-subline {
+    padding-left: 8px;
+    margin-top: 2px;
+    font-size: 11.8px;
+    color: var(--text-muted);
+    line-height: 1.45;
+  }
+
+  .ev-desc,
+  .tl-desc {
+    word-break: keep-all;
+  }
+
+  .footer-note {
+    text-align: center;
+    font-size: 11.5px;
+    color: var(--text-muted);
+    margin-top: 14px;
+    line-height: 1.6;
+  }
+  .today-item.is-past {
+    background: #f1f5f9;
+    border-color: #e2e8f0;
+    opacity: 0.7;
+  }
+  .today-item.is-past .today-tag {
+    background: #e2e8f0;
+    color: #64748b;
+  }
+  .today-item.is-past .today-name,
+  .today-item.is-past .today-sub {
+    color: #94a3b8;
+  }
+  .tl-item.is-past,
+  .tl-item.today.is-past {
+    background: #f8fafc;
+    border-color: #e2e8f0;
+    opacity: 0.72;
+  }
+  .tl-item.is-past .tl-day,
+  .tl-item.is-past .tl-time,
+  .tl-item.is-past .tl-title,
+  .tl-item.is-past .tl-desc,
+  .tl-item.today.is-past .tl-day,
+  .tl-item.today.is-past .tl-title {
+    color: #94a3b8;
+  }
+  .past-badge {
+    display: inline-block;
+    margin-left: 6px;
+    padding: 1px 6px;
+    border-radius: 999px;
+    font-size: 10px;
+    font-weight: 700;
+    background: #e2e8f0;
+    color: #64748b;
+    vertical-align: middle;
+  }
+
+  /* 모바일(≤560px): 상단 배너·카드 제목이 한 글자만 떨어지지 않도록 조정 */
+  @media (max-width: 560px) {
+    .hero { padding: 20px 16px 16px; }
+    .hero-top { gap: 10px; }
+    .hero-title { font-size: clamp(17px, 5.2vw, 21px); }
+    .hero-sub { font-size: 11.8px; }
+    .dday-pill { padding: 7px 10px; }
+    .ev-top { gap: 6px; }
+    .ev-due { font-size: 10.5px; padding: 2px 6px; }
+    .card-head { gap: 6px; }
+    .src-row { gap: 6px 10px; }
+    .src-row > span:not(.src-badge) { display: none; }
+    .src-row .src-link { white-space: nowrap; }
+  }
+
+  @media (max-width: 380px) {
+    .creator-group { white-space: normal; }
+  }
+
+  /* ===== v1.6.39 · 사이드바 메뉴 트리(PC) / 슬라이드 드로어(모바일) ===== */
+  .mobile-bar {
+    display: flex;
+    align-items: center;
+    margin-bottom: 10px;
+  }
+
+  .menu-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 7px;
+    border: 1px solid var(--border);
+    background: var(--bg-card);
+    color: var(--accent-text);
+    font-family: inherit;
+    font-size: 13px;
+    font-weight: 700;
+    padding: 7px 13px;
+    border-radius: 999px;
+    box-shadow: var(--shadow);
+    cursor: pointer;
+  }
+
+  .menu-btn .menu-ico {
+    font-size: 14px;
+    line-height: 1;
+  }
+
+  .board-layout { display: block; }
+  .board-main { min-width: 0; }
+
+  /* 드로어(모바일 기본) */
+  .side-nav {
+    position: fixed;
+    top: 0;
+    left: 0;
+    bottom: 0;
+    z-index: 70;
+    width: 284px;
+    max-width: 86vw;
+    padding: 14px 12px calc(20px + env(safe-area-inset-bottom));
+    background: var(--bg-card);
+    border-right: 1px solid var(--border);
+    box-shadow: 10px 0 30px rgba(24, 12, 40, 0.22);
+    overflow-y: auto;
+    transform: translateX(-102%);
+    visibility: hidden;
+    transition: transform 0.24s ease, visibility 0.24s ease;
+  }
+
+  .side-nav.open {
+    transform: translateX(0);
+    visibility: visible;
+  }
+
+  .drawer-backdrop {
+    position: fixed;
+    inset: 0;
+    z-index: 65;
+    background: rgba(15, 9, 26, 0.52);
+    opacity: 0;
+    visibility: hidden;
+    transition: opacity 0.22s ease, visibility 0.22s ease;
+  }
+
+  .drawer-backdrop.open {
+    opacity: 1;
+    visibility: visible;
+  }
+
+  body.menu-open { overflow: hidden; }
+
+  .sn-head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    padding: 2px 4px 10px;
+    margin-bottom: 8px;
+    border-bottom: 1px solid var(--border);
+  }
+
+  .sn-head-title {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    font-size: 13px;
+    font-weight: 800;
+    color: var(--text);
+  }
+
+  .sn-close {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    width: 30px;
+    height: 30px;
+    border: 1px solid var(--border);
+    border-radius: 999px;
+    background: var(--bg);
+    color: var(--text-sub);
+    font-family: inherit;
+    font-size: 14px;
+    line-height: 1;
+    cursor: pointer;
+  }
+
+  .sn-close:hover {
+    border-color: var(--accent);
+    color: var(--accent-text);
+  }
+
+  .sn-tree {
+    display: flex;
+    flex-direction: column;
+    gap: 3px;
+  }
+
+  .sn-item {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    width: 100%;
+    border: 1px solid transparent;
+    background: transparent;
+    color: var(--text);
+    font-family: inherit;
+    font-size: 13px;
+    font-weight: 700;
+    text-align: left;
+    padding: 8px 9px;
+    border-radius: 11px;
+    cursor: pointer;
+  }
+
+  .sn-item:hover { background: var(--bg-soft); }
+
+  .sn-item .sn-ico {
+    flex-shrink: 0;
+    font-size: 13px;
+    line-height: 1;
+  }
+
+  .sn-item .sn-label { min-width: 0; }
+
+  .sn-item.sn-parent.is-current {
+    background: var(--bg-soft);
+    border-color: var(--border);
+    color: var(--accent-text);
+  }
+
+  .sn-badge {
+    flex-shrink: 0;
+    margin-left: auto;
+    padding: 1px 7px;
+    border-radius: 999px;
+    background: var(--gray-soft);
+    color: var(--text-sub);
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 10.5px;
+    font-weight: 700;
+  }
+
+  .sn-badge:empty { display: none; }
+
+  .sn-parent.is-current .sn-badge {
+    background: var(--accent-soft);
+    color: var(--accent-text);
+  }
+
+  .sn-sub {
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+    margin: 1px 0 6px 15px;
+    padding-left: 10px;
+    border-left: 1.5px solid var(--border);
+  }
+
+  .sn-sub-item {
+    width: 100%;
+    border: 1px solid transparent;
+    background: transparent;
+    color: var(--text-sub);
+    font-family: inherit;
+    font-size: 12.5px;
+    font-weight: 600;
+    text-align: left;
+    padding: 6px 8px;
+    border-radius: 9px;
+    cursor: pointer;
+  }
+
+  .sn-sub-item:hover {
+    background: var(--bg-soft);
+    color: var(--text);
+  }
+
+  .sn-sub-item.is-active {
+    background: var(--accent-soft);
+    border-color: var(--accent);
+    color: var(--accent-text);
+    font-weight: 700;
+  }
+
+  /* PC: 왼쪽 고정(sticky) 사이드바 + 오른쪽 메인 보드 */
+  @media (min-width: 960px) {
+    .wrap { max-width: 1180px; }
+
+    .mobile-bar { display: none; }
+
+    .board-layout {
+      display: flex;
+      align-items: flex-start;
+      gap: 18px;
+    }
+
+    .drawer-backdrop { display: none; }
+
+    .side-nav {
+      position: sticky;
+      top: 16px;
+      left: auto;
+      bottom: auto;
+      z-index: 1;
+      flex: 0 0 236px;
+      width: 236px;
+      max-width: none;
+      padding: 12px 10px;
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      box-shadow: var(--shadow);
+      transform: none;
+      visibility: visible;
+      overflow: visible;
+      transition: none;
+    }
+
+    .side-nav.open { transform: none; }
+
+    .sn-close { display: none; }
+
+    .board-main {
+      flex: 1 1 auto;
+      min-width: 0;
+    }
+
+    /* 사이드바가 차지하는 폭만큼 카드가 좁아지는 구간: 2열 카드를 1열로 */
+    @media (max-width: 1079px) {
+      .ev-grid,
+      .goods-grid { grid-template-columns: 1fr; }
+    }
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <!-- 모바일 상단 헤더: ☰ 메뉴 (배너 제목·마지막 확인 배지와 겹치지 않는 별도 줄) -->
+  <div class="mobile-bar">
+    <button type="button" class="menu-btn" id="menuBtn" aria-controls="sideNav" aria-expanded="false" aria-haspopup="true">
+      <span class="menu-ico" aria-hidden="true">☰</span>
+      <span>메뉴</span>
+    </button>
+  </div>
+
+  <!-- Hero Banner -->
+  <section class="hero">
+    <div class="hero-top">
+      <div>
+        <div class="hero-kicker">RESCENE · REMINE GUIDE</div>
+        <h1 class="hero-title">리센느 일정·이벤트 모음</h1>
+        <div class="hero-sub"><span class="nb">2027.02.19~21</span> 첫 단독 콘서트 <span class="nb">〈NOTES : BLOOMING〉</span> <span class="nb">· 서울 매진</span> <span class="nb">· 대전·광주·부산 확정</span></div>
+        <div class="hero-src">
+          <span>출처:</span>
+          <a href="https://www.topstarnews.net/news/articleView.html?idxno=16283549" target="_blank" rel="noopener">톱스타뉴스 (쿠팡플레이 안내) ↗</a>
+          <span>·</span>
+          <a href="https://x.com/CoupangPlay/status/2132267748692787380" target="_blank" rel="noopener">쿠팡플레이 추가 공연 공지 ↗</a>
+          <span>·</span>
+          <a href="https://x.com/RESCENEofficial" target="_blank" rel="noopener">리센느 공식 X ↗</a>
+        </div>
+        <div class="creator-bar">
+          <span class="creator-label">1인 제작 · 내 계정</span>
+          <div class="creator-accounts">
+            <span class="creator-group">
+              <a class="creator-link" href="https://www.instagram.com/yoon___remine" target="_blank" rel="noopener">IG</a>
+              <span>·</span>
+              <a class="creator-link" href="https://www.threads.com/@yoon___remine" target="_blank" rel="noopener">Threads @yoon___remine</a>
+            </span>
+            <span class="creator-group">
+              <a class="creator-link" href="https://www.youtube.com/@%EC%9C%A4%EC%8A%B9-z6i" target="_blank" rel="noopener">YouTube @윤승-z6i</a>
+            </span>
+          </div>
+        </div>
+        <div class="last-checked" id="lastChecked">
+          <span class="pulse-dot" aria-hidden="true"></span>
+          <span>마지막 확인 · 2026.12.18 13:52 KST</span>
+        </div>
+      </div>
+      <div class="dday-pill">
+        <div class="dday-num" id="ddayText">D-63</div>
+        <div class="dday-label">첫콘 02.19</div>
+      </div>
+    </div>
+
+    <div class="hero-stats">
+      <div class="stat-box" data-goto="events" role="button" tabindex="0">
+        <div class="stat-val" id="eventCount">18</div>
+        <div class="stat-lbl">진행 중 이벤트</div>
+      </div>
+      <div class="stat-box" data-goto="schedule" role="button" tabindex="0">
+        <div class="stat-val" id="scheduleCount">30</div>
+        <div class="stat-lbl">다가오는 일정</div>
+      </div>
+      <div class="stat-box" data-goto="goods" role="button" tabindex="0">
+        <div class="stat-val">13</div>
+        <div class="stat-lbl">굿즈·콜라보</div>
+      </div>
+    </div>
+  </section>
+
+  <div class="board-layout">
+
+    <!-- 모바일 드로어 백드롭 -->
+    <div class="drawer-backdrop" id="menuBackdrop" aria-hidden="true"></div>
+
+    <!-- 사이드바(PC) / 슬라이드 드로어(모바일) 메뉴 트리 -->
+    <aside class="side-nav" id="sideNav" aria-label="보드 메뉴 트리">
+      <div class="sn-head">
+        <span class="sn-head-title"><span aria-hidden="true">🧭</span> 보드 메뉴</span>
+        <button type="button" class="sn-close" id="snClose" aria-label="메뉴 닫기">✕</button>
+      </div>
+      <nav class="sn-tree">
+        <button type="button" class="sn-item sn-top" data-act="today">
+          <span class="sn-ico" aria-hidden="true">🔥</span>
+          <span class="sn-label">오늘 챙길 것</span>
+        </button>
+
+        <div class="sn-group" data-group="events">
+          <button type="button" class="sn-item sn-parent" data-act="tab" data-tab="events">
+            <span class="sn-ico" aria-hidden="true">🎉</span>
+            <span class="sn-label">진행 중 이벤트</span>
+            <span class="sn-badge" data-count="eventCount"></span>
+          </button>
+          <div class="sn-sub">
+            <button type="button" class="sn-sub-item" data-filter="all">전체</button>
+            <button type="button" class="sn-sub-item" data-filter="vote">🗳️ 투표만</button>
+            <button type="button" class="sn-sub-item" data-filter="daily">📅 매일·출석</button>
+            <button type="button" class="sn-sub-item" data-filter="fcfs">⚡ 선착순·한정</button>
+          </div>
+        </div>
+
+        <div class="sn-group" data-group="schedule">
+          <button type="button" class="sn-item sn-parent" data-act="tab" data-tab="schedule">
+            <span class="sn-ico" aria-hidden="true">📅</span>
+            <span class="sn-label">다가오는 일정</span>
+            <span class="sn-badge" data-count="scheduleCount"></span>
+          </button>
+          <div class="sn-sub">
+            <button type="button" class="sn-sub-item" data-view="list">📋 목록형</button>
+            <button type="button" class="sn-sub-item" data-view="calendar">📅 달력형</button>
+          </div>
+        </div>
+
+        <div class="sn-group" data-group="goods">
+          <button type="button" class="sn-item sn-parent" data-act="tab" data-tab="goods">
+            <span class="sn-ico" aria-hidden="true">🛍️</span>
+            <span class="sn-label">굿즈·콜라보</span>
+            <span class="sn-badge" data-count="goodsCount"></span>
+          </button>
+          <div class="sn-sub">
+            <button type="button" class="sn-sub-item" data-filter="all">전체</button>
+            <button type="button" class="sn-sub-item" data-filter="fcfs">⚡ 선착순·소진 시 종료만</button>
+          </div>
+        </div>
+      </nav>
+    </aside>
+
+    <div class="board-main">
+
+  <!-- 오늘 챙길 것 -->
+  <section class="today-box" aria-label="오늘 챙길 것">
+    <div class="today-head">
+      <div class="today-title">🔥 오늘 챙길 것</div>
+      <div class="today-date">2026.12.18 (금)</div>
+    </div>
+    <div class="today-list">
+      <a class="today-item today-link" href="https://x.com/ResceneStream/status/2133760119272083955" target="_blank" rel="noopener noreferrer">
+        <span class="today-tag vote">🆕 오늘 시작 (12/18 11:00~12/30)</span>
+        <div class="today-name">한터뮤직어워즈 2026 본상 투표 1차 (음총팀: 본상 집중)</div>
+        <div class="ev-meta-chip vote">🗳️ 투표 · 무제한 · 후즈팬·엠넷플러스·쿠궁</div>
+        <div class="today-sub">1차 12/18 11:00 ~ 12/30 23:59 (40%) · 음총팀 안내: 인기상·후즈팬덤상 투표 안 함, 본상(TOP10)만 집중</div>
+        <span class="today-go">음총팀 안내 ↗</span>
+      </a>
+      <a class="today-item today-link" href="https://x.com/Whosfan_Ofcl/status/2133034394914853355" target="_blank" rel="noopener noreferrer">
+        <span class="today-tag vote">🆕 오늘 시작 (12/18 15:00~12/20)</span>
+        <div class="today-name">한터뮤직어워즈 2026 후즈팬덤상 TOP 16 조별 리그</div>
+        <div class="ev-meta-chip vote">🗳️ 투표 · 조별 리그 · 후즈팬 앱</div>
+        <div class="today-sub">1차 12/18 15:00~12/20 (PLLI·S2U·STAY와 같은 조 · 음총팀은 본상 투표 집중 권장)</div>
+        <span class="today-go">공식 X 보기 ↗</span>
+      </a>
+      <a class="today-item today-link" href="https://docs.google.com/forms/d/e/1FAIpQLScULBmtK-gyzgACZwbcr0OXvEVEpRnNiGOPII7vxcKigZE9kw/viewform" target="_blank" rel="noopener noreferrer">
+        <span class="today-tag">⏰ 오늘 마감 (~12/18 23:59)</span>
+        <div class="today-name">음총팀 리센느 데뷔 1000일 해시태그 투표</div>
+        <div class="ev-meta-chip vote">🗳️ 투표 · 1회 (구글 폼) · 음총팀(@ResceneStream)</div>
+        <div class="today-sub">국문 8개 후보 중 1개·영문 확인 투표 · 12/20(일) 21:00 해시총공 예정</div>
+        <span class="today-go">투표하기 ↗</span>
+      </a>
+      <a class="today-item today-link" href="https://www.youtube.com/watch?v=_lO6jP81QqI" target="_blank" rel="noopener noreferrer">
+        <span class="today-tag">📺 오늘 20:30</span>
+        <div class="today-name">ENA·디즈니+ 〈카우몰〉 첫 방송 (원이 1회 게스트)</div>
+        <div class="ev-meta-chip">📺 방송 · ENA·디즈니+</div>
+        <div class="today-sub">오늘 20:30 첫 방송 · 원이 1회 게스트 출연 (허성태·에스쿱스·오너)</div>
+        <span class="today-go">예고편 보기 ↗</span>
+      </a>
+      <a class="today-item today-link" href="https://swtvnews.com/news/newsview.php?ncode=1065592183123077" target="_blank" rel="noopener noreferrer">
+        <span class="today-tag">🏆 오늘 종일</span>
+        <div class="today-name">2026 KBS N 브랜드어워즈 (K-POP 대상 수상)</div>
+        <div class="ev-meta-chip">🏆 시상식 · 상암 스탠포드호텔 그랜드볼룸 2F</div>
+        <div class="today-sub">리센느 K-POP 부문 대상 수상 · 현장 참석 여부 및 세부 시각 미확인</div>
+        <span class="today-go">보도 보기 ↗</span>
+      </a>
+      <a class="today-item today-link" href="https://x.com/manhyang0326/status/2115821447545541070" target="_blank" rel="noopener noreferrer">
+        <span class="today-tag">📸 오늘~12/20</span>
+        <div class="today-name">리센느 데뷔 1000일 팬메이드 사진전 〈滿香 : 만향〉</div>
+        <div class="ev-meta-chip">📸 팬 주최 비공식 전시 · 남부터미널역 도잉아트</div>
+        <div class="today-sub">오늘 14:00~21:00(주말 12~19시) · 입장 10,000원(티켓·엽서·트레카, 현장 입장 가능) · 굿즈·럭키드로우 3,000원 · 주차 불가</div>
+        <span class="today-go">주최측 X ↗</span>
+      </a>
+      <a class="today-item today-link" href="https://m.imbc.com/wiz/ent/2026mbc/ent/couple/index.html" target="_blank" rel="noopener noreferrer">
+        <span class="today-tag vote">🗳️ 진행 중 (12/14~25)</span>
+        <div class="today-name">MBC 방송연예대상 베스트커플상 (원이·이선민·유영우)</div>
+        <div class="ev-meta-chip vote">🗳️ 투표 · 1일 1회 · MBC 공홈·엠그라운드</div>
+        <div class="today-sub">MBC 공홈·엠그라운드 앱 1일 1회 투표 (12/29 생방송 발표)</div>
+        <span class="today-go">투표하기 ↗</span>
+      </a>
+      <a class="today-item today-link" href="https://www.mnetplus.world/contents/ko/shows/6b0fcc369a142df79dbb33fc/videos" target="_blank" rel="noopener noreferrer">
+        <span class="today-tag">🎁 진행 중 (~12/31)</span>
+        <div class="today-name">MY FIRST MAMA 리센느 편 친필 사인 폴라로이드 응모</div>
+        <div class="ev-meta-chip">🎁 이벤트 · 다회 시청 응모 · Mnet Plus</div>
+        <div class="today-sub">Mnet Plus 시청 후 원하는 멤버 선택 응모 (많이 볼수록 당첨 확률 UP)</div>
+        <span class="today-go">안내 보기 ↗</span>
+      </a>
+      <div class="today-item">
+        <span class="today-tag vote">🗳️ 진행 중 투표</span>
+        <div class="today-name">THE SHOW · 골든디스크 · iMGC · 디 어워즈 · 엔딩요정</div>
+        <div class="ev-meta-chip vote">🗳️ 투표 · 매일/루비·GEM·하트</div>
+        <div class="today-sub">iMGC(~12/22) · 디 어워즈(~12/22·23) · SBS 엔딩요정(~12/23) · THE SHOW(~12/29) · 골든디스크(~1/3)</div>
+        <div class="today-links">
+          <a class="today-chip" href="https://go.bigc.im/4jZnvat" target="_blank" rel="noopener noreferrer">THE SHOW ↗</a>
+          <a class="today-chip" href="https://www.goldendisc.co.kr/ko/vote" target="_blank" rel="noopener noreferrer">골든디스크 ↗</a>
+          <a class="today-chip" href="https://mground.imbc.com/imgc/" target="_blank" rel="noopener noreferrer">iMGC ↗</a>
+          <a class="today-chip" href="https://idolpick.donga.com/idol/dawards_view.php?idx=1104" target="_blank" rel="noopener noreferrer">디 어워즈 ↗</a>
+          <a class="today-chip" href="https://higher.fan/app/yearly_fairy/6b0d1414d2d9a2efda8900d2?did=6b13d779084cfc07f61dc80a" target="_blank" rel="noopener noreferrer">SBS 엔딩요정 ↗</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Tabs -->
+  <nav class="tabs-bar" role="tablist">
+    <button type="button" class="tab-btn active" data-tab="events">진행 중 이벤트</button>
+    <button type="button" class="tab-btn" data-tab="schedule">다가오는 일정</button>
+    <button type="button" class="tab-btn" data-tab="goods">굿즈·콜라보</button>
+  </nav>
+
+  <!-- Panel 1: Events -->
+  <section class="panel active" id="panel-events">
+    <div class="card">
+      <div class="card-head">
+        <h2 class="card-title">🔥 참여 가능 이벤트 &amp; 투표</h2>
+        <span class="pill pink">마감순 정리</span>
+      </div>
+      <div class="filter-bar" data-filter-group="events">
+        <button type="button" class="filter-btn active" data-filter="all">전체 (18)</button>
+        <button type="button" class="filter-btn" data-filter="vote">🗳️ 투표만 (10)</button>
+        <button type="button" class="filter-btn" data-filter="daily">📅 매일·출석 (8)</button>
+        <button type="button" class="filter-btn fcfs" data-filter="fcfs">⚡ 선착순·한정 (2)</button>
+      </div>
+      <div class="ev-grid">
+        <div class="ev-item urgent" data-kind="vote" data-freq="once">
+          <div>
+            <div class="ev-top">
+              <span class="ev-name">음총팀 리센느 데뷔 1000일 해시태그 투표</span>
+              <span class="ev-due">오늘 마감 ~12/18</span>
+            </div>
+            <div class="ev-meta-chip vote">🗳️ 투표 · 1회 (구글 폼) · 음총팀(@ResceneStream)</div>
+            <div class="ev-period">2026.12.17 ~ 12.18 23:59 KST (해시총공 12.20 21:00 예정)</div>
+            <div class="ev-desc">12/20(일) 21:00 데뷔 1000일 해시총공(변동 가능) 문구 투표 · 국문 8개 후보 중 1개 선택 + 영문(#RESCENE_1000ScenesOneStory)</div>
+          </div>
+          <div class="src-row">
+            <span class="src-badge official">팬공지</span>
+            <a class="src-link" href="https://docs.google.com/forms/d/e/1FAIpQLScULBmtK-gyzgACZwbcr0OXvEVEpRnNiGOPII7vxcKigZE9kw/viewform" target="_blank" rel="noopener">구글 폼 투표 ↗</a>
+            <span>·</span>
+            <a class="src-link" href="https://x.com/ResceneStream/status/2133215364142301614" target="_blank" rel="noopener">음총팀 X 공지 ↗</a>
+          </div>
+        </div>
+
+        <div class="ev-item" data-kind="event" data-freq="once">
+          <div>
+            <div class="ev-top">
+              <span class="ev-name">2026 MBC 가요대제전 : 샤라웃 방청신청</span>
+              <span class="ev-due normal">~12/21</span>
+            </div>
+            <div class="ev-meta-chip">🎁 이벤트 · 1회 응모 · iMBC 공식</div>
+            <div class="ev-period">2026.12.16(수) ~ 12.21(월) 23:59 KST</div>
+            <div class="ev-desc">일산 MBC 드림센터 공개홀(상암 아님 주의) · 만 15세 이상 · 당첨 발표 12/24(목) 개별 문자(1인 2매·양도 불가)</div>
+          </div>
+          <div class="src-row">
+            <span class="src-badge official">공식</span>
+            <a class="src-link" href="https://m.imbc.com/program/info/1006947100000100000?seq=2414" target="_blank" rel="noopener">iMBC 공식 방청신청 ↗</a>
+            <span>·</span>
+            <a class="src-link" href="https://enews.imbc.com/News/RetrieveNewsInfo/528027" target="_blank" rel="noopener">라인업 보도 ↗</a>
+          </div>
+        </div>
+
+        <div class="ev-item" data-kind="event" data-freq="unlimited">
+          <div>
+            <div class="ev-top">
+              <span class="ev-name">알비레오 × KWDA 자선 경매 (1회차)</span>
+              <span class="ev-due normal">~12/21</span>
+            </div>
+            <div class="ev-meta-chip">🎁 이벤트 · 포인트 입찰 · 알비데어 웹</div>
+            <div class="ev-period">2026.12.07 ~ 12.21 KST</div>
+            <div class="ev-desc">알비레오 회원 알비포인트로 스타 친필 사인 굿즈 입찰 참여 (수익금 기부)</div>
+          </div>
+          <div class="src-row">
+            <span class="src-badge official">공식</span>
+            <a class="src-link" href="https://albidare.albireomobile.com/auctions/2026-kwda/97" target="_blank" rel="noopener">알비데어 공식 경매 ↗</a>
+          </div>
+        </div>
+
+        <div class="ev-item" data-kind="vote" data-freq="daily">
+          <div>
+            <div class="ev-top">
+              <span class="ev-name">골든디스크 최애돌 인기상 &amp; 인증서 공유</span>
+              <span class="ev-due normal">~12/21·1/3</span>
+            </div>
+            <div class="ev-meta-chip vote">🗳️ 투표 · 매일/상시 · 최애돌 앱</div>
+            <div class="ev-period">본투표 12.08 ~ 01.03 23:30 · 공유 ~12.21 KST</div>
+            <div class="ev-desc">최애돌 앱 리센느 투표(~1/3) · 하트 100개 이상 투표 인증서 SNS 공유 시 하노이 시상식 티켓 추첨(~12/21)</div>
+          </div>
+          <div class="src-row">
+            <span class="src-badge official">공식</span>
+            <a class="src-link" href="https://magazine.myloveidol.com/ko/posts/choeaedol-event-115071" target="_blank" rel="noopener">최애돌 공식 공지 ↗</a>
+          </div>
+        </div>
+
+        <div class="ev-item" data-kind="vote" data-freq="daily">
+          <div>
+            <div class="ev-top">
+              <span class="ev-name">2026 iMGC 어워즈 베스트 걸그룹 본선</span>
+              <span class="ev-due normal">~12/22</span>
+            </div>
+            <div class="ev-meta-chip vote">🗳️ 투표 · 매일 · 엠그라운드·마이원픽 앱</div>
+            <div class="ev-period">2026.12.09 00:00 ~ 12.22 23:59 KST</div>
+            <div class="ev-desc">엠그라운드 50% + 마이원픽 50% 합산 팬투표 100% (본선 TOP 10 진출)</div>
+          </div>
+          <div class="src-row">
+            <span class="src-badge press">언론</span>
+            <a class="src-link" href="https://supple.kr/news/cmxfdg9g797qsdgw0lfaq7a3w" target="_blank" rel="noopener">iMBC연예 공식 보도 ↗</a>
+          </div>
+        </div>
+
+        <div class="ev-item" data-kind="event" data-freq="once">
+          <div>
+            <div class="ev-top">
+              <span class="ev-name">2026 SBS 연예대상 방청 초대 이벤트</span>
+              <span class="ev-due normal">~12/22</span>
+            </div>
+            <div class="ev-meta-chip">🎁 이벤트 · 1회 댓글 · SBS 공식</div>
+            <div class="ev-period">2026.12.15 16:00 ~ 12.22 23:59 KST</div>
+            <div class="ev-desc">상암동 SBS 프리즘타워(12/30) · 만 15세 이상 · 당첨 발표 12/23 개별 문자(1인 2매 · 실물 신분증 지참 · 양도 불가)</div>
+          </div>
+          <div class="src-row">
+            <span class="src-badge official">공식</span>
+            <a class="src-link" href="https://programs.sbs.co.kr/enter/2026entertainment/event/91239" target="_blank" rel="noopener">SBS 방청 이벤트 페이지 ↗</a>
+          </div>
+        </div>
+
+        <div class="ev-item" data-kind="vote" data-freq="unlimited">
+          <div>
+            <div class="ev-top">
+              <span class="ev-name">디 어워즈 인기상 결선 투표</span>
+              <span class="ev-due normal">~12/22·23</span>
+            </div>
+            <div class="ev-meta-chip vote">🗳️ 투표 · 하트 소모 · 아이돌픽 앱</div>
+            <div class="ev-period">베스트그룹 ~12.22 16:00 · 글로벌초이스 ~12.23 16:00</div>
+            <div class="ev-desc">아이돌픽 등에서 베스트 그룹(여자) · 글로벌 초이스 결선 투표 진행 중</div>
+          </div>
+          <div class="src-row">
+            <span class="src-badge official">공식</span>
+            <a class="src-link" href="https://d-awards.world/" target="_blank" rel="noopener">디 어워즈 공식 홈페이지 ↗</a>
+          </div>
+        </div>
+
+        <div class="ev-item" data-kind="vote" data-freq="unlimited">
+          <div>
+            <div class="ev-top">
+              <span class="ev-name">2026 SBS 인기가요 연간 엔딩요정</span>
+              <span class="ev-due normal">~12/23</span>
+            </div>
+            <div class="ev-meta-chip vote">🗳️ 투표 · 무제한(루비) · 하이어 앱</div>
+            <div class="ev-period">2026.12.01 13:00 ~ 12.23 12:00 KST</div>
+            <div class="ev-desc">하이어(HIGHER) 앱 투표 (1표당 루비 10개 · 무제한) · 연말 결방 중 소멸 예정 루비 소진 권장</div>
+          </div>
+          <div class="src-row">
+            <span class="src-badge official">공식</span>
+            <a class="src-link" href="https://higher.fan/app/yearly_fairy/6b0d1414d2d9a2efda8900d2?did=6b13d779084cfc07f61dc80a" target="_blank" rel="noopener">하이어 공식 투표 ↗</a>
+            <span>·</span>
+            <a class="src-link" href="https://x.com/ResceneStream/status/2130683539247243617" target="_blank" rel="noopener">음총팀 X 안내 ↗</a>
+          </div>
+        </div>
+
+        <div class="ev-item" data-kind="vote" data-freq="daily">
+          <div>
+            <div class="ev-top">
+              <span class="ev-name">MBC 방송연예대상 베스트커플상 (원이·이선민·유영우)</span>
+              <span class="ev-due normal">~12/25</span>
+            </div>
+            <div class="ev-meta-chip vote">🗳️ 투표 · 1일 1회 · MBC 공홈·엠그라운드</div>
+            <div class="ev-period">2026.12.14(월) 09:00 ~ 12.25(금) 23:59 KST</div>
+            <div class="ev-desc">〈전지적 참견 시점〉 후보 · MBC 공홈·엠그라운드 앱 1인 1일 1회 투표 (12/29 생방송 발표)</div>
+          </div>
+          <div class="src-row">
+            <span class="src-badge official">공식</span>
+            <a class="src-link" href="https://m.imbc.com/wiz/ent/2026mbc/ent/couple/index.html" target="_blank" rel="noopener">MBC 공식 투표 페이지 ↗</a>
+          </div>
+        </div>
+
+        <div class="ev-item" data-kind="event" data-freq="daily">
+          <div>
+            <div class="ev-top">
+              <span class="ev-name">멜론 연말결산 강남역 옥외광고 &amp; 스탬프</span>
+              <span class="ev-due normal">~12/22·1/10</span>
+            </div>
+            <div class="ev-meta-chip">🎁 이벤트 · 스탬프/인증 · 멜론 앱·강남역</div>
+            <div class="ev-period">강남역 12.10 ~ 12.22 · 스탬프 12.10 ~ 01.10</div>
+            <div class="ev-desc">강남역 2호선 전광판 인증(~12/22) · 스탬프 경품 이벤트(~1/10) · 리센느 콘텐츠 12/31 공개</div>
+          </div>
+          <div class="src-row">
+            <span class="src-badge official">공식</span>
+            <a class="src-link" href="https://teapawt.org/melon/status/2130861027340484799" target="_blank" rel="noopener">멜론 공식 X 공지 ↗</a>
+          </div>
+        </div>
+
+        <div class="ev-item" data-kind="event" data-freq="once" data-fcfs="true">
+          <div>
+            <div class="ev-top">
+              <span class="ev-name">더마비 × 원이 네컷포토 증정 <span class="fcfs-badge">⚡선착순</span></span>
+              <span class="ev-due normal">~12/24</span>
+            </div>
+            <div class="ev-meta-chip">🎁 이벤트 · 구매 선착순 · 더마비 네이버</div>
+            <div class="ev-period">2026.12.10 ~ 12.24 KST (선착순)</div>
+            <div class="ev-desc">네이버 더마비 스토어 [NEW] 데일리 세라마이드·제로이치 포함 실결제가 2만 원 이상 구매 시 증정</div>
+          </div>
+          <div class="src-row">
+            <span class="src-badge official">공식</span>
+            <a class="src-link" href="https://brand.naver.com/dermab/notice/detail?id=5003185812" target="_blank" rel="noopener">더마비 네이버 스토어 공지 ↗</a>
+          </div>
+        </div>
+
+        <div class="ev-item" data-kind="event" data-freq="daily" data-fcfs="true">
+          <div>
+            <div class="ev-top">
+              <span class="ev-name">포토이즘 프레임 &amp; 한스킨 14일 출석 <span class="fcfs-badge">⚡선착순</span></span>
+              <span class="ev-due normal">~12/26·31</span>
+            </div>
+            <div class="ev-meta-chip">🎁 이벤트 · 14일 출석 · 포토이즘·셀트리온몰</div>
+            <div class="ev-period">제나 11.27~12.26 · 미나미 11.29~12.28 · 한스킨 12.11~12.31</div>
+            <div class="ev-desc">포토이즘 아티스트 프레임 · 한스킨 셀트리온몰 14회 출석 시 아크릴 스탠드 랜덤 선착순 증정</div>
+          </div>
+          <div class="src-row">
+            <span class="src-badge official">공식</span>
+            <a class="src-link" href="https://www.instagram.com/p/DgzCcoZEYex/" target="_blank" rel="noopener">한스킨 공식 인스타그램 ↗</a>
+          </div>
+        </div>
+
+        <div class="ev-item" data-kind="vote" data-freq="once">
+          <div>
+            <div class="ev-top">
+              <span class="ev-name">2026 THE SHOW CHOICE OF THE YEAR [대상]</span>
+              <span class="ev-due normal">~12/29</span>
+            </div>
+            <div class="ev-meta-chip vote">🗳️ 투표 · GEM 투표 · BIGC Choice</div>
+            <div class="ev-period">2026.12.17(목) 12:00 ~ 12.29(화) 12:00 KST</div>
+            <div class="ev-desc">1표당 ROYAL GEM 80 또는 FREE GEM 1,600 (1라운드 득표 미이월) · 대상 리워드: 더쇼 수상 TV 광고·신주쿠 유니카비전 3면 광고(1일)·더케이팝 유튜브 헤더(3일)</div>
+          </div>
+          <div class="src-row">
+            <span class="src-badge official">공식</span>
+            <a class="src-link" href="https://go.bigc.im/4jZnvat" target="_blank" rel="noopener">빅크 초이스 투표 페이지 ↗</a>
+            <span>·</span>
+            <a class="src-link" href="https://x.com/BIGCChoice/status/2133479818112983278" target="_blank" rel="noopener">공식 X 안내 ↗</a>
+          </div>
+        </div>
+
+        <div class="ev-item" data-kind="event" data-freq="daily">
+          <div>
+            <div class="ev-top">
+              <span class="ev-name">〈MY FIRST MAMA〉 리센느 편 시청 응모 이벤트</span>
+              <span class="ev-due normal">~12/31</span>
+            </div>
+            <div class="ev-meta-chip">🎁 이벤트 · 다회 시청 응모 · Mnet Plus</div>
+            <div class="ev-period">2026.12.14 ~ 12.31 KST · 발표 2027.01.07</div>
+            <div class="ev-desc">Mnet Plus에서 MY FIRST MAMA 시청 후 원하는 멤버 선택 응모 · 멤버별 친필 사인 폴라로이드 1명 (많이 시청할수록 확률 UP)</div>
+          </div>
+          <div class="src-row">
+            <span class="src-badge official">공식</span>
+            <a class="src-link" href="https://x.com/mnetplus/status/2132415315325935782" target="_blank" rel="noopener">Mnet Plus 공식 X 공지 ↗</a>
+            <span>·</span>
+            <a class="src-link" href="https://www.mnetplus.world/contents/ko/shows/6b0fcc369a142df79dbb33fc/videos" target="_blank" rel="noopener">Mnet Plus 바로 보기 ↗</a>
+          </div>
+        </div>
+
+        <div class="ev-item" data-kind="vote" data-freq="daily">
+          <div>
+            <div class="ev-top">
+              <span class="ev-name">2027 MKMA 팬도라 초이스 Pre-ROUND 2 (그룹 여)</span>
+              <span class="ev-due normal">~01/07</span>
+            </div>
+            <div class="ev-meta-chip vote">🗳️ 투표 · 매일 · 팬도라(FANDORA) 앱</div>
+            <div class="ev-period">2026.12.08(화) 12:00 ~ 2027.01.07(목) 12:00 KST</div>
+            <div class="ev-desc">그룹(여) 상위 10팀 1st_VOTING 진출 · 모바일 팬 투표 100% (최다 득표 영등포 타임스퀘어 아트리움 3일 광고)</div>
+          </div>
+          <div class="src-row">
+            <span class="src-badge official">공식</span>
+            <a class="src-link" href="https://mkma.co.kr/vote/guide" target="_blank" rel="noopener">MKMA 공식 투표 안내 ↗</a>
+            <span>·</span>
+            <a class="src-link" href="https://x.com/Fandora_ofcl" target="_blank" rel="noopener">팬도라 공식 X ↗</a>
+          </div>
+        </div>
+
+        <div class="ev-item" data-kind="vote" data-freq="unlimited">
+          <div>
+            <div class="ev-top">
+              <span class="ev-name">한터뮤직어워즈 2026 본상 투표 (음총팀: 본상만 집중)</span>
+              <span class="ev-due normal">오늘 시작 ~01/14</span>
+            </div>
+            <div class="ev-meta-chip vote">🗳️ 투표 · 무제한 · 후즈팬·엠넷플러스·쿠궁</div>
+            <div class="ev-period">1차 12.18 11:00 ~ 12.30 23:59 (40%) · 2차 12.31 11:00 ~ 01.14 23:59 (60%)</div>
+            <div class="ev-desc">음총팀(@ResceneStream) 안내: 인기상·후즈팬덤상 투표 안 함, 본상(TOP10, 음반·음원 40+투표 30+심사 30)만 집중 · 출석·광고 무료 재화 무제한 투표</div>
+          </div>
+          <div class="src-row">
+            <span class="src-badge official">공식</span>
+            <a class="src-link" href="https://awards.hanteo.com/" target="_blank" rel="noopener">한터 공식 ↗</a>
+            <span>·</span>
+            <a class="src-link" href="https://x.com/ResceneStream/status/2133760119272083955" target="_blank" rel="noopener">음총팀 본상 안내 ↗</a>
+            <span>·</span>
+            <a class="src-link" href="https://zrr.kr/jPVvxu" target="_blank" rel="noopener">후즈팬 ↗</a>
+            <span>·</span>
+            <a class="src-link" href="https://zrr.kr/w7MFfW" target="_blank" rel="noopener">엠넷플러스 ↗</a>
+            <span>·</span>
+            <a class="src-link" href="https://zrr.kr/GTLL7I" target="_blank" rel="noopener">쿠궁 ↗</a>
+          </div>
+        </div>
+
+        <div class="ev-item" data-kind="vote" data-freq="once">
+          <div>
+            <div class="ev-top">
+              <span class="ev-name">한터뮤직어워즈 2026 후즈팬덤상 TOP 16 (REMINE ♥ RESCENE)</span>
+              <span class="ev-due normal">오늘 시작 ~01/14</span>
+            </div>
+            <div class="ev-meta-chip vote">🗳️ 투표 · 조별 리그 · 후즈팬 앱</div>
+            <div class="ev-period">조별 리그 1차 12.18 15:00~12.20 · 2차 12.22~24 · 3차 12.27~29 (결승 01.12~01.14)</div>
+            <div class="ev-desc">TOP 16 진출 완료 · 같은 조: PLLI ♥ PLAVE, S2U ♥ Hearts2Hearts, STAY ♥ Stray Kids (조 상위 2팀 8강)</div>
+          </div>
+          <div class="src-row">
+            <span class="src-badge official">공식</span>
+            <a class="src-link" href="https://x.com/Whosfan_Ofcl/status/2133034394914853355" target="_blank" rel="noopener">후즈팬 공식 X ↗</a>
+            <span>·</span>
+            <a class="src-link" href="https://www.etnews.com/20261211000308" target="_blank" rel="noopener">전자신문 ↗</a>
+          </div>
+        </div>
+
+        <div class="ev-item" data-kind="event" data-freq="once">
+          <div>
+            <div class="ev-top">
+              <span class="ev-name">플로(FLO) 응원하기 11월 2위 지하철 광고</span>
+              <span class="ev-due normal">~1/11</span>
+            </div>
+            <div class="ev-meta-chip">🚇 광고 · 방문 인증 · 고속터미널·강남역</div>
+            <div class="ev-period">~2027.01.11 (시작일 미표기)</div>
+            <div class="ev-desc">플로 '응원하기' 론칭 지하철 이벤트 11월 2등 선정 · 고속터미널역, 강남역에서 리센느 광고 게시 중 (음총팀 X 안내 기준)</div>
+          </div>
+          <div class="src-row">
+            <span class="src-badge official">안내</span>
+            <a class="src-link" href="https://x.com/ResceneStream/status/2133203096805515556" target="_blank" rel="noopener">음총팀 X 안내 ↗</a>
+            <span>·</span>
+            <span class="src-badge official">공식</span>
+            <a class="src-link" href="https://www.dreamuscompany.com/notice/r_view/0/971" target="_blank" rel="noopener">드림어스컴퍼니 공지 ↗</a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Panel 2: Schedule -->
+  <section class="panel" id="panel-schedule">
+    <div class="card">
+      <div class="card-head">
+        <h2 class="card-title">📅 다가오는 방송·공연 일정</h2>
+        <span class="pill green">KST 기준</span>
+      </div>
+      <div class="view-toggle" role="group" aria-label="일정 보기 방식">
+        <button type="button" class="view-btn active" data-view="list" aria-pressed="true">📋 목록형</button>
+        <button type="button" class="view-btn" data-view="calendar" aria-pressed="false">📅 달력형</button>
+      </div>
+      <div class="timeline" id="schedule">
+        <div class="tl-year-divider">
+          <span class="tl-year-badge">2026년</span>
+          <span class="tl-year-line"></span>
+        </div>
+        <div class="tl-month-divider">
+          <span class="tl-month-label">12월</span>
+          <span class="tl-month-line"></span>
+        </div>
+
+        <div class="tl-item today" data-end="2026-12-18T18:00:00+09:00">
+          <div class="tl-date">
+            <div class="tl-day">12.18</div>
+            <div class="tl-time">오늘 · 금 종일</div>
+          </div>
+          <div class="tl-info">
+            <div class="tl-title">2026 KBS N 브랜드어워즈 (K-POP 대상 수상)</div>
+            <div class="tl-desc">상암 스탠포드호텔 그랜드볼룸 2F · 리센느 참석 여부·시각 미확인</div>
+            <div class="src-row">
+              <span class="src-badge press">언론</span>
+              <a class="src-link" href="https://swtvnews.com/news/newsview.php?ncode=1065592183123077" target="_blank" rel="noopener">SWTV 보도 ↗</a>
+            </div>
+          </div>
+        </div>
+
+        <div class="tl-item today" data-end="2026-12-20T19:00:00+09:00">
+          <div class="tl-date">
+            <div class="tl-day">12.18~20</div>
+            <div class="tl-time">오늘 · 금~일</div>
+          </div>
+          <div class="tl-info">
+            <div class="tl-title">리센느 데뷔 1000일 기념 팬메이드 사진전 〈滿香 : 만향〉</div>
+            <div class="tl-desc">팬 주최 비공식 전시(수익 발생 시 기부) · 남부터미널역 4-2번 출구 도잉아트 갤러리(B1, 주차 불가) · 12/18 14:00~21:00, 19~20 12:00~19:00 · 입장료 10,000원(현장·사전예약 · 특전: 티켓+엽서+트레카, 사전예약 시 멤버 선택+인화사진+우선 입장) · 액자·담요·달력 등 굿즈 &amp; 럭키드로우(1회 3,000원, 계좌이체 가능)</div>
+            <div class="src-row">
+              <span class="src-badge anniv">팬메이드</span>
+              <a class="src-link" href="https://x.com/manhyang0326/status/2115821447545541070" target="_blank" rel="noopener">만향 주최측 X ↗</a>
+            </div>
+          </div>
+        </div>
+
+        <div class="tl-item today" data-end="2026-12-18T22:00:00+09:00">
+          <div class="tl-date">
+            <div class="tl-day">12.18</div>
+            <div class="tl-time">오늘 · 금 20:30</div>
+          </div>
+          <div class="tl-info">
+            <div class="tl-title">ENA·디즈니+ 〈카우몰〉 첫 방송 (원이 1회 게스트)</div>
+            <div class="tl-desc">카드 한 장에 우정이 흔들리는 줄은 몰랐습니다만? · 1회 원이 확정(허성태·에스쿱스·오너) · 미나미 출연 회차 추후 공지</div>
+            <div class="src-row">
+              <span class="src-badge official">공식</span>
+              <a class="src-link" href="https://www.youtube.com/watch?v=_lO6jP81QqI" target="_blank" rel="noopener">디즈니+ 1회 예고편 ↗</a>
+              <span>·</span>
+              <a class="src-link" href="https://www.slist.kr/news/articleView.html?idxno=789883" target="_blank" rel="noopener">싱글리스트 ↗</a>
+              <span>·</span>
+              <a class="src-link" href="https://www.tenasia.co.kr/article/2026120732424" target="_blank" rel="noopener">텐아시아 ↗</a>
+            </div>
+          </div>
+        </div>
+
+        <div class="tl-item" data-end="2026-12-19T16:00:00+09:00">
+          <div class="tl-date">
+            <div class="tl-day">12.19</div>
+            <div class="tl-time">토 14:00</div>
+          </div>
+          <div class="tl-info">
+            <div class="tl-title">미니 4집 [PULSE] 팬사인회</div>
+            <div class="tl-desc">마이스타굿즈 대면 · 개인 영상통화</div>
+            <div class="src-row">
+              <span class="src-badge official">공식</span>
+              <a class="src-link" href="https://bit.ly/4CwlFpS" target="_blank" rel="noopener">마이스타굿즈 공지 ↗</a>
+            </div>
+          </div>
+        </div>
+
+        <div class="tl-item" data-end="2026-12-20T16:30:00+09:00">
+          <div class="tl-date">
+            <div class="tl-day">12.19~20</div>
+            <div class="tl-time">토·일 13:30</div>
+          </div>
+          <div class="tl-info">
+            <div class="tl-title">그레인온 × 리센느 'SWEET DELIVERY' 성수 팝업</div>
+            <div class="tl-desc">성수 일대 거리 샘플링(13:30~16:30) · 인스타 팔로우 시 꽝 없는 룰렛 이벤트</div>
+            <div class="src-row">
+              <span class="src-badge official">공식</span>
+              <a class="src-link" href="https://www.instagram.com/p/Dgelc7-jxey/" target="_blank" rel="noopener">그레인온 공식 인스타 ↗</a>
+            </div>
+          </div>
+        </div>
+
+        <div class="tl-item anniversary" data-end="2026-12-20T23:59:59+09:00">
+          <div class="tl-date">
+            <div class="tl-day">12.20</div>
+            <div class="tl-time">일 기념일</div>
+          </div>
+          <div class="tl-info">
+            <div class="tl-title">🎉 리센느 데뷔 1000일</div>
+            <div class="tl-desc">RESCENE 데뷔 1000일 기념일 (사진전 〈滿香〉 마지막 날) · 음총팀 해시태그 총공 21:00 예정(사정에 따라 변동 가능 · 문구 투표 ~12/18) · 신사역 축하 광고 2곳 게시: ① 3호선 신사역 2번 출구 방면 B13 전광판(12/18 오늘 시작 ~ 12/31) ② 신사역 6번 출구 앞 택시 쉘터(강남대로 620, 12/20~1/19)</div>
+            <div class="src-row">
+              <span class="src-badge anniv">기념일</span>
+              <a class="src-link" href="https://artist.mnetplus.world/main/stg/rescene-official" target="_blank" rel="noopener">리센느 공식 Mnet Plus ↗</a>
+              <span>·</span>
+              <a class="src-link" href="https://x.com/ResceneStream/status/2133714484011434149" target="_blank" rel="noopener">음총팀 전광판 기간 변경 공지 ↗</a>
+              <span>·</span>
+              <a class="src-link" href="https://x.com/ResceneStream/status/2133023178901586018" target="_blank" rel="noopener">음총팀 1000일 광고 안내 ↗</a>
+              <span>·</span>
+              <a class="src-link" href="https://x.com/ResceneStream/status/2133215364142301614" target="_blank" rel="noopener">음총팀 해시태그 투표 공지 ↗</a>
+            </div>
+          </div>
+        </div>
+
+        <div class="tl-item" data-end="2026-12-22T23:59:59+09:00">
+          <div class="tl-date">
+            <div class="tl-day">12.22</div>
+            <div class="tl-time">화 18:00</div>
+          </div>
+          <div class="tl-info">
+            <div class="tl-title">리무진서비스 EP.248 연말 특집 (미나미 출연)</div>
+            <div class="tl-desc">르세라핌 김채원 &amp; 리센느 미나미 공동 게스트 · 18:00 유튜브 KBS Kpop 최초공개 · 23:10 KBS 2TV 〈스튜디오 K〉 방송</div>
+            <div class="src-row">
+              <span class="src-badge official">공식</span>
+              <a class="src-link" href="https://www.instagram.com/p/DhE2FP0icGd/" target="_blank" rel="noopener">리무진서비스 공식 인스타 ↗</a>
+              <span>·</span>
+              <a class="src-link" href="https://youtube.com/shorts/msy-YFfWCRA" target="_blank" rel="noopener">선공개 쇼츠(Bambi) ↗</a>
+            </div>
+          </div>
+        </div>
+
+        <div class="tl-item" data-end="2026-12-24T20:00:00+09:00">
+          <div class="tl-date">
+            <div class="tl-day">12.24</div>
+            <div class="tl-time">목 19:00</div>
+          </div>
+          <div class="tl-info">
+            <div class="tl-title">UP 코노 시즌 2 (메이·제나 MC)</div>
+            <div class="tl-desc">SBSKPOP X INKIGAYO 유튜브 공개</div>
+            <div class="src-row">
+              <span class="src-badge official">공식</span>
+              <a class="src-link" href="https://www.youtube.com/@sbskpop" target="_blank" rel="noopener">SBSKPOP 공식 유튜브 ↗</a>
+            </div>
+          </div>
+        </div>
+
+        <div class="tl-item" data-end="2026-12-24T23:00:00+09:00">
+          <div class="tl-date">
+            <div class="tl-day">12.24</div>
+            <div class="tl-time">목 16:30</div>
+          </div>
+          <div class="tl-info">
+            <div class="tl-title">2026 SBS 가요대전 DAY 1</div>
+            <div class="tl-desc">일산 킨텍스 제1전시장(본 공연 2·3·4홀 / 레드카펫 5홀 / 관객 출입구 2·3·4홀별 메인 게이트) · 티켓부스(5홀) 09:00 오픈 · 레드카펫 입장 12:00·행사 13:30 · 본 공연 입장 14:30·시작 16:30(TV 방송 16:50) · 스페셜 무대 2종(선후배 컬래버레이션·30주년 명곡 오마주) 모두 참여 확정(상대·선곡 미공개) · 입장 전 물품검사(반입 불가 품목 물품보관소 보관 권장, 현장 상황에 따라 시간 변동 가능)</div>
+            <div class="src-row">
+              <span class="src-badge press">언론</span>
+              <a class="src-link" href="https://news.sbs.co.kr/news/endPage.do?news_id=N1008837439" target="_blank" rel="noopener">SBS 뉴스 공식 라인업 ↗</a>
+              <a class="src-link" href="https://www.bntnews.co.kr/article/view/bnt202612170219" target="_blank" rel="noopener">bnt뉴스(스페셜 무대) ↗</a>
+              <span>·</span>
+              <span class="src-badge official">공식</span>
+              <a class="src-link" href="https://www.instagram.com/p/DhCDl4aEz-Z/" target="_blank" rel="noopener">@sbsgayo_official 운영안내 ↗</a>
+            </div>
+          </div>
+        </div>
+
+        <div class="tl-item" data-end="2026-12-26T23:30:00+09:00">
+          <div class="tl-date">
+            <div class="tl-day">12.26</div>
+            <div class="tl-time">토 21:20</div>
+          </div>
+          <div class="tl-info">
+            <div class="tl-title">2026 KBS 연예대상 40주년 축하 공연 · 원이·미나미 시상자</div>
+            <div class="tl-desc">여의도 KBS홀 · KBS 2TV 생방송 (MC 신동엽·성시경·트와이스 나연) · 리센느 축하 공연 + 원이·미나미 시상자 확정 · 방청 신청 12.15~12.20(일) 23:59 (KBS 공식 홈페이지, 만 18세 이상, 1인 2매)</div>
+            <div class="src-row">
+              <span class="src-badge press">언론</span>
+              <a class="src-link" href="https://sports.donga.com/ent/article/all/20261210/135173947/1" target="_blank" rel="noopener">스포츠동아 ↗</a>
+              <a class="src-link" href="https://enter.etoday.co.kr/news/view/306698" target="_blank" rel="noopener">비즈엔터(방청 오픈) ↗</a>
+              <a class="src-link" href="https://www.mydaily.co.kr/page/view/2026121708043217595" target="_blank" rel="noopener">마이데일리(시상자) ↗</a>
+            </div>
+          </div>
+        </div>
+
+        <div class="tl-item" data-end="2026-12-27T16:00:00+09:00">
+          <div class="tl-date">
+            <div class="tl-day">12.27</div>
+            <div class="tl-time">일 13:00</div>
+          </div>
+          <div class="tl-info">
+            <div class="tl-title">위드뮤 시즌그리팅 [PAGES OF YOUTH] 팬사인회</div>
+            <div class="tl-desc">비공개 대면 팬사인회 (당첨자 40명)</div>
+            <div class="src-row">
+              <span class="src-badge official">공식</span>
+              <a class="src-link" href="https://artist.mnetplus.world/main/stg/rescene-official/contents/6af686fbcca8df50a046b605" target="_blank" rel="noopener">Mnet Plus 공식 공지 ↗</a>
+            </div>
+          </div>
+        </div>
+
+        <div class="tl-item" data-end="2026-12-29T23:59:59+09:00">
+          <div class="tl-date">
+            <div class="tl-day">12.29</div>
+            <div class="tl-time">화 20:50</div>
+          </div>
+          <div class="tl-info">
+            <div class="tl-title">2026 MBC 방송연예대상</div>
+            <div class="tl-desc">미나미 공동 MC · 원이 시상자 출연</div>
+            <div class="src-row">
+              <span class="src-badge press">언론</span>
+              <a class="src-link" href="https://www.starnewskorea.com/broadcast-show/2026/12/08/2026120815505056701" target="_blank" rel="noopener">스타뉴스 ↗</a>
+            </div>
+          </div>
+        </div>
+
+        <div class="tl-item" data-end="2026-12-30T23:20:00+09:00">
+          <div class="tl-date">
+            <div class="tl-day">12.30</div>
+            <div class="tl-time">수 20:30</div>
+          </div>
+          <div class="tl-info">
+            <div class="tl-title">2026 뮤직뱅크 글로벌 페스티벌 인 재팬 DAY 2 방송 (리센느 출연)</div>
+            <div class="tl-desc">KBS 2TV·웨이브(20:30~23:20 예정 · 일본 KBS World·Hulu 동시 방송) · 12/13 도쿄 MUFG 스타디움 녹화분</div>
+            <div class="src-row">
+              <span class="src-badge press">언론</span>
+              <a class="src-link" href="https://news.kbs.co.kr/news/pc/view/view.do?ncd=8739313" target="_blank" rel="noopener">KBS 뉴스 ↗</a>
+              <span>·</span>
+              <a class="src-link" href="https://www.bntnews.co.kr/article/view/bnt202612130034" target="_blank" rel="noopener">bnt뉴스 ↗</a>
+            </div>
+          </div>
+        </div>
+
+        <div class="tl-item" data-end="2026-12-30T23:59:59+09:00">
+          <div class="tl-date">
+            <div class="tl-day">12.30</div>
+            <div class="tl-time">수 생방송</div>
+          </div>
+          <div class="tl-info">
+            <div class="tl-title">2026 SBS 연예대상 특별 무대 (이지혜·태리 모녀 콜라보)</div>
+            <div class="tl-desc">상암동 SBS 프리즘타워 · 이지혜·딸 태리와 'Pretty Girl' 세대 초월 콜라보 무대 예고 (방청 신청 ~12/22 23:59 · 시작 시각 미발표)</div>
+            <div class="src-row">
+              <span class="src-badge official">공식</span>
+              <a class="src-link" href="https://programs.sbs.co.kr/enter/2026entertainment/event/91239" target="_blank" rel="noopener">SBS 방청 신청 ↗</a>
+              <span>·</span>
+              <span class="src-badge press">언론</span>
+              <a class="src-link" href="https://news.nate.com/view/20261216n00324" target="_blank" rel="noopener">TV리포트(동상이몽2 보도) ↗</a>
+              <span>·</span>
+              <a class="src-link" href="https://www.tenasia.co.kr/article/2026121509614" target="_blank" rel="noopener">텐아시아(12/30 생방송) ↗</a>
+            </div>
+          </div>
+        </div>
+
+        <div class="tl-item" data-end="2026-12-31T20:00:00+09:00">
+          <div class="tl-date">
+            <div class="tl-day">12.31</div>
+            <div class="tl-time">목 19:00</div>
+          </div>
+          <div class="tl-info">
+            <div class="tl-title">UP 코노 시즌 2 (메이·제나 MC)</div>
+            <div class="tl-desc">SBSKPOP X INKIGAYO 유튜브 공개</div>
+            <div class="src-row">
+              <span class="src-badge official">공식</span>
+              <a class="src-link" href="https://www.youtube.com/@sbskpop" target="_blank" rel="noopener">SBSKPOP 공식 유튜브 ↗</a>
+            </div>
+          </div>
+        </div>
+
+        <div class="tl-item" data-end="2026-12-31T23:59:59+09:00">
+          <div class="tl-date">
+            <div class="tl-day">12.31</div>
+            <div class="tl-time">목</div>
+          </div>
+          <div class="tl-info">
+            <div class="tl-title">멜론 '2026 연말결산' 리센느 공개</div>
+            <div class="tl-desc">일상 콘텐츠 · 직접 꾸린 플레이리스트 · 포토카드 이벤트</div>
+            <div class="src-row">
+              <span class="src-badge official">공식</span>
+              <a class="src-link" href="https://teapawt.org/melon/status/2130861027340484799" target="_blank" rel="noopener">멜론 공식 X 공지 ↗</a>
+            </div>
+          </div>
+        </div>
+
+        <div class="tl-item" data-end="2027-01-01T00:30:00+09:00">
+          <div class="tl-date">
+            <div class="tl-day">12.31</div>
+            <div class="tl-time">목 20:50</div>
+          </div>
+          <div class="tl-info">
+            <div class="tl-title">2026 MBC 가요대제전 : 샤라웃</div>
+            <div class="tl-desc">총 37팀 출연 · 리센느 공식 라인업 합류 (생방송 · 일산 MBC 드림센터 공개홀) · 방청신청 12/16~12/21 23:59 (발표 12/24 · 1인 2매)</div>
+            <div class="src-row">
+              <span class="src-badge official">공식</span>
+              <a class="src-link" href="https://enews.imbc.com/News/RetrieveNewsInfo/528027" target="_blank" rel="noopener">iMBC 공식 보도 ↗</a>
+              <span>·</span>
+              <a class="src-link" href="https://m.imbc.com/program/info/1006947100000100000?seq=2414" target="_blank" rel="noopener">방청신청 안내 ↗</a>
+            </div>
+          </div>
+        </div>
+
+        <div class="tl-year-divider">
+          <span class="tl-year-badge">2027년</span>
+          <span class="tl-year-line"></span>
+        </div>
+        <div class="tl-month-divider">
+          <span class="tl-month-label">1월</span>
+          <span class="tl-month-line"></span>
+        </div>
+
+        <div class="tl-item" data-end="2027-01-10T23:59:59+09:00">
+          <div class="tl-date">
+            <div class="tl-day">01.10</div>
+            <div class="tl-time">일</div>
+          </div>
+          <div class="tl-info">
+            <div class="tl-title">제41회 골든디스크어워즈 (DAY 2)</div>
+            <div class="tl-desc">베트남 하노이 VEC 야외 특설무대</div>
+            <div class="src-row">
+              <span class="src-badge official">공식</span>
+              <a class="src-link" href="https://www.myloveidol.com/goldendisc/ko/" target="_blank" rel="noopener">골든디스크 투표 안내 ↗</a>
+            </div>
+          </div>
+        </div>
+
+        <div class="tl-item" data-end="2027-01-16T22:00:00+09:00">
+          <div class="tl-date">
+            <div class="tl-day">01.16</div>
+            <div class="tl-time">토 16:00</div>
+          </div>
+          <div class="tl-info">
+            <div class="tl-title">디 어워즈 2027 (D AWARDS)</div>
+            <div class="tl-desc">인천 남동체육관 (레드카펫 16:00 / 본식 17:30)</div>
+            <div class="src-row">
+              <span class="src-badge official">공식</span>
+              <a class="src-link" href="https://d-awards.world/" target="_blank" rel="noopener">디 어워즈 공식 홈페이지 ↗</a>
+            </div>
+          </div>
+        </div>
+
+        <div class="tl-item" data-end="2027-01-29T23:59:59+09:00">
+          <div class="tl-date">
+            <div class="tl-day">01.29</div>
+            <div class="tl-time">금 시상식</div>
+          </div>
+          <div class="tl-info">
+            <div class="tl-title">34주년 한터뮤직어워즈 2026 (HMA)</div>
+            <div class="tl-desc">고양 킨텍스 제1전시장 · 리센느 본상(TOP10)·인기상 등 후보 (현장 출연 여부 추후 확인)</div>
+            <div class="src-row">
+              <span class="src-badge official">공식</span>
+              <a class="src-link" href="https://awards.hanteo.com/" target="_blank" rel="noopener">한터 공식 홈페이지 ↗</a>
+              <span>·</span>
+              <a class="src-link" href="https://news.nate.com/view/20261215n03828" target="_blank" rel="noopener">스포츠경향 ↗</a>
+            </div>
+          </div>
+        </div>
+
+        <div class="tl-item" data-end="2027-01-31T22:00:00+09:00">
+          <div class="tl-date">
+            <div class="tl-day">01.31</div>
+            <div class="tl-time">일 18:00</div>
+          </div>
+          <div class="tl-info">
+            <div class="tl-title">뮤직앤드라마 [PULSE] 대면·영통 팬사인회</div>
+            <div class="tl-desc">1부 대면(40명, 18:00) · 종료 후 2부 1:1 영상통화(50명) · 응모 ~12/16</div>
+            <div class="src-row">
+              <span class="src-badge official">공식</span>
+              <a class="src-link" href="https://bit.ly/3XVzdLP" target="_blank" rel="noopener">뮤직앤드라마 공식 공지 ↗</a>
+            </div>
+          </div>
+        </div>
+
+        <div class="tl-month-divider">
+          <span class="tl-month-label">2월</span>
+          <span class="tl-month-line"></span>
+        </div>
+
+        <div class="tl-item" data-end="2027-02-21T22:00:00+09:00">
+          <div class="tl-date">
+            <div class="tl-day">02.19~21</div>
+            <div class="tl-time">금·토·일</div>
+          </div>
+          <div class="tl-info">
+            <div class="tl-title">첫 단독 콘서트 〈NOTES : BLOOMING〉 (서울 매진)</div>
+            <div class="tl-desc">올림픽공원 올림픽홀 (금 20:00 / 토 18:00 / 일 17:00)</div>
+            <div class="src-row">
+              <span class="src-badge press">언론</span>
+              <a class="src-link" href="https://www.topstarnews.net/news/articleView.html?idxno=16283549" target="_blank" rel="noopener">톱스타뉴스 ↗</a>
+            </div>
+          </div>
+        </div>
+
+        <div class="tl-month-divider">
+          <span class="tl-month-label">3월</span>
+          <span class="tl-month-line"></span>
+        </div>
+
+        <div class="tl-item">
+          <div class="tl-date">
+            <div class="tl-day">03.06~07</div>
+            <div class="tl-time">예상 · 18:00</div>
+          </div>
+          <div class="tl-info">
+            <div class="tl-title">〈NOTES : BLOOMING〉 대전 공연 (비공식·예상)</div>
+            <div class="tl-desc">대전컨벤션센터(DCC) 2·3·4홀 더뮤즈엔터테인먼트 대관 일정 기준 예상 (공식 미발표 · 추후 변경 가능)</div>
+            <div class="src-row">
+              <span class="src-badge unverified">예상</span>
+              <a class="src-link" href="http://www.dcckorea.or.kr/event/calendarList.do?menuKey=178" target="_blank" rel="noopener">대전컨벤션센터(DCC) 행사일정 ↗</a>
+            </div>
+          </div>
+        </div>
+
+        <div class="tl-item anniversary">
+          <div class="tl-date">
+            <div class="tl-day">03.26</div>
+            <div class="tl-time">금 기념일</div>
+          </div>
+          <div class="tl-info">
+            <div class="tl-title">🎉 리센느 데뷔 3주년</div>
+            <div class="tl-desc">2024년 3월 26일 데뷔 기념일</div>
+            <div class="src-row">
+              <span class="src-badge anniv">기념일</span>
+              <a class="src-link" href="https://artist.mnetplus.world/main/stg/rescene-official" target="_blank" rel="noopener">리센느 공식 Mnet Plus ↗</a>
+            </div>
+          </div>
+        </div>
+
+        <div class="tl-month-divider">
+          <span class="tl-month-label">5월</span>
+          <span class="tl-month-line"></span>
+        </div>
+
+        <div class="tl-item anniversary">
+          <div class="tl-date">
+            <div class="tl-day">05.25</div>
+            <div class="tl-time">화 생일</div>
+          </div>
+          <div class="tl-info">
+            <div class="tl-title">🎂 원이 생일</div>
+            <div class="tl-desc">2004년 5월 25일생 · 리센느 리더</div>
+            <div class="src-row">
+              <span class="src-badge anniv">생일</span>
+              <a class="src-link" href="https://artist.mnetplus.world/main/stg/rescene-official" target="_blank" rel="noopener">리센느 공식 Mnet Plus ↗</a>
+            </div>
+          </div>
+        </div>
+
+        <div class="tl-month-divider">
+          <span class="tl-month-label">8월</span>
+          <span class="tl-month-line"></span>
+        </div>
+
+        <div class="tl-item anniversary">
+          <div class="tl-date">
+            <div class="tl-day">08.19</div>
+            <div class="tl-time">목 생일</div>
+          </div>
+          <div class="tl-info">
+            <div class="tl-title">🎂 메이 생일</div>
+            <div class="tl-desc">2008년 8월 19일생</div>
+            <div class="src-row">
+              <span class="src-badge anniv">생일</span>
+              <a class="src-link" href="https://artist.mnetplus.world/main/stg/rescene-official" target="_blank" rel="noopener">리센느 공식 Mnet Plus ↗</a>
+            </div>
+          </div>
+        </div>
+
+        <div class="tl-month-divider">
+          <span class="tl-month-label">10월</span>
+          <span class="tl-month-line"></span>
+        </div>
+
+        <div class="tl-item anniversary">
+          <div class="tl-date">
+            <div class="tl-day">10.11</div>
+            <div class="tl-time">월 생일</div>
+          </div>
+          <div class="tl-info">
+            <div class="tl-title">🎂 리브 생일</div>
+            <div class="tl-desc">2006년 10월 11일생</div>
+            <div class="src-row">
+              <span class="src-badge anniv">생일</span>
+              <a class="src-link" href="https://artist.mnetplus.world/main/stg/rescene-official" target="_blank" rel="noopener">리센느 공식 Mnet Plus ↗</a>
+            </div>
+          </div>
+        </div>
+
+        <div class="tl-month-divider">
+          <span class="tl-month-label">11월</span>
+          <span class="tl-month-line"></span>
+        </div>
+
+        <div class="tl-item anniversary">
+          <div class="tl-date">
+            <div class="tl-day">11.27</div>
+            <div class="tl-time">토 생일</div>
+          </div>
+          <div class="tl-info">
+            <div class="tl-title">🎂 제나 생일</div>
+            <div class="tl-desc">2008년 11월 27일생</div>
+            <div class="src-row">
+              <span class="src-badge anniv">생일</span>
+              <a class="src-link" href="https://artist.mnetplus.world/main/stg/rescene-official" target="_blank" rel="noopener">리센느 공식 Mnet Plus ↗</a>
+            </div>
+          </div>
+        </div>
+
+        <div class="tl-item anniversary">
+          <div class="tl-date">
+            <div class="tl-day">11.29</div>
+            <div class="tl-time">월 생일</div>
+          </div>
+          <div class="tl-info">
+            <div class="tl-title">🎂 미나미 생일</div>
+            <div class="tl-desc">2006년 11월 29일생</div>
+            <div class="src-row">
+              <span class="src-badge anniv">생일</span>
+              <a class="src-link" href="https://artist.mnetplus.world/main/stg/rescene-official" target="_blank" rel="noopener">리센느 공식 Mnet Plus ↗</a>
+            </div>
+          </div>
+        </div>
+
+        <div class="tl-month-divider">
+          <span class="tl-month-label">일정 미정 · 추후 공지</span>
+          <span class="tl-month-line"></span>
+        </div>
+
+        <div class="tl-item">
+          <div class="tl-date">
+            <div class="tl-day">추후 공지</div>
+            <div class="tl-time">추가 공연</div>
+          </div>
+          <div class="tl-info">
+            <div class="tl-title">〈NOTES : BLOOMING〉 대전·광주·부산 공연 확정</div>
+            <div class="tl-desc">서울 전석 매진 기념 추가 공연 · 쿠팡플레이 단독 예매 (상세 일정 추후 공지)</div>
+            <div class="src-row">
+              <span class="src-badge official">공식</span>
+              <a class="src-link" href="https://x.com/CoupangPlay/status/2132267748692787380" target="_blank" rel="noopener">쿠팡플레이 공식 X ↗</a>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- 달력형 보기 (기본은 목록형, 토글 시 표시) -->
+      <div class="cal-view is-hidden" id="calView">
+        <div class="cal-toolbar">
+          <div class="cal-nav">
+            <button type="button" class="cal-nav-btn" id="calPrev" aria-label="이전 달">◀</button>
+            <div class="cal-title" id="calTitle" aria-live="polite">2026년 12월</div>
+            <button type="button" class="cal-nav-btn" id="calNext" aria-label="다음 달">▶</button>
+          </div>
+          <button type="button" class="cal-today-btn" id="calToday">오늘</button>
+        </div>
+        <div class="cal-filters" id="calFilters" role="group" aria-label="카테고리 필터">
+          <button type="button" class="cal-filter active" data-cat="all">전체</button>
+          <button type="button" class="cal-filter" data-cat="air"><span class="cal-dot air"></span>방송</button>
+          <button type="button" class="cal-filter" data-cat="show"><span class="cal-dot show"></span>공연·행사</button>
+          <button type="button" class="cal-filter" data-cat="fansign"><span class="cal-dot fansign"></span>팬사인회·이벤트</button>
+          <button type="button" class="cal-filter" data-cat="anniv"><span class="cal-dot anniv"></span>기념일</button>
+          <button type="button" class="cal-filter" data-cat="etc"><span class="cal-dot etc"></span>기타</button>
+        </div>
+        <div class="cal-week-head">
+          <span class="sun">일</span><span>월</span><span>화</span><span>수</span><span>목</span><span>금</span><span class="sat">토</span>
+        </div>
+        <div class="cal-grid" id="calGrid"></div>
+        <div class="cal-month-note is-hidden" id="calMonthNote">이 달에는 등록된 일정이 없습니다.</div>
+        <div class="cal-detail" id="calDetail"></div>
+        <div class="cal-undated" id="calUndated"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Panel 3: Goods & Collab -->
+  <section class="panel" id="panel-goods">
+    <div class="card">
+      <div class="card-head">
+        <h2 class="card-title">🛍️ 진행 중 굿즈 &amp; 콜라보</h2>
+        <span class="pill amber">모아보기</span>
+      </div>
+      <div class="filter-bar" data-filter-group="goods">
+        <button type="button" class="filter-btn active" data-filter="all">전체 (13)</button>
+        <button type="button" class="filter-btn fcfs" data-filter="fcfs">⚡ 선착순·소진 시 종료만 (6)</button>
+      </div>
+      <div class="goods-grid">
+        <div class="goods-card">
+          <div>
+            <div class="goods-name">플러스챗 RESCENE RE:CAP 미공개 포카 럭키드로우</div>
+            <div class="goods-lines">
+              <div class="goods-line">
+                <strong>기간 · 구매처</strong>12/17(목) 15:00 ~ 12/31(목) 23:59 KST · 플러스챗 RESCENE SHOP (가격 공지 미표기)
+              </div>
+              <div class="goods-line">
+                <strong>[Re:Scene] (PLVE·CD)</strong>1장당 미공개 포토카드 붕어빵 ver. 5종 중 1종 랜덤
+              </div>
+              <div class="goods-line">
+                <strong>[PULSE] (Standard·Wappen·Limited)</strong>1장당 미공개 포토카드 귀마개 ver. 5종 중 1종 랜덤
+              </div>
+              <div class="goods-line">
+                <strong>풀세트 · 배송</strong>같은 앨범 5장(버전 조합 가능) 한 주문 구매 시 5종 중복 없이 전부 증정 · 현장 수령 불가, 순차 배송
+              </div>
+            </div>
+          </div>
+          <div class="src-row">
+            <span class="src-badge official">공식</span>
+            <a class="src-link" href="https://artist.mnetplus.world/main/stg/rescene-official/contents/6b22194f668dcb78391e5618" target="_blank" rel="noopener">플러스챗 공식 공지 ↗</a>
+          </div>
+        </div>
+
+        <div class="goods-card" data-fcfs="true">
+          <div>
+            <div class="goods-name">리센느 × 가우디 전시 공식 MD <span class="fcfs-badge">⚡재고소진</span></div>
+            <div class="goods-desc">레미니 캐릭터 키링(25,000원)·금박 스티커(9,000원)·티켓 세트(10,000원)·아크릴 코스터(10,000원) · 12/17 순차 출고</div>
+          </div>
+          <div class="src-row">
+            <span class="src-badge mall">공식몰</span>
+            <a class="src-link" href="https://link.withmuu.com/YQc7yk" target="_blank" rel="noopener">위드뮤 판매 페이지 ↗</a>
+          </div>
+        </div>
+
+        <div class="goods-card">
+          <div>
+            <div class="goods-name">디아더스테이지 × 리센느 팝업·향수·핸드크림</div>
+            <div class="goods-lines">
+              <div class="goods-line">
+                <strong>오 드 퍼퓸 4종</strong>50mL 129,000원 · 10mL 29,000원
+                <div class="goods-subline">SOMETHING BERRY SPECIAL · NICE TO MEET ME · AFTERNOON TEASE · BED IDEA</div>
+              </div>
+              <div class="goods-line">
+                <strong>핸드크림</strong>50mL BED IDEA 29,000원 (카톡 선물하기 12/17 10:00 단독 · 타 향/세트 가격 준비 중)
+              </div>
+              <div class="goods-line">
+                <strong>향 노트</strong>
+                <div class="goods-subline">· Scene 02: 베르가못·만다린·복숭아·자스민·피오니·우디·머스크</div>
+                <div class="goods-subline">· Scene 03: 만다린·베르가못·블랙티·장미·시더우드·앰버 머스크</div>
+              </div>
+              <div class="goods-line">
+                <strong>성수 팝업</strong>12/17~27 예약 없이 방문 · 멤버 PICK·손편지 엽서 한정 (포토카드 공지 없음)
+              </div>
+            </div>
+          </div>
+          <div class="src-row">
+            <span class="src-badge mall">공식몰</span>
+            <a class="src-link" href="https://theotherstage.co.kr/" target="_blank" rel="noopener">디아더스테이지 공식 몰 ↗</a>
+            <span>·</span>
+            <span class="src-badge official">공식</span>
+            <a class="src-link" href="https://www.instagram.com/theotherstage_official/" target="_blank" rel="noopener">공식 인스타 ↗</a>
+            <span>·</span>
+            <a class="src-link" href="https://www.instagram.com/reel/Dg98kCrBGjb/" target="_blank" rel="noopener">Scene 02 릴스 ↗</a>
+            <span>·</span>
+            <a class="src-link" href="https://www.instagram.com/reel/DhAXAymhJ6X/" target="_blank" rel="noopener">Scene 03 릴스 ↗</a>
+            <span>·</span>
+            <a class="src-link" href="https://kko.to/unxcQgpeDW" target="_blank" rel="noopener">카톡 선물하기 ↗</a>
+          </div>
+        </div>
+
+        <div class="goods-card" data-fcfs="true">
+          <div>
+            <div class="goods-name">안원잘부 굿즈 스토어 3차 <span class="fcfs-badge">⚡재고소진</span></div>
+            <div class="goods-desc">2027 캘린더·백화요란 키링·마그넷·다이어리 등 판매 중</div>
+          </div>
+          <div class="src-row">
+            <span class="src-badge mall">공식몰</span>
+            <a class="src-link" href="https://helloiamwoni.com/product/list.html?cate_no=42" target="_blank" rel="noopener">안원잘부 스토어 ↗</a>
+          </div>
+        </div>
+
+        <div class="goods-card" data-fcfs="true">
+          <div>
+            <div class="goods-name">공식 응원봉 V2 (위드뮤) <span class="fcfs-badge">⚡재고소진</span></div>
+            <div class="goods-desc">고체 향수·헤드 악세사리 추가 · 12/21 이후 순차 발송</div>
+          </div>
+          <div class="src-row">
+            <span class="src-badge mall">공식몰</span>
+            <a class="src-link" href="https://link.withmuu.com/KWLFVS" target="_blank" rel="noopener">위드뮤 판매 페이지 ↗</a>
+          </div>
+        </div>
+
+        <div class="goods-card" data-fcfs="true">
+          <div>
+            <div class="goods-name">CU 원이 도시락 &amp; Bake405 빵 <span class="fcfs-badge">⚡점포선착순</span></div>
+            <div class="goods-desc">Bake405 빵 12/9부터 1·2차 포카 55종 동시 운영 · 리트와 메트 굿즈</div>
+          </div>
+          <div class="src-row">
+            <span class="src-badge press">언론</span>
+            <a class="src-link" href="https://www.inews24.com/view/2025405" target="_blank" rel="noopener">아이뉴스24 ↗</a>
+          </div>
+        </div>
+
+        <div class="goods-card" data-fcfs="true">
+          <div>
+            <div class="goods-name">할리스 × 리센느 콜라보 MD·케이크 <span class="fcfs-badge">⚡한정수량</span></div>
+            <div class="goods-desc">MD 3종 · 케이크 세트(포카 5종, ~2/23) · 홀리데이 세트 포카 · 할리스몰 에디션 포토키링</div>
+          </div>
+          <div class="src-row">
+            <span class="src-badge press">언론</span>
+            <a class="src-link" href="https://www.sentv.co.kr/article/view/sentv202609100178" target="_blank" rel="noopener">서울경제TV ↗</a>
+          </div>
+        </div>
+
+        <div class="goods-card" data-fcfs="true">
+          <div>
+            <div class="goods-name">카사베르디 × 리센느 미니포스터 5종 <span class="fcfs-badge">⚡재고소진</span></div>
+            <div class="goods-desc">카톡 선물하기 단독 · 유기농 레드와인 비니거 스틱 2박스 (24,900원)</div>
+          </div>
+          <div class="src-row">
+            <span class="src-badge mall">공식몰</span>
+            <a class="src-link" href="https://gift.kakao.com/product/13996977" target="_blank" rel="noopener">카카오톡 선물하기 ↗</a>
+          </div>
+        </div>
+
+        <div class="goods-card">
+          <div>
+            <div class="goods-name">우리은행 '우리 FIT 적금' 챌린지</div>
+            <div class="goods-desc">납입금 30만 원 이상 유지 고객 추첨 리센느 굿즈 5종 세트</div>
+          </div>
+          <div class="src-row">
+            <span class="src-badge press">언론</span>
+            <a class="src-link" href="https://www.sentv.co.kr/article/view/sentv202612010088" target="_blank" rel="noopener">서울경제TV ↗</a>
+          </div>
+        </div>
+
+        <div class="goods-card">
+          <div>
+            <div class="goods-name">티맵(TMAP) 차꾸미기 &amp; KREAM 키캡</div>
+            <div class="goods-desc">티맵 3D 레미니 차량 아이콘 5종 · KREAM 델라키 아티산 키캡</div>
+          </div>
+          <div class="src-row">
+            <span class="src-badge mall">공식몰</span>
+            <a class="src-link" href="https://kream.co.kr/brand-stores/remini" target="_blank" rel="noopener">KREAM 레미니샵 ↗</a>
+          </div>
+        </div>
+
+        <div class="goods-card">
+          <div>
+            <div class="goods-name">동화약품 큐립연고 × 리센느 새 패키지 · 30초 광고</div>
+            <div class="goods-desc">공식 홈페이지 리센느 화보 리뉴얼 · 프레쉬로즈향·마일드허브향(레드·그린 튜브) · 30초 광고 영상 공개</div>
+          </div>
+          <div class="src-row">
+            <span class="src-badge official">공식</span>
+            <a class="src-link" href="https://culip.co.kr/ko" target="_blank" rel="noopener">큐립 공식 홈페이지 ↗</a>
+            <span>·</span>
+            <a class="src-link" href="https://www.youtube.com/watch?v=B4lsbe4AsQM" target="_blank" rel="noopener">30초 광고 영상 ↗</a>
+          </div>
+        </div>
+
+        <div class="goods-card">
+          <div>
+            <div class="goods-name">⏳ (확인 대기) 삼성모바일 팝업 프로모션 × 리센느 사인 포토카드</div>
+            <div class="goods-lines">
+              <div class="goods-line">
+                <strong>기간 · 장소 (현장 안내판 사진 기준)</strong>2026.12.18(금) ~ 12.27(일) · 1F 팝업 본매장 (롯데백화점 본점 추정, 공식 온라인 공지 미확인)
+              </div>
+              <div class="goods-line">
+                <strong>혜택</strong>삼성 갤럭시 폴더블 계열 구매 시 리센느 친필 사인 포토카드 증정 · 100/200/300/500만원 이상 구매 시 롯데상품권 3/6/9/15만원 증정
+              </div>
+              <div class="goods-line">
+                <strong>미확인 사항</strong>포토카드 수량·멤버 랜덤 여부·실제 친필 여부(인쇄 사인 가능성) · 방문 전 매장 확인 권장
+              </div>
+            </div>
+          </div>
+          <div class="src-row">
+            <span class="src-badge unverified">미확인</span>
+            <span style="font-size:12px;color:var(--muted);">현장 안내판 제보 기준 · 온라인 공지 없음</span>
+          </div>
+        </div>
+
+        <div class="goods-card">
+          <div>
+            <div class="goods-name">⏳ (확인 대기) 포켓몬 × 리센느 스팸 세트</div>
+            <div class="goods-lines">
+              <div class="goods-line">
+                <strong>CU 27년 설 콜라보 (비공식·내부 발주 화면 제보)</strong>점포 예약발주 12/14(월) 10:30 ~ 12/18(금) 09:59 · 점포입고 2027.01.18(월)~01.25(월) 중
+              </div>
+              <div class="goods-line">
+                <strong>5종 (각 600G)</strong>리브(이브이)·메이(푸린)·미나미(이상해씨)·원이(파이리)·제나(꼬부기) 스팸
+              </div>
+              <div class="goods-line">
+                <strong>발주매가 · 참고</strong>15,900원(소비자가 아님) · 일반 소비자 예약/구매 방법은 공식 공지 확인 후 확정 예정
+              </div>
+            </div>
+          </div>
+          <div class="src-row">
+            <span class="src-badge unverified">미확인</span>
+            <a class="src-link" href="https://gall.dcinside.com/mgallery/board/view/?id=rescene1&no=1150031&page=1" target="_blank" rel="noopener">기존 제보 글 ↗</a>
+            <span>·</span>
+            <a class="src-link" href="https://gall.dcinside.com/mgallery/board/view/?id=rescene1&no=1190763" target="_blank" rel="noopener">발주화면 제보(12/17) ↗</a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+    </div><!-- /board-main -->
+  </div><!-- /board-layout -->
+
+  <div class="footer-note">
+    1인 제작 · 운영: <strong>@yoon___remine</strong> (IG·Threads) / <strong>@윤승-z6i</strong> (YouTube)<br>
+    2026.12.18 13:52 KST 기준 확인 · 검증 완료 · 모든 항목에 공식 공지/기사/판매처 출처를 함께 표기했습니다.<br>
+    이 페이지는 리마인이 만든 비공식 팬 페이지입니다. 일정은 변경될 수 있으니 공식 공지를 함께 확인해 주세요. 오류 제보 환영합니다.
+  </div>
+</div>
+
+<script>
+(function() {
+  function updateDday() {
+    var now = new Date();
+    var target = new Date('2027-02-19T00:00:00+09:00');
+    var todayMidnight = new Date(now.getFullYear(), now.getMonth(), now.getDate());
+    var targetMidnight = new Date(target.getFullYear(), target.getMonth(), target.getDate());
+    var diff = Math.round((targetMidnight - todayMidnight) / (1000 * 60 * 60 * 24));
+    var el = document.getElementById('ddayText');
+    if (!el) return;
+    if (diff > 0) el.textContent = 'D-' + diff;
+    else if (diff === 0) el.textContent = 'D-DAY';
+    else el.textContent = 'D+' + Math.abs(diff);
+  }
+  updateDday();
+
+  var tabBtns = document.querySelectorAll('.tab-btn');
+  var panels = document.querySelectorAll('.panel');
+  function setTab(name) {
+    tabBtns.forEach(function(b) {
+      b.classList.toggle('active', b.getAttribute('data-tab') === name);
+    });
+    panels.forEach(function(p) {
+      p.classList.toggle('active', p.id === 'panel-' + name);
+    });
+    try { sessionStorage.setItem('rescene_guide_tab', name); } catch (e) {}
+  }
+  tabBtns.forEach(function(btn) {
+    btn.addEventListener('click', function() {
+      setTab(btn.getAttribute('data-tab'));
+    });
+  });
+  try {
+    var saved = sessionStorage.getItem('rescene_guide_tab');
+    if (saved) setTab(saved);
+  } catch (e) {}
+
+  document.querySelectorAll('.filter-bar').forEach(function(bar) {
+    var group = bar.getAttribute('data-filter-group');
+    var panel = document.getElementById('panel-' + group);
+    if (!panel) return;
+    var items = panel.querySelectorAll(group === 'events' ? '.ev-item' : '.goods-card');
+    var btns = bar.querySelectorAll('.filter-btn');
+    btns.forEach(function(btn) {
+      btn.addEventListener('click', function() {
+        var mode = btn.getAttribute('data-filter');
+        btns.forEach(function(b) { b.classList.toggle('active', b === btn); });
+        items.forEach(function(item) {
+          var isFcfs = item.getAttribute('data-fcfs') === 'true';
+          var isVote = item.getAttribute('data-kind') === 'vote';
+          var isDaily = item.getAttribute('data-freq') === 'daily';
+          var hide = (mode === 'fcfs' && !isFcfs) ||
+                     (mode === 'vote' && !isVote) ||
+                     (mode === 'daily' && !isDaily);
+          item.classList.toggle('is-hidden', hide);
+        });
+      });
+    });
+  });
+  function updatePastItems() {
+    var now = Date.now();
+    document.querySelectorAll('[data-end]').forEach(function(el) {
+      var endStr = el.getAttribute('data-end');
+      if (!endStr) return;
+      var endMs = Date.parse(endStr);
+      if (isNaN(endMs)) return;
+      var isPast = now >= endMs;
+      el.classList.toggle('is-past', isPast);
+      var titleEl = el.querySelector('.tl-title, .today-name');
+      if (titleEl) {
+        var existing = titleEl.querySelector('.past-badge');
+        if (isPast && !existing) {
+          var badge = document.createElement('span');
+          badge.className = 'past-badge';
+          badge.textContent = '종료';
+          titleEl.appendChild(badge);
+        } else if (!isPast && existing) {
+          existing.remove();
+        }
+      }
+    });
+    var schedCountEl = document.getElementById('scheduleCount');
+    if (schedCountEl) {
+      schedCountEl.textContent = document.querySelectorAll('#panel-schedule .tl-item:not(.is-past)').length;
+    }
+  }
+  updatePastItems();
+  setInterval(updatePastItems, 60000);
+})();
+</script>
+<script>
+/* 달력형 보기: #schedule .tl-item DOM을 읽어 자동 생성 (별도 데이터 하드코딩 없음) */
+(function() {
+  var panel = document.getElementById('panel-schedule');
+  if (!panel) return;
+  var timeline = panel.querySelector('.timeline');
+  var calView = document.getElementById('calView');
+  var gridEl = document.getElementById('calGrid');
+  var titleEl = document.getElementById('calTitle');
+  var prevBtn = document.getElementById('calPrev');
+  var nextBtn = document.getElementById('calNext');
+  var todayBtn = document.getElementById('calToday');
+  var filterBar = document.getElementById('calFilters');
+  var detailEl = document.getElementById('calDetail');
+  var undatedEl = document.getElementById('calUndated');
+  var monthNote = document.getElementById('calMonthNote');
+  if (!timeline || !calView || !gridEl || !titleEl || !prevBtn || !nextBtn || !todayBtn || !filterBar || !detailEl || !undatedEl || !monthNote) return;
+
+  var CAT_LABEL = { air: '방송', show: '공연·행사', fansign: '팬사인회·이벤트', anniv: '기념일', etc: '기타' };
+  var DOW = ['일', '월', '화', '수', '목', '금', '토'];
+
+  function pad2(n) { return (n < 10 ? '0' : '') + n; }
+  function keyOf(y, m, d) { return y + '-' + pad2(m) + '-' + pad2(d); }
+  function daysInMonth(y, m) { return new Date(Date.UTC(y, m, 0)).getUTCDate(); }
+  function firstDow(y, m) { return new Date(Date.UTC(y, m - 1, 1)).getUTCDay(); }
+  function kstToday() {
+    var d = new Date(Date.now() + 9 * 3600 * 1000);
+    return { y: d.getUTCFullYear(), m: d.getUTCMonth() + 1, d: d.getUTCDate() };
+  }
+  function cleanText(el) {
+    return el ? el.textContent.replace(/\s+/g, ' ').trim() : '';
+  }
+  function titleText(el) {
+    if (!el) return '';
+    var clone = el.cloneNode(true);
+    var badge = clone.querySelector('.past-badge');
+    if (badge) badge.parentNode.removeChild(badge);
+    return clone.textContent.replace(/\s+/g, ' ').trim();
+  }
+
+  /* "12.17" / "12.18~20" / "12.18~01.05" / "02.19~21" → 시작·종료 일자 */
+  function parseDay(raw, ctxYear) {
+    var t = (raw || '').replace(/\s+/g, '');
+    var m = t.match(/^(\d{1,2})\.(\d{1,2})(?:~(\d{1,2})\.(\d{1,2})|~(\d{1,2}))?$/);
+    if (!m) return null;
+    var sm = parseInt(m[1], 10), sd = parseInt(m[2], 10), em, ed;
+    if (m[3] !== undefined) { em = parseInt(m[3], 10); ed = parseInt(m[4], 10); }
+    else if (m[5] !== undefined) { em = sm; ed = parseInt(m[5], 10); }
+    else { em = sm; ed = sd; }
+    if (sm < 1 || sm > 12 || em < 1 || em > 12 || sd < 1 || sd > 31 || ed < 1 || ed > 31) return null;
+    var sy = ctxYear || kstToday().y;
+    var ey = sy + (em < sm ? 1 : 0);
+    return { sy: sy, sm: sm, sd: sd, ey: ey, em: em, ed: ed };
+  }
+
+  function categorize(title, desc, time, isAnniv) {
+    if (isAnniv || /기념일|생일/.test(time || '')) return 'anniv';
+    var t = (title || '') + ' ' + (desc || '');
+    if (/팬사인회|영상통화|응모|샘플링|배포|팬미팅|팬싸/.test(t)) return 'fansign';
+    if (/콘서트|공연|팝업|사진전|시상식|무대인사|페스티벌|어워즈|전시/.test(t)) return 'show';
+    if (/방송|라이브|유튜브|ENA|디즈니|KBS|SBS|MBC|Mnet|라디오|본방|생방송|공개|MC|가요제전|음악방송/.test(t)) return 'air';
+    return 'etc';
+  }
+
+  function timeScore(ev) {
+    var m = (ev.timeText || '').match(/(\d{1,2}):(\d{2})/);
+    return m ? parseInt(m[1], 10) * 60 + parseInt(m[2], 10) : 24 * 60;
+  }
+
+  /* ---- .tl-item 자동 파싱 ---- */
+  var events = [];
+  var undated = [];
+  var curYear = null;
+
+  Array.prototype.forEach.call(timeline.children, function(node) {
+    if (node.classList.contains('tl-year-divider')) {
+      var yearBadge = node.querySelector('.tl-year-badge');
+      if (yearBadge) {
+        var ym = yearBadge.textContent.match(/(\d{4})/);
+        if (ym) curYear = parseInt(ym[1], 10);
+      }
+      return;
+    }
+    if (!node.classList.contains('tl-item')) return;
+
+    var dayText = cleanText(node.querySelector('.tl-day'));
+    var timeText = cleanText(node.querySelector('.tl-time'));
+    var title = titleText(node.querySelector('.tl-title'));
+    var desc = cleanText(node.querySelector('.tl-desc'));
+    var srcRow = node.querySelector('.src-row');
+    var isAnniv = node.classList.contains('anniversary');
+    var ev = {
+      dayText: dayText,
+      timeText: timeText,
+      title: title,
+      desc: desc,
+      isAnniv: isAnniv,
+      srcRow: srcRow ? srcRow.cloneNode(true) : null,
+      cat: categorize(title, desc, timeText, isAnniv)
+    };
+    var parsed = parseDay(dayText, curYear);
+    if (!parsed) { undated.push(ev); return; }
+    ev.sy = parsed.sy; ev.sm = parsed.sm; ev.sd = parsed.sd;
+    ev.ey = parsed.ey; ev.em = parsed.em; ev.ed = parsed.ed;
+    events.push(ev);
+  });
+
+  var byDate = {};
+  events.forEach(function(ev) {
+    var cursor = new Date(Date.UTC(ev.sy, ev.sm - 1, ev.sd));
+    var endMs = Date.UTC(ev.ey, ev.em - 1, ev.ed);
+    var guard = 0;
+    while (cursor.getTime() <= endMs && guard < 400) {
+      var k = keyOf(cursor.getUTCFullYear(), cursor.getUTCMonth() + 1, cursor.getUTCDate());
+      if (!byDate[k]) byDate[k] = [];
+      byDate[k].push(ev);
+      cursor.setUTCDate(cursor.getUTCDate() + 1);
+      guard++;
+    }
+  });
+  Object.keys(byDate).forEach(function(k) {
+    byDate[k].sort(function(a, b) { return timeScore(a) - timeScore(b); });
+  });
+
+  var bounds = (function() {
+    var min = null, max = null;
+    events.forEach(function(ev) {
+      if (!min || ev.sy < min.y || (ev.sy === min.y && ev.sm < min.m)) min = { y: ev.sy, m: ev.sm };
+      if (!max || ev.ey > max.y || (ev.ey === max.y && ev.em > max.m)) max = { y: ev.ey, m: ev.em };
+    });
+    return { min: min, max: max };
+  })();
+
+  var today = kstToday();
+  var activeCat = 'all';
+  var selKey = null;
+  var viewY = today.y;
+  var viewM = today.m;
+
+  function cmpMonth(y, m, o) { return (y - o.y) * 12 + (m - o.m); }
+  function clampMonth(y, m) {
+    if (!bounds.min) return { y: y, m: m };
+    if (cmpMonth(y, m, bounds.min) < 0) return { y: bounds.min.y, m: bounds.min.m };
+    if (cmpMonth(y, m, bounds.max) > 0) return { y: bounds.max.y, m: bounds.max.m };
+    return { y: y, m: m };
+  }
+
+  function catMatch(ev) { return activeCat === 'all' || ev.cat === activeCat; }
+  function visibleAt(k) { return (byDate[k] || []).filter(catMatch); }
+  function visibleKeys() {
+    return Object.keys(byDate).filter(function(k) { return visibleAt(k).length > 0; }).sort();
+  }
+
+  function firstVisibleInMonth() {
+    var total = daysInMonth(viewY, viewM);
+    var tk = keyOf(today.y, today.m, today.d);
+    var all = [];
+    for (var d = 1; d <= total; d++) {
+      var k = keyOf(viewY, viewM, d);
+      if (visibleAt(k).length) all.push(k);
+    }
+    var upcoming = all.filter(function(k) { return k >= tk; });
+    if (upcoming.length) return upcoming[0];
+    return all.length ? all[0] : null;
+  }
+
+  function syncSelectionToMonth() {
+    var prefix = viewY + '-' + pad2(viewM);
+    if (selKey && selKey.slice(0, 7) === prefix) return;
+    var k = firstVisibleInMonth();
+    selKey = k || keyOf(viewY, viewM, 1);
+  }
+
+  function buildCard(ev) {
+    var card = document.createElement('div');
+    card.className = 'cal-detail-card' + (ev.cat === 'anniv' ? ' anniversary' : '');
+
+    var top = document.createElement('div');
+    top.className = 'cal-detail-top';
+    var catChip = document.createElement('span');
+    catChip.className = 'cal-cat-chip cat-' + ev.cat;
+    catChip.textContent = CAT_LABEL[ev.cat];
+    top.appendChild(catChip);
+    var timeEl = document.createElement('span');
+    timeEl.className = 'cal-detail-time';
+    timeEl.textContent = ev.dayText + (ev.timeText ? ' · ' + ev.timeText : '');
+    top.appendChild(timeEl);
+    card.appendChild(top);
+
+    var titleEl2 = document.createElement('div');
+    titleEl2.className = 'cal-detail-title';
+    titleEl2.textContent = ev.title;
+    card.appendChild(titleEl2);
+
+    if (ev.desc) {
+      var descEl = document.createElement('div');
+      descEl.className = 'cal-detail-desc';
+      descEl.textContent = ev.desc;
+      card.appendChild(descEl);
+    }
+    if (ev.srcRow) card.appendChild(ev.srcRow.cloneNode(true));
+    return card;
+  }
+
+  function renderDetail() {
+    detailEl.textContent = '';
+    if (!selKey) return;
+    var parts = selKey.split('-');
+    var y = parseInt(parts[0], 10), m = parseInt(parts[1], 10), d = parseInt(parts[2], 10);
+    var dow = new Date(Date.UTC(y, m - 1, d)).getUTCDay();
+    var list = visibleAt(selKey);
+
+    var head = document.createElement('div');
+    head.className = 'cal-detail-head';
+    var dateEl = document.createElement('span');
+    dateEl.className = 'cal-detail-date';
+    dateEl.textContent = y + '.' + pad2(m) + '.' + pad2(d) + ' (' + DOW[dow] + ')';
+    var countEl = document.createElement('span');
+    countEl.className = 'cal-detail-count';
+    countEl.textContent = list.length ? '일정 ' + list.length + '건' : '등록된 일정 없음';
+    head.appendChild(dateEl);
+    head.appendChild(countEl);
+    detailEl.appendChild(head);
+
+    if (!list.length) {
+      var empty = document.createElement('div');
+      empty.className = 'cal-detail-empty';
+      empty.textContent = activeCat === 'all'
+        ? '이 날짜에는 등록된 일정이 없습니다.'
+        : CAT_LABEL[activeCat] + ' 일정이 없는 날짜입니다.';
+      detailEl.appendChild(empty);
+      return;
+    }
+    list.forEach(function(ev) { detailEl.appendChild(buildCard(ev)); });
+  }
+
+  function renderUndated() {
+    undatedEl.textContent = '';
+    var head = document.createElement('div');
+    head.className = 'cal-undated-title';
+    head.textContent = '📌 일정 미정 · 추후 공지';
+    undatedEl.appendChild(head);
+    var list = undated.filter(catMatch);
+    if (!list.length) {
+      var none = document.createElement('div');
+      none.className = 'cal-detail-empty';
+      none.textContent = '표시할 미정 일정이 없습니다.';
+      undatedEl.appendChild(none);
+      return;
+    }
+    list.forEach(function(ev) { undatedEl.appendChild(buildCard(ev)); });
+  }
+
+  function renderMonth() {
+    var clamped = clampMonth(viewY, viewM);
+    viewY = clamped.y;
+    viewM = clamped.m;
+    titleEl.textContent = viewY + '년 ' + viewM + '월';
+    prevBtn.disabled = bounds.min ? cmpMonth(viewY, viewM, bounds.min) <= 0 : true;
+    nextBtn.disabled = bounds.max ? cmpMonth(viewY, viewM, bounds.max) >= 0 : true;
+
+    gridEl.textContent = '';
+    var total = daysInMonth(viewY, viewM);
+    var startDow = firstDow(viewY, viewM);
+    var i;
+    for (i = 0; i < startDow; i++) {
+      var blank = document.createElement('div');
+      blank.className = 'cal-cell is-blank';
+      gridEl.appendChild(blank);
+    }
+
+    var maxChips = window.innerWidth < 560 ? 2 : 3;
+    var monthCount = 0;
+
+    for (var day = 1; day <= total; day++) {
+      var k = keyOf(viewY, viewM, day);
+      var dow = (startDow + day - 1) % 7;
+      var list = visibleAt(k);
+      monthCount += list.length;
+
+      var cell = document.createElement('button');
+      cell.type = 'button';
+      cell.className = 'cal-cell';
+      cell.setAttribute('data-date', k);
+      if (list.length) cell.classList.add('has-event');
+      if (dow === 0) cell.classList.add('is-sun');
+      if (dow === 6) cell.classList.add('is-sat');
+      if (viewY === today.y && viewM === today.m && day === today.d) cell.classList.add('is-today');
+      if (selKey === k) cell.classList.add('is-selected');
+      cell.setAttribute('aria-label',
+        viewY + '년 ' + viewM + '월 ' + day + '일' + (list.length ? ' 일정 ' + list.length + '건' : ''));
+
+      var num = document.createElement('span');
+      num.className = 'cal-daynum';
+      num.textContent = String(day);
+      cell.appendChild(num);
+
+      var shown = list.slice(0, maxChips);
+      shown.forEach(function(ev) {
+        var chip = document.createElement('span');
+        chip.className = 'cal-chip cat-' + ev.cat;
+        chip.textContent = ev.title;
+        chip.title = ev.title;
+        cell.appendChild(chip);
+      });
+      if (list.length > shown.length) {
+        var more = document.createElement('span');
+        more.className = 'cal-more';
+        more.textContent = '+' + (list.length - shown.length);
+        cell.appendChild(more);
+      }
+
+      (function(key) {
+        cell.addEventListener('click', function() {
+          selKey = key;
+          renderMonth();
+          renderDetail();
+        });
+      })(k);
+
+      gridEl.appendChild(cell);
+    }
+
+    monthNote.classList.toggle('is-hidden', monthCount > 0);
+  }
+
+  function renderAll() {
+    renderMonth();
+    renderDetail();
+    renderUndated();
+  }
+
+  /* 기본 선택: 오늘에 일정이 있으면 오늘, 없으면 가장 가까운 다가오는 일정 */
+  function initSelection() {
+    var tk = keyOf(today.y, today.m, today.d);
+    var key = null;
+    if (visibleAt(tk).length) {
+      key = tk;
+    } else {
+      var upcoming = visibleKeys().filter(function(k) { return k >= tk; });
+      if (upcoming.length) key = upcoming[0];
+      else {
+        var past = visibleKeys();
+        key = past.length ? past[past.length - 1] : null;
+      }
+    }
+    if (key) {
+      selKey = key;
+      var p = key.split('-');
+      viewY = parseInt(p[0], 10);
+      viewM = parseInt(p[1], 10);
+    } else {
+      var c = clampMonth(today.y, today.m);
+      viewY = c.y;
+      viewM = c.m;
+      selKey = keyOf(viewY, viewM, 1);
+    }
+  }
+
+  initSelection();
+  renderAll();
+
+  /* 보기 전환 */
+  var viewBtns = panel.querySelectorAll('.view-btn');
+  function setView(mode) {
+    Array.prototype.forEach.call(viewBtns, function(btn) {
+      var on = btn.getAttribute('data-view') === mode;
+      btn.classList.toggle('active', on);
+      btn.setAttribute('aria-pressed', on ? 'true' : 'false');
+    });
+    var isCal = mode === 'calendar';
+    timeline.classList.toggle('is-hidden', isCal);
+    calView.classList.toggle('is-hidden', !isCal);
+  }
+  Array.prototype.forEach.call(viewBtns, function(btn) {
+    btn.addEventListener('click', function() {
+      setView(btn.getAttribute('data-view'));
+    });
+  });
+
+  /* 월 이동 */
+  prevBtn.addEventListener('click', function() {
+    viewM -= 1;
+    if (viewM < 1) { viewM = 12; viewY -= 1; }
+    var c = clampMonth(viewY, viewM);
+    viewY = c.y; viewM = c.m;
+    syncSelectionToMonth();
+    renderMonth();
+    renderDetail();
+  });
+  nextBtn.addEventListener('click', function() {
+    viewM += 1;
+    if (viewM > 12) { viewM = 1; viewY += 1; }
+    var c = clampMonth(viewY, viewM);
+    viewY = c.y; viewM = c.m;
+    syncSelectionToMonth();
+    renderMonth();
+    renderDetail();
+  });
+  todayBtn.addEventListener('click', function() {
+    var c = clampMonth(today.y, today.m);
+    viewY = c.y; viewM = c.m;
+    if (viewY === today.y && viewM === today.m) {
+      var tk = keyOf(today.y, today.m, today.d);
+      selKey = visibleAt(tk).length ? tk : (firstVisibleInMonth() || tk);
+    } else {
+      syncSelectionToMonth();
+    }
+    renderMonth();
+    renderDetail();
+  });
+
+  /* 카테고리 필터 */
+  var filterBtns = filterBar.querySelectorAll('.cal-filter');
+  Array.prototype.forEach.call(filterBtns, function(btn) {
+    btn.addEventListener('click', function() {
+      activeCat = btn.getAttribute('data-cat') || 'all';
+      Array.prototype.forEach.call(filterBtns, function(b) {
+        b.classList.toggle('active', b === btn);
+      });
+      if (!selKey || !visibleAt(selKey).length) {
+        var k = firstVisibleInMonth();
+        if (k) selKey = k;
+      }
+      renderMonth();
+      renderDetail();
+      renderUndated();
+    });
+  });
+
+  /* 화면 폭 변경 시 칩 개수 재계산 */
+  var resizeTimer = null;
+  window.addEventListener('resize', function() {
+    if (resizeTimer) clearTimeout(resizeTimer);
+    resizeTimer = setTimeout(function() { renderMonth(); }, 180);
+  });
+})();
+</script>
+<script>
+/* v1.6.39 · 사이드바 메뉴 트리 / 모바일 슬라이드 드로어
+   - 개수 배지는 DOM(#eventCount·#scheduleCount·굿즈 .stat-val)에서 읽어 자동 동기화(하드코딩 없음)
+   - 메뉴 항목은 실제 탭·필터·보기 버튼을 클릭해 기존 동작을 그대로 재사용하고,
+     본문에서 탭·필터·보기를 바꿔도 active 표시가 양방향으로 따라간다. */
+(function() {
+  var sideNav = document.getElementById('sideNav');
+  if (!sideNav) return;
+
+  var backdrop = document.getElementById('menuBackdrop');
+  var menuBtn = document.getElementById('menuBtn');
+  var closeBtn = document.getElementById('snClose');
+  var docEl = document.documentElement;
+  var mq = window.matchMedia('(min-width: 960px)');
+
+  function each(list, fn) { Array.prototype.forEach.call(list, fn); }
+  function isDesktop() { return mq.matches; }
+
+  /* ---------- 드로어 열기 / 닫기 ---------- */
+  function openDrawer() {
+    if (isDesktop()) return;
+    sideNav.classList.add('open');
+    if (backdrop) backdrop.classList.add('open');
+    document.body.classList.add('menu-open');
+    if (menuBtn) menuBtn.setAttribute('aria-expanded', 'true');
+  }
+
+  function closeDrawer() {
+    var wasOpen = sideNav.classList.contains('open');
+    sideNav.classList.remove('open');
+    if (backdrop) backdrop.classList.remove('open');
+    document.body.classList.remove('menu-open');
+    if (menuBtn) menuBtn.setAttribute('aria-expanded', 'false');
+    return wasOpen;
+  }
+
+  if (menuBtn) {
+    menuBtn.addEventListener('click', function() {
+      if (sideNav.classList.contains('open')) closeDrawer();
+      else openDrawer();
+    });
+  }
+  if (closeBtn) closeBtn.addEventListener('click', closeDrawer);
+  if (backdrop) backdrop.addEventListener('click', closeDrawer);
+  document.addEventListener('keydown', function(e) {
+    if (e.key === 'Escape' || e.key === 'Esc' || e.keyCode === 27) closeDrawer();
+  });
+  var onMqChange = function() { if (isDesktop()) closeDrawer(); };
+  if (mq.addEventListener) mq.addEventListener('change', onMqChange);
+  else if (mq.addListener) mq.addListener(onMqChange);
+
+  /* ---------- 본문 버튼 제어 헬퍼 ---------- */
+  function fire(el) { if (el) el.click(); }
+
+  function tabBtn(name) {
+    return document.querySelector('.tab-btn[data-tab="' + name + '"]');
+  }
+
+  function filterBtn(group, mode) {
+    var bar = document.querySelector('.filter-bar[data-filter-group="' + group + '"]');
+    return bar ? bar.querySelector('.filter-btn[data-filter="' + mode + '"]') : null;
+  }
+
+  function viewBtn(mode) {
+    return document.querySelector('.view-btn[data-view="' + mode + '"]');
+  }
+
+  function scrollToEl(el) {
+    if (!el) return;
+    var y = el.getBoundingClientRect().top + (window.pageYOffset || docEl.scrollTop || 0) - 10;
+    if (y < 0) y = 0;
+    try { window.scrollTo({ top: y, behavior: 'smooth' }); }
+    catch (err) { window.scrollTo(0, y); }
+  }
+
+  function contentTop() {
+    return document.querySelector('.tabs-bar') || document.querySelector('.board-main');
+  }
+
+  function goToday() {
+    closeDrawer();
+    scrollToEl(document.querySelector('.today-box'));
+  }
+
+  function goTab(name) {
+    fire(tabBtn(name));
+    closeDrawer();
+    syncTree();
+    scrollToEl(contentTop());
+  }
+
+  function goFilter(group, mode) {
+    fire(tabBtn(group));
+    var b = filterBtn(group, mode);
+    if (b && !b.classList.contains('active')) fire(b);
+    closeDrawer();
+    syncTree();
+    scrollToEl(contentTop());
+  }
+
+  function goView(mode) {
+    fire(tabBtn('schedule'));
+    var b = viewBtn(mode);
+    if (b && !b.classList.contains('active')) fire(b);
+    closeDrawer();
+    syncTree();
+    scrollToEl(contentTop());
+  }
+
+  /* ---------- 양방향 active 동기화 ---------- */
+  function currentTab() {
+    var b = document.querySelector('.tab-btn.active');
+    return b ? b.getAttribute('data-tab') : 'events';
+  }
+
+  function currentFilter(group) {
+    var bar = document.querySelector('.filter-bar[data-filter-group="' + group + '"]');
+    var b = bar ? bar.querySelector('.filter-btn.active') : null;
+    return b ? b.getAttribute('data-filter') : 'all';
+  }
+
+  function currentView() {
+    var b = document.querySelector('.view-btn.active');
+    return b ? b.getAttribute('data-view') : 'list';
+  }
+
+  function syncTree() {
+    var tab = currentTab();
+    var state = {
+      events: currentFilter('events'),
+      schedule: currentView(),
+      goods: currentFilter('goods')
+    };
+    each(sideNav.querySelectorAll('.sn-group'), function(group) {
+      var name = group.getAttribute('data-group');
+      var on = (name === tab);
+      var parent = group.querySelector('.sn-parent');
+      if (parent) parent.classList.toggle('is-current', on);
+      each(group.querySelectorAll('.sn-sub-item'), function(item) {
+        var key = item.getAttribute('data-filter') || item.getAttribute('data-view');
+        item.classList.toggle('is-active', on && key === state[name]);
+      });
+    });
+  }
+
+  /* ---------- 메뉴 클릭 ---------- */
+  sideNav.addEventListener('click', function(e) {
+    var node = e.target;
+    if (!node || !node.closest) return;
+
+    var sub = node.closest('.sn-sub-item');
+    if (sub) {
+      var groupEl = sub.closest('.sn-group');
+      var group = groupEl ? groupEl.getAttribute('data-group') : '';
+      var view = sub.getAttribute('data-view');
+      if (view) goView(view);
+      else goFilter(group, sub.getAttribute('data-filter') || 'all');
+      return;
+    }
+
+    var item = node.closest('.sn-item');
+    if (!item) return;
+    var act = item.getAttribute('data-act');
+    if (act === 'today') goToday();
+    else if (act === 'tab') goTab(item.getAttribute('data-tab'));
+  });
+
+  /* 본문 탭·필터·보기를 직접 눌렀을 때도 메뉴 표시를 맞춘다.
+     (본문 핸들러가 각 버튼에 먼저 붙어 있어 문서 버블 단계에서는 이미 상태가 반영돼 있음) */
+  document.addEventListener('click', function(e) {
+    var node = e.target;
+    if (!node || !node.closest) return;
+    if (node.closest('.tab-btn') || node.closest('.filter-btn') || node.closest('.view-btn')) {
+      syncTree();
+    }
+  });
+
+  /* ---------- 개수 배지: DOM에서 읽어 동기화 ---------- */
+  function goodsStatEl() {
+    var boxes = document.querySelectorAll('.hero-stats .stat-box');
+    for (var i = 0; i < boxes.length; i++) {
+      var lbl = boxes[i].querySelector('.stat-lbl');
+      if (lbl && lbl.textContent.indexOf('굿즈') !== -1) {
+        return boxes[i].querySelector('.stat-val');
+      }
+    }
+    return null;
+  }
+
+  function setBadges(key, value) {
+    each(sideNav.querySelectorAll('.sn-badge[data-count="' + key + '"]'), function(el) {
+      var next = (value == null) ? '' : String(value).replace(/\s+/g, '');
+      if (el.textContent !== next) el.textContent = next;
+    });
+  }
+
+  function refreshCounts() {
+    var ec = document.getElementById('eventCount');
+    var sc = document.getElementById('scheduleCount');
+    var gc = goodsStatEl();
+    setBadges('eventCount', ec ? ec.textContent : '');
+    setBadges('scheduleCount', sc ? sc.textContent : '');
+    setBadges('goodsCount', gc ? gc.textContent : '');
+  }
+
+  refreshCounts();
+  syncTree();
+
+  /* ---------- 상단 배너 통계 카드 → 해당 탭으로 이동 (v1.6.40) ---------- */
+  each(document.querySelectorAll('.hero-stats .stat-box[data-goto]'), function(box) {
+    function activate() { goTab(box.getAttribute('data-goto')); }
+    box.addEventListener('click', function(e) {
+      e.preventDefault();
+      activate();
+    });
+    box.addEventListener('keydown', function(e) {
+      var key = e.key;
+      if (key === 'Enter' || key === ' ' || key === 'Spacebar' || e.keyCode === 13 || e.keyCode === 32) {
+        e.preventDefault();
+        activate();
+      }
+    });
+  });
+
+  if (window.MutationObserver) {
+    var stats = document.querySelector('.hero-stats');
+    if (stats) {
+      new MutationObserver(function() { refreshCounts(); }).observe(stats, {
+        subtree: true,
+        childList: true,
+        characterData: true
+      });
+    }
+  }
+})();
+</script>
+</body>
+</html>
