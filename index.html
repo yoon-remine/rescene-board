@@ -1869,7 +1869,7 @@
         </div>
         <div class="last-checked" id="lastChecked">
           <span class="pulse-dot" aria-hidden="true"></span>
-          <span>마지막 확인 · 2026.12.20 00:31 KST</span>
+          <span>마지막 확인 · 2026.12.20 00:36 KST</span>
         </div>
       </div>
       <div class="dday-pill">
@@ -3359,7 +3359,7 @@
 
   <div class="footer-note">
     1인 제작 · 운영: <strong>@yoon___remine</strong> (IG·Threads) / <strong>@윤승-z6i</strong> (YouTube)<br>
-    2026.12.20 00:31 KST 기준 확인 · 검증 완료 · 모든 항목에 공식 공지/기사/판매처 출처를 함께 표기했습니다.<br>
+    2026.12.20 00:36 KST 기준 확인 · 검증 완료 · 모든 항목에 공식 공지/기사/판매처 출처를 함께 표기했습니다.<br>
     이 페이지는 리마인이 만든 비공식 팬 페이지입니다. 일정은 변경될 수 있으니 공식 공지를 함께 확인해 주세요. 오류 제보 환영합니다.
   </div>
 </div>
@@ -3465,6 +3465,33 @@
     document.addEventListener('keydown', function(e) {
       if (e.key === 'Escape' && modal.classList.contains('open')) closeVideo();
     });
+
+    function extractYtId(href) {
+      if (!href) return '';
+      var m = href.match(/(?:youtube\.com\/(?:watch\?.*v=|shorts\/|embed\/)|youtu\.be\/)([A-Za-z0-9_-]{11})/);
+      return m ? m[1] : '';
+    }
+    function handleYtAppClick(e) {
+      var a = e.target && e.target.closest ? e.target.closest('a[href]') : null;
+      if (!a) return;
+      var href = a.getAttribute('href') || '';
+      var vid = extractYtId(href);
+      if (!vid) return;
+      var ua = navigator.userAgent || '';
+      var isAndroid = /Android/i.test(ua);
+      var isIOS = /iPhone|iPad|iPod/i.test(ua);
+      if (!isAndroid && !isIOS) return;
+      e.preventDefault();
+      var webUrl = 'https://www.youtube.com/watch?v=' + vid;
+      if (isAndroid) {
+        location.href = 'intent://www.youtube.com/watch?v=' + vid + '#Intent;package=com.google.android.youtube;scheme=https;S.browser_fallback_url=' + encodeURIComponent(webUrl) + ';end';
+      } else {
+        var timer = setTimeout(function() { window.open(webUrl, '_blank', 'noopener'); }, 900);
+        window.addEventListener('pagehide', function() { clearTimeout(timer); }, { once: true });
+        location.href = 'youtube://www.youtube.com/watch?v=' + vid;
+      }
+    }
+    document.addEventListener('click', handleYtAppClick);
   })();
   function updatePastItems() {
     var now = Date.now();
