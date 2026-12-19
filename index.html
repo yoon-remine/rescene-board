@@ -1668,7 +1668,7 @@
         </div>
         <div class="last-checked" id="lastChecked">
           <span class="pulse-dot" aria-hidden="true"></span>
-          <span>마지막 확인 · 2026.12.20 00:05 KST</span>
+          <span>마지막 확인 · 2026.12.20 00:09 KST</span>
         </div>
       </div>
       <div class="dday-pill">
@@ -2946,7 +2946,7 @@
 
   <div class="footer-note">
     1인 제작 · 운영: <strong>@yoon___remine</strong> (IG·Threads) / <strong>@윤승-z6i</strong> (YouTube)<br>
-    2026.12.20 00:05 KST 기준 확인 · 검증 완료 · 모든 항목에 공식 공지/기사/판매처 출처를 함께 표기했습니다.<br>
+    2026.12.20 00:09 KST 기준 확인 · 검증 완료 · 모든 항목에 공식 공지/기사/판매처 출처를 함께 표기했습니다.<br>
     이 페이지는 리마인이 만든 비공식 팬 페이지입니다. 일정은 변경될 수 있으니 공식 공지를 함께 확인해 주세요. 오류 제보 환영합니다.
   </div>
 </div>
@@ -3039,6 +3039,28 @@
   }
   updatePastItems();
   setInterval(updatePastItems, 60000);
+
+  function getKstInfo() {
+    var kst = new Date(Date.now() + 9 * 3600 * 1000);
+    var y = kst.getUTCFullYear();
+    var m = String(kst.getUTCMonth() + 1).padStart(2, '0');
+    var d = String(kst.getUTCDate()).padStart(2, '0');
+    return {
+      dayStr: y + '-' + m + '-' + d,
+      minutes: kst.getUTCHours() * 60 + kst.getUTCMinutes()
+    };
+  }
+  var initialKstDay = getKstInfo().dayStr;
+  setInterval(function() {
+    var cur = getKstInfo();
+    if (cur.dayStr !== initialKstDay && cur.minutes >= 6) {
+      try {
+        if (sessionStorage.getItem('rescene_midnight_reloaded') === cur.dayStr) return;
+        sessionStorage.setItem('rescene_midnight_reloaded', cur.dayStr);
+      } catch (e) {}
+      location.reload();
+    }
+  }, 60000);
 })();
 </script>
 <script>
