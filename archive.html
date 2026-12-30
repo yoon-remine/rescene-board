@@ -279,6 +279,46 @@
     white-space: nowrap;
   }
   .shown-count b { color: var(--accent-text); font-family: 'JetBrains Mono', monospace; }
+  .sort-row {
+    display: flex;
+    align-items: center;
+    justify-content: flex-end;
+    gap: 8px;
+    margin-top: 8px;
+  }
+  .sort-label {
+    font-size: 11px;
+    font-weight: 700;
+    color: var(--text-muted);
+    letter-spacing: 0.02em;
+  }
+  .sort-toggle {
+    display: inline-flex;
+    gap: 2px;
+    padding: 2px;
+    border: 1px solid var(--border);
+    border-radius: 999px;
+    background: var(--bg-card);
+  }
+  .sbtn {
+    font-family: inherit;
+    font-size: 11.5px;
+    font-weight: 700;
+    border: 0;
+    background: transparent;
+    color: var(--text-sub);
+    border-radius: 999px;
+    padding: 5px 11px;
+    cursor: pointer;
+    line-height: 1.3;
+    transition: background .15s ease, color .15s ease;
+  }
+  .sbtn:hover { color: var(--accent-text); }
+  .sbtn:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+  .sbtn.active {
+    background: var(--accent);
+    color: #fff;
+  }
 
   /* 챕터 (월별) */
   .chapter { margin-top: 18px; }
@@ -574,6 +614,13 @@
       <label class="sr-only" for="archSearch">키워드 검색</label>
       <input id="archSearch" type="search" placeholder="🔍 제목·설명·키워드 검색 (예: 수상, 투표, 미나미)" autocomplete="off" inputmode="search">
       <span class="shown-count" aria-live="polite">표시 <b id="archShown">49</b>건</span>
+    </div>
+    <div class="sort-row">
+      <span class="sort-label" id="archSortLabel">정렬</span>
+      <div class="sort-toggle" role="group" aria-labelledby="archSortLabel">
+        <button type="button" class="sbtn active" data-sort="desc" aria-pressed="true">최신순</button>
+        <button type="button" class="sbtn" data-sort="asc" aria-pressed="false">오래된순</button>
+      </div>
     </div>
   </div>
 
@@ -1377,7 +1424,56 @@
   var input = document.getElementById('archSearch');
   var empty = document.getElementById('archEmpty');
   var shownEl = document.getElementById('archShown');
+  var sortBtns = Array.prototype.slice.call(document.querySelectorAll('.sbtn'));
+  var mainEl = document.getElementById('chronicle');
   var mode = 'all';
+  var sortMode = 'desc';
+
+  // 최신순(desc) 기준이 되는 원래 DOM 순서를 기억해 둔다.
+  var baseChapters = chapters.slice();
+  var baseEntries = baseChapters.map(function (ch) {
+    var ol = ch.querySelector('ol.chron');
+    return ol ? Array.prototype.slice.call(ol.querySelectorAll('.entry')) : [];
+  });
+
+  function sortAll(next) {
+    sortMode = (next === 'asc') ? 'asc' : 'desc';
+    var chOrder = baseChapters.map(function (ch, i) {
+      return { ch: ch, i: i, m: ch.getAttribute('data-month') || '' };
+    });
+    chOrder.sort(function (a, b) {
+      if (sortMode === 'asc' && a.m !== b.m) return a.m < b.m ? -1 : 1;
+      return a.i - b.i;
+    });
+    chOrder.forEach(function (it) {
+      if (mainEl) mainEl.appendChild(it.ch);
+      var ol = it.ch.querySelector('ol.chron');
+      if (!ol) return;
+      var arr = baseEntries[baseChapters.indexOf(it.ch)].map(function (el, i) {
+        return { el: el, i: i, d: el.getAttribute('data-date') || '' };
+      });
+      arr.sort(function (a, b) {
+        if (sortMode === 'asc' && a.d !== b.d) return a.d < b.d ? -1 : 1;
+        return a.i - b.i;
+      });
+      arr.forEach(function (e) { ol.appendChild(e.el); });
+    });
+    chOrder.forEach(function (it, idx) {
+      var no = it.ch.querySelector('.chapter-no');
+      if (no) no.textContent = 'CH.' + (idx + 1 < 10 ? '0' : '') + (idx + 1);
+    });
+    sortBtns.forEach(function (b) {
+      var on = (b.getAttribute('data-sort') === sortMode);
+      b.classList.toggle('active', on);
+      b.setAttribute('aria-pressed', on ? 'true' : 'false');
+    });
+  }
+
+  sortBtns.forEach(function (btn) {
+    btn.addEventListener('click', function () {
+      sortAll(btn.getAttribute('data-sort'));
+    });
+  });
 
   function apply() {
     var term = ((input && input.value) || '').trim().toLowerCase();
@@ -1423,6 +1519,8 @@
       var target = document.querySelector('.fbtn[data-filter="' + m[1] + '"]');
       if (target) target.click();
     }
+    var sm = /[?&]sort=(asc|desc)/.exec(location.search);
+    if (sm && sm[1] === 'asc') sortAll('asc');
   } catch (e) {}
 
   apply();
