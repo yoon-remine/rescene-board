@@ -1869,7 +1869,7 @@
         </div>
         <div class="last-checked" id="lastChecked">
           <span class="pulse-dot" aria-hidden="true"></span>
-          <span>마지막 확인 · 2026.12.30 05:50 KST</span>
+          <span>마지막 확인 · 2026.12.30 16:53 KST</span>
         </div>
       </div>
       <div class="dday-pill">
@@ -1888,7 +1888,7 @@
         <div class="stat-lbl">다가오는 일정</div>
       </div>
       <div class="stat-box" data-goto="goods" role="button" tabindex="0">
-        <div class="stat-val">23</div>
+        <div class="stat-val" id="goodsCount">23</div>
         <div class="stat-lbl">굿즈·콜라보</div>
       </div>
       <div class="stat-box" data-goto="videos" role="button" tabindex="0">
@@ -2047,7 +2047,7 @@
       <div class="filter-bar" data-filter-group="events">
         <button type="button" class="filter-btn active" data-filter="all">전체 (14)</button>
         <button type="button" class="filter-btn" data-filter="vote">🗳️ 투표만 (5)</button>
-        <button type="button" class="filter-btn" data-filter="daily">📅 매일·출석 (7)</button>
+        <button type="button" class="filter-btn" data-filter="daily">📅 매일·출석 (6)</button>
         <button type="button" class="filter-btn fcfs" data-filter="fcfs">⚡ 선착순·한정 (1)</button>
       </div>
       <div class="ev-grid">
@@ -4116,10 +4116,9 @@
 <script>
 (function() {
   function updateDday() {
-    var now = new Date();
-    var target = new Date('2027-02-19T00:00:00+09:00');
-    var todayMidnight = new Date(now.getFullYear(), now.getMonth(), now.getDate());
-    var targetMidnight = new Date(target.getFullYear(), target.getMonth(), target.getDate());
+    var kstNow = new Date(Date.now() + 9 * 3600 * 1000);
+    var todayMidnight = Date.UTC(kstNow.getUTCFullYear(), kstNow.getUTCMonth(), kstNow.getUTCDate());
+    var targetMidnight = Date.UTC(2027, 1, 19);
     var diff = Math.round((targetMidnight - todayMidnight) / (1000 * 60 * 60 * 24));
     var el = document.getElementById('ddayText');
     if (!el) return;
@@ -4187,16 +4186,33 @@
     var closeBtn = document.getElementById('vidModalClose');
     if (!modal || !frame || !titleEl || !extEl || !closeBtn) return;
 
+    var modalPushed = false;
     function openVideo(vid, title, url) {
       titleEl.textContent = title || '영상 재생';
       extEl.href = url || ('https://www.youtube.com/watch?v=' + vid);
       frame.src = 'https://www.youtube.com/embed/' + encodeURIComponent(vid) + '?autoplay=1&rel=0';
+      if (!modal.classList.contains('open')) {
+        try {
+          history.pushState({ resceneVidModal: true }, '');
+          modalPushed = true;
+        } catch (e) { modalPushed = false; }
+      }
       modal.classList.add('open');
     }
-    function closeVideo() {
+    function closeVideo(fromPop) {
+      if (!modal.classList.contains('open')) return;
       modal.classList.remove('open');
       frame.src = '';
+      if (fromPop !== true && modalPushed) {
+        modalPushed = false;
+        try { history.back(); } catch (e) {}
+      } else if (fromPop === true) {
+        modalPushed = false;
+      }
     }
+    window.addEventListener('popstate', function() {
+      if (modal.classList.contains('open')) closeVideo(true);
+    });
     document.querySelectorAll('.vid-card').forEach(function(card) {
       var vid = card.getAttribute('data-vid');
       var url = card.getAttribute('data-url');
@@ -4360,8 +4376,11 @@
   }
 
   function timeScore(ev) {
-    var m = (ev.timeText || '').match(/(\d{1,2}):(\d{2})/);
-    return m ? parseInt(m[1], 10) * 60 + parseInt(m[2], 10) : 24 * 60;
+    var t = (ev.timeText || '').trim();
+    if (ev.cat === 'anniv' || /종일|기념일|생일|발매|출시/.test(t)) return -1;
+    var m = t.match(/(\d{1,2}):(\d{2})/);
+    if (m) return parseInt(m[1], 10) * 60 + parseInt(m[2], 10);
+    return 24 * 60 + 1;
   }
 
   /* ---- .tl-item 자동 파싱 ---- */
