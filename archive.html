@@ -1,0 +1,1432 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<title>📖 리센느 연대기 — 지난 기록 아카이브 (RESCENE)</title>
+<meta name="description" content="리센느(RESCENE)의 종료된 이벤트·투표·지난 일정과 수상 기록을 날짜순으로 모아 둔 지난 기록 아카이브(연대기). 공식 공지·보도 출처와 함께 정리했습니다.">
+<meta property="og:type" content="website">
+<meta property="og:title" content="📖 리센느 연대기 — 지난 기록 아카이브">
+<meta property="og:description" content="종료된 이벤트·투표·일정과 수상 기록을 날짜순으로 모아 둔 리센느 연대기.">
+<meta property="og:url" content="https://yoon-remine.github.io/rescene-board/archive.html">
+<meta property="og:image" content="https://yoon-remine.github.io/rescene-board/og.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="canonical" href="https://yoon-remine.github.io/rescene-board/archive.html">
+<link rel="icon" href="favicon.ico" sizes="any">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<meta name="google-site-verification" content="SeDRwDw0tI77cTl6LwuiZWoVKeCraPP96RQKgOcH8JY" />
+<meta name="naver-site-verification" content="d8a547b217def6b81cc9de6d7966c6c1652a9109" />
+<style>
+  :root {
+    --bg: #faf7fc;
+    --bg-card: #ffffff;
+    --bg-soft: #f3ecf9;
+    --hero: linear-gradient(135deg, #2d1b4e 0%, #522d80 55%, #7b43a8 100%);
+    --text: #1f162b;
+    --text-sub: #6b5b7b;
+    --text-muted: #9889a8;
+    --border: #e8dff2;
+    --accent: #7c3aed;
+    --accent-soft: #ede9fe;
+    --accent-text: #5b21b6;
+    --pink: #db2777;
+    --pink-soft: #fce7f3;
+    --green: #059669;
+    --green-soft: #d1fae5;
+    --amber: #b45309;
+    --amber-soft: #fef3c7;
+    --blue: #2563eb;
+    --blue-soft: #dbeafe;
+    --gray: #64748b;
+    --gray-soft: #f1f5f9;
+    --shadow: 0 4px 18px rgba(45, 27, 78, 0.06);
+    --radius: 18px;
+  }
+
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --bg: #130e1c;
+      --bg-card: #1d152a;
+      --bg-soft: #281e39;
+      --hero: linear-gradient(135deg, #24143f 0%, #3f2268 60%, #5b2f87 100%);
+      --text: #f5effb;
+      --text-sub: #c2b3d4;
+      --text-muted: #8b7b9e;
+      --border: #332647;
+      --accent: #a78bfa;
+      --accent-soft: rgba(167, 139, 250, 0.16);
+      --accent-text: #ddd6fe;
+      --pink: #f472b6;
+      --pink-soft: rgba(244, 114, 182, 0.15);
+      --green: #34d399;
+      --green-soft: rgba(52, 211, 153, 0.15);
+      --amber: #fbbf24;
+      --amber-soft: rgba(251, 191, 36, 0.15);
+      --blue: #60a5fa;
+      --blue-soft: rgba(96, 165, 250, 0.15);
+      --gray: #94a3b8;
+      --gray-soft: rgba(148, 163, 184, 0.15);
+      --shadow: 0 6px 22px rgba(0, 0, 0, 0.35);
+    }
+  }
+
+  * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+
+  html, body {
+    margin: 0;
+    padding: 0;
+    background: var(--bg);
+    color: var(--text);
+    font-family: 'Pretendard', -apple-system, BlinkMacSystemFont, sans-serif;
+    line-height: 1.5;
+    word-break: keep-all;
+    overflow-wrap: break-word;
+  }
+  html { overflow-x: hidden; }
+
+  .wrap {
+    max-width: 900px;
+    margin: 0 auto;
+    padding: 16px 16px calc(36px + env(safe-area-inset-bottom));
+  }
+
+  .sr-only {
+    position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px;
+    overflow: hidden; clip: rect(0, 0, 0, 0); white-space: nowrap; border: 0;
+  }
+
+  /* 상단 복귀 바 */
+  .top-bar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    margin-bottom: 10px;
+  }
+
+  .back-link {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    border: 1px solid var(--border);
+    background: var(--bg-card);
+    color: var(--accent-text);
+    font-size: 12.5px;
+    font-weight: 700;
+    padding: 7px 13px;
+    border-radius: 999px;
+    box-shadow: var(--shadow);
+    text-decoration: none;
+    white-space: nowrap;
+  }
+  .back-link:hover { filter: brightness(0.98); }
+
+  .top-tag {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 10px;
+    letter-spacing: 0.14em;
+    color: var(--text-muted);
+    font-weight: 700;
+  }
+
+  /* Hero (역사책 표지) */
+  .hero {
+    position: relative;
+    background: var(--hero);
+    color: #fff;
+    border-radius: 22px;
+    padding: 24px 20px 18px;
+    box-shadow: 0 12px 30px rgba(45, 27, 78, 0.22);
+    overflow: hidden;
+    margin-bottom: 6px;
+  }
+  .hero::after {
+    content: "";
+    position: absolute;
+    top: -45px;
+    right: -35px;
+    width: 170px;
+    height: 170px;
+    border-radius: 50%;
+    background: radial-gradient(circle, rgba(251, 191, 36, 0.28) 0%, transparent 70%);
+    pointer-events: none;
+  }
+  .hero-kicker {
+    font-size: 11px;
+    letter-spacing: 0.16em;
+    color: #e9d5ff;
+    font-weight: 700;
+    margin-bottom: 4px;
+  }
+  .hero-title {
+    font-family: 'Hahmlet', 'Nanum Myeongjo', 'Pretendard', serif;
+    font-size: 26px;
+    font-weight: 700;
+    margin: 0;
+    line-height: 1.25;
+    letter-spacing: -0.01em;
+  }
+  .hero-sub {
+    font-size: 12.5px;
+    color: #e9d5ff;
+    margin: 6px 0 0;
+    line-height: 1.55;
+  }
+  .hero-meta {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 6px 10px;
+    margin-top: 10px;
+    font-size: 11px;
+    color: #ddd6fe;
+  }
+  .hero-updated {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    font-weight: 600;
+    color: #f3e8ff;
+    background: rgba(15, 23, 42, 0.22);
+    border: 1px solid rgba(255, 255, 255, 0.2);
+    border-radius: 999px;
+    padding: 3px 10px;
+  }
+  .hero-meta a { color: #fff; text-decoration: underline; text-underline-offset: 2px; }
+
+  .hero-stats {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 8px;
+    margin-top: 14px;
+    padding-top: 14px;
+    border-top: 1px dashed rgba(255, 255, 255, 0.25);
+  }
+  .stat-box {
+    background: rgba(255, 255, 255, 0.1);
+    border-radius: 12px;
+    padding: 8px 8px;
+    text-align: center;
+  }
+  .stat-val {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 17px;
+    font-weight: 700;
+    line-height: 1.2;
+  }
+  .stat-lbl {
+    font-size: 10.5px;
+    color: #ddd6fe;
+    line-height: 1.3;
+    margin-top: 2px;
+  }
+
+  /* 필터 · 검색 */
+  .controls {
+    position: sticky;
+    top: 0;
+    z-index: 20;
+    background: var(--bg);
+    padding: 10px 0 10px;
+    margin-bottom: 4px;
+  }
+  .filter-bar {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+  }
+  .fbtn {
+    font-family: inherit;
+    font-size: 12px;
+    font-weight: 700;
+    border: 1px solid var(--border);
+    background: var(--bg-card);
+    color: var(--text-sub);
+    border-radius: 999px;
+    padding: 6px 12px;
+    cursor: pointer;
+    line-height: 1.3;
+  }
+  .fbtn.active {
+    background: var(--accent);
+    border-color: var(--accent);
+    color: #fff;
+  }
+  .search-row {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin-top: 8px;
+  }
+  #archSearch {
+    flex: 1 1 auto;
+    min-width: 0;
+    font-family: inherit;
+    font-size: 12.5px;
+    color: var(--text);
+    background: var(--bg-card);
+    border: 1px solid var(--border);
+    border-radius: 999px;
+    padding: 8px 14px;
+    outline: none;
+  }
+  #archSearch:focus { border-color: var(--accent); box-shadow: 0 0 0 3px var(--accent-soft); }
+  #archSearch::placeholder { color: var(--text-muted); }
+  .shown-count {
+    flex: 0 0 auto;
+    font-size: 11.5px;
+    color: var(--text-muted);
+    white-space: nowrap;
+  }
+  .shown-count b { color: var(--accent-text); font-family: 'JetBrains Mono', monospace; }
+
+  /* 챕터 (월별) */
+  .chapter { margin-top: 18px; }
+  .chapter.is-hidden { display: none; }
+  .chapter-head {
+    position: relative;
+    display: flex;
+    align-items: baseline;
+    gap: 10px;
+    padding: 0 2px 8px;
+    border-bottom: 1px solid var(--border);
+    margin-bottom: 14px;
+  }
+  .chapter-head::after {
+    content: "";
+    position: absolute;
+    left: 0;
+    right: 0;
+    bottom: -4px;
+    height: 1px;
+    background: var(--border);
+    opacity: 0.6;
+  }
+  .chapter-no {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 10.5px;
+    letter-spacing: 0.1em;
+    font-weight: 700;
+    color: var(--amber);
+  }
+  .chapter-title {
+    font-family: 'Hahmlet', 'Nanum Myeongjo', 'Pretendard', serif;
+    font-size: 20px;
+    font-weight: 700;
+    margin: 0;
+    line-height: 1.25;
+  }
+  .chapter-count {
+    margin-left: auto;
+    font-size: 11px;
+    font-weight: 600;
+    color: var(--text-muted);
+  }
+
+  /* 연대기 타임라인 */
+  .chron {
+    list-style: none;
+    margin: 0;
+    padding: 0 0 0 96px;
+    position: relative;
+  }
+  .chron::before {
+    content: "";
+    position: absolute;
+    top: 8px;
+    bottom: 8px;
+    left: 78px;
+    width: 2px;
+    border-radius: 2px;
+    background: linear-gradient(var(--border), var(--accent-soft) 15%, var(--border) 85%, transparent);
+  }
+  .entry {
+    position: relative;
+    margin-bottom: 14px;
+  }
+  .entry:last-child { margin-bottom: 0; }
+  .entry.is-hidden { display: none; }
+  .entry-marker {
+    position: absolute;
+    left: -18px;
+    top: 16px;
+    width: 11px;
+    height: 11px;
+    border-radius: 50%;
+    background: var(--bg-card);
+    border: 2.5px solid var(--accent);
+    transform: translateX(-50%);
+    z-index: 1;
+  }
+  .entry[data-cat="award"] .entry-marker { border-color: var(--amber); }
+  .entry[data-cat="event"] .entry-marker { border-color: var(--pink); }
+  .entry[data-cat="schedule"] .entry-marker { border-color: var(--blue); }
+
+  .entry-date {
+    position: absolute;
+    left: 0;
+    top: 8px;
+    width: 62px;
+    text-align: right;
+    line-height: 1.15;
+  }
+  .entry-date b {
+    display: block;
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 15px;
+    font-weight: 700;
+    color: var(--text);
+    letter-spacing: -0.02em;
+  }
+  .entry-date span {
+    display: block;
+    font-size: 10.5px;
+    color: var(--text-muted);
+  }
+
+  .entry-card {
+    background: var(--bg-card);
+    border: 1px solid var(--border);
+    border-left: 3px solid var(--accent);
+    border-radius: 14px;
+    padding: 11px 14px 12px;
+    box-shadow: var(--shadow);
+  }
+  .entry[data-cat="award"] .entry-card { border-left-color: var(--amber); }
+  .entry[data-cat="event"] .entry-card { border-left-color: var(--pink); }
+  .entry[data-cat="schedule"] .entry-card { border-left-color: var(--blue); }
+
+  .entry-meta {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 4px 8px;
+  }
+  .cat-badge {
+    display: inline-block;
+    font-size: 10.5px;
+    font-weight: 700;
+    padding: 2px 8px;
+    border-radius: 999px;
+    line-height: 1.5;
+    white-space: nowrap;
+  }
+  .cat-badge.award { background: var(--amber-soft); color: var(--amber); }
+  .cat-badge.event { background: var(--pink-soft); color: var(--pink); }
+  .cat-badge.schedule { background: var(--blue-soft); color: var(--blue); }
+  .entry-when {
+    font-size: 11px;
+    color: var(--text-muted);
+    font-weight: 600;
+  }
+
+  .entry-title {
+    font-family: 'Hahmlet', 'Nanum Myeongjo', 'Pretendard', serif;
+    font-size: 15.5px;
+    font-weight: 700;
+    margin: 6px 0 4px;
+    line-height: 1.38;
+  }
+  .entry-desc {
+    font-size: 12.6px;
+    color: var(--text-sub);
+    margin: 0;
+    line-height: 1.62;
+  }
+  .entry-result {
+    margin-top: 8px;
+    display: block;
+    font-size: 12px;
+    font-weight: 700;
+    color: var(--text);
+    background: var(--bg-soft);
+    border-radius: 10px;
+    padding: 5px 10px;
+    line-height: 1.45;
+  }
+  .entry[data-cat="award"] .entry-result { background: var(--amber-soft); }
+
+  /* 출처 */
+  .src-row {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 4px 6px;
+    margin-top: 9px;
+    padding-top: 8px;
+    border-top: 1px dashed var(--border);
+  }
+  .src-badge {
+    font-size: 10px;
+    font-weight: 700;
+    padding: 1px 7px;
+    border-radius: 999px;
+    background: var(--gray-soft);
+    color: var(--gray);
+    white-space: nowrap;
+  }
+  .src-badge.official { background: var(--green-soft); color: var(--green); }
+  .src-badge.press { background: var(--blue-soft); color: var(--blue); }
+  .src-badge.fan { background: var(--amber-soft); color: var(--amber); }
+  .src-link {
+    font-size: 11.5px;
+    font-weight: 600;
+    color: var(--accent);
+    text-decoration: none;
+    overflow-wrap: anywhere;
+  }
+  .src-link:hover { text-decoration: underline; }
+  .src-link + .src-badge { margin-left: 4px; }
+
+  .empty {
+    text-align: center;
+    padding: 34px 12px;
+    color: var(--text-muted);
+    font-size: 13px;
+  }
+
+  .footer-note {
+    text-align: center;
+    font-size: 11.5px;
+    color: var(--text-muted);
+    margin-top: 26px;
+    line-height: 1.7;
+  }
+  .footer-note strong { color: var(--text-sub); }
+  .footer-note a { color: var(--accent); font-weight: 700; text-decoration: none; }
+  .footer-note a:hover { text-decoration: underline; }
+
+  @media (max-width: 560px) {
+    .wrap { padding: 12px 12px calc(30px + env(safe-area-inset-bottom)); }
+    .hero { padding: 20px 16px 16px; }
+    .hero-title { font-size: clamp(21px, 6.4vw, 26px); }
+    .hero-sub { font-size: 11.8px; }
+    .hero-stats { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .chron { padding-left: 22px; }
+    .chron::before { left: 6px; }
+    .entry-marker { left: -16px; top: 5px; }
+    .entry-date {
+      position: static;
+      width: auto;
+      text-align: left;
+      display: flex;
+      align-items: baseline;
+      gap: 6px;
+      margin: 0 0 4px 2px;
+    }
+    .entry-date b { display: inline; font-size: 13.5px; }
+    .entry-date span { display: inline; }
+    .entry-card { padding: 10px 12px 11px; }
+    .entry-title { font-size: 14.8px; }
+    .entry-desc { font-size: 12.3px; }
+  }
+
+  @media (max-width: 380px) {
+    .fbtn { font-size: 11.3px; padding: 6px 10px; }
+    .search-row { flex-wrap: wrap; }
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <header class="top-bar">
+    <a class="back-link" href="index.html">← 현재 보드로 돌아가기</a>
+    <span class="top-tag">RESCENE · CHRONICLE</span>
+  </header>
+
+  <section class="hero" aria-label="리센느 연대기 소개">
+    <div class="hero-kicker">RESCENE · CHRONICLE</div>
+    <h1 class="hero-title">📖 리센느 연대기</h1>
+    <p class="hero-sub">종료된 이벤트·투표·일정과 수상 기록을 날짜순으로 모아 둔 지난 기록 아카이브 · 공식 공지·보도 출처와 함께 정리했습니다.</p>
+    <div class="hero-meta">
+      <span class="hero-updated">마지막 정리 · 2026.12.30 18:42 KST</span>
+      <span>진행 중인 일정·이벤트는 <a href="index.html">현재 보드</a>에서 확인하세요</span>
+    </div>
+    <div class="hero-stats">
+      <div class="stat-box">
+        <div class="stat-val" id="archiveCount">49</div>
+        <div class="stat-lbl">전체 기록</div>
+      </div>
+      <div class="stat-box">
+        <div class="stat-val" id="awardCount">8</div>
+        <div class="stat-lbl">수상·하이라이트</div>
+      </div>
+      <div class="stat-box">
+        <div class="stat-val" id="endedCount">21</div>
+        <div class="stat-lbl">종료 이벤트·투표</div>
+      </div>
+      <div class="stat-box">
+        <div class="stat-val" id="pastCount">20</div>
+        <div class="stat-lbl">지난 일정·방송·팬싸</div>
+      </div>
+    </div>
+  </section>
+
+  <div class="controls" role="search" aria-label="연대기 필터와 검색">
+    <div class="filter-bar" role="group" aria-label="분류 필터">
+      <button type="button" class="fbtn active" data-filter="all" aria-pressed="true">전체 (49)</button>
+      <button type="button" class="fbtn" data-filter="award" aria-pressed="false">🏆 수상·하이라이트 (8)</button>
+      <button type="button" class="fbtn" data-filter="event" aria-pressed="false">🎁 종료 이벤트·투표 (21)</button>
+      <button type="button" class="fbtn" data-filter="schedule" aria-pressed="false">📅 지난 일정·방송·팬싸 (20)</button>
+    </div>
+    <div class="search-row">
+      <label class="sr-only" for="archSearch">키워드 검색</label>
+      <input id="archSearch" type="search" placeholder="🔍 제목·설명·키워드 검색 (예: 수상, 투표, 미나미)" autocomplete="off" inputmode="search">
+      <span class="shown-count" aria-live="polite">표시 <b id="archShown">49</b>건</span>
+    </div>
+  </div>
+
+  <main id="chronicle">
+  <section class="chapter" data-month="2026-12" aria-label="2026년 12월">
+    <div class="chapter-head">
+      <span class="chapter-no">CH.01</span>
+      <h2 class="chapter-title">2026년 12월</h2>
+      <span class="chapter-count" data-chapter-count>49건</span>
+    </div>
+    <ol class="chron">
+      <li class="entry" data-cat="award" data-date="2026-12-29" data-q="2026 mbc 방송연예대상 — 여자 신인상·베스트 커플상 2관왕 〈전지적 참견 시점〉으로 리센느 여자 신인상 수상(시상 유재석·홍진경) · 시청자 투표로 뽑은 베스트 커플상은 원이·이선민·유영우 수상 · 미나미 공동 mc, 원이 시상자로 출연. 🏆 리센느 여자 신인상 · 원이(이선민·유영우와 공동) 베스트 커플상 — 2관왕 2026.12.29 (화) 20:50 · mbc 생방송 mbc 방송연예대상 신인상 베스트 커플상 원이 이선민 유영우 미나미 전지적 참견 시점 mc 시상자 🏆 수상·하이라이트">
+        <span class="entry-marker" aria-hidden="true"></span>
+        <time class="entry-date" datetime="2026-12-29"><b>12.29</b><span>화</span></time>
+        <article class="entry-card">
+          <div class="entry-meta">
+            <span class="cat-badge award">🏆 수상·하이라이트</span>
+            <span class="entry-when">2026.12.29 (화) 20:50 · MBC 생방송</span>
+          </div>
+          <h3 class="entry-title">2026 MBC 방송연예대상 — 여자 신인상·베스트 커플상 2관왕</h3>
+          <p class="entry-desc">〈전지적 참견 시점〉으로 리센느 여자 신인상 수상(시상 유재석·홍진경) · 시청자 투표로 뽑은 베스트 커플상은 원이·이선민·유영우 수상 · 미나미 공동 MC, 원이 시상자로 출연.</p>
+          <div class="entry-result">🏆 리센느 여자 신인상 · 원이(이선민·유영우와 공동) 베스트 커플상 — 2관왕</div>
+          <div class="src-row">
+              <span class="src-badge press">언론·보도</span><a class="src-link" href="https://www.starnewskorea.com/broadcast-show/2026/12/29/2026122919262328687" target="_blank" rel="noopener noreferrer">스타뉴스(베스트 커플상) ↗</a>
+              <span class="src-badge press">언론·보도</span><a class="src-link" href="https://www.mydaily.co.kr/page/view/2026122921282085935" target="_blank" rel="noopener noreferrer">마이데일리(여자 신인상) ↗</a>
+              <span class="src-badge press">언론·보도</span><a class="src-link" href="https://www.starnewskorea.com/broadcast-show/2026/12/08/2026120815505056701" target="_blank" rel="noopener noreferrer">스타뉴스(원이 시상자) ↗</a>
+          </div>
+        </article>
+      </li>
+      <li class="entry" data-cat="event" data-date="2026-12-29" data-q="2026 the show choice of the year [대상] 투표 빅크 초이스 대상 투표 — 1표당 royal gem 80 또는 free gem 1,600 (1라운드 득표 미이월) · 대상 리워드: 더쇼 수상 tv 광고·신주쿠 유니카비전 3면 광고(1일)·더케이팝 유튜브 헤더(3일).  2026.12.17 (목) 12:00 ~ 12.29 (화) 12:00 더쇼 the show choice of the year 대상 빅크 bigc 투표 🎁 종료 이벤트·투표">
+        <span class="entry-marker" aria-hidden="true"></span>
+        <time class="entry-date" datetime="2026-12-29"><b>12.29</b><span>화</span></time>
+        <article class="entry-card">
+          <div class="entry-meta">
+            <span class="cat-badge event">🎁 종료 이벤트·투표</span>
+            <span class="entry-when">2026.12.17 (목) 12:00 ~ 12.29 (화) 12:00</span>
+          </div>
+          <h3 class="entry-title">2026 THE SHOW CHOICE OF THE YEAR [대상] 투표</h3>
+          <p class="entry-desc">빅크 초이스 대상 투표 — 1표당 ROYAL GEM 80 또는 FREE GEM 1,600 (1라운드 득표 미이월) · 대상 리워드: 더쇼 수상 TV 광고·신주쿠 유니카비전 3면 광고(1일)·더케이팝 유튜브 헤더(3일).</p>
+          <div class="src-row">
+              <span class="src-badge official">공식</span><a class="src-link" href="https://go.bigc.im/4jZnvat" target="_blank" rel="noopener noreferrer">빅크 초이스 투표 페이지 ↗</a>
+              <span class="src-badge official">공식</span><a class="src-link" href="https://x.com/BIGCChoice/status/2133479818112983278" target="_blank" rel="noopener noreferrer">공식 X 안내 ↗</a>
+          </div>
+        </article>
+      </li>
+      <li class="entry" data-cat="schedule" data-date="2026-12-29" data-q="2026 mbc 가요대제전 사전녹화 (단독 복귀·500명+예비 20명) 12/23 합동·200명 축소 공지 → 12/24 재논의 끝에 단독 사전녹화 복귀 · 기존 당첨자 500명 + 예비 20명 명단 재안내 · 교통편·숙박 등 개인 사유 불참 시 본 방송에 한해 불이익 없음.  2026.12.29 (화) 08:00 인원 체크 mbc 가요대제전 사전녹화 사녹 📅 지난 일정·방송·팬싸">
+        <span class="entry-marker" aria-hidden="true"></span>
+        <time class="entry-date" datetime="2026-12-29"><b>12.29</b><span>화</span></time>
+        <article class="entry-card">
+          <div class="entry-meta">
+            <span class="cat-badge schedule">📅 지난 일정·방송·팬싸</span>
+            <span class="entry-when">2026.12.29 (화) 08:00 인원 체크</span>
+          </div>
+          <h3 class="entry-title">2026 MBC 가요대제전 사전녹화 (단독 복귀·500명+예비 20명)</h3>
+          <p class="entry-desc">12/23 합동·200명 축소 공지 → 12/24 재논의 끝에 단독 사전녹화 복귀 · 기존 당첨자 500명 + 예비 20명 명단 재안내 · 교통편·숙박 등 개인 사유 불참 시 본 방송에 한해 불이익 없음.</p>
+          <div class="src-row">
+              <span class="src-badge press">언론·보도</span><a class="src-link" href="https://m.newsen.com/news_view.php?uid=202612251604022410" target="_blank" rel="noopener noreferrer">뉴스엔 보도 ↗</a>
+              <span class="src-badge official">공식</span><a class="src-link" href="https://artist.mnetplus.world/main/stg/rescene-official/contents/6b2b75724e273269f49919d9" target="_blank" rel="noopener noreferrer">Mnet Plus 재안내(12/23) ↗</a>
+          </div>
+        </article>
+      </li>
+      <li class="entry" data-cat="event" data-date="2026-12-28" data-q="도미노피자 &#x27;아듀 2026&#x27; 포장 50% 할인 도미노피자 자사 앱 매니아(온라인 회원) 대상 모든 피자 포장 주문 50% 할인 · id당 1회 최대 2판 · 리센느가 전속 모델인 겨울 신제품 &#x27;라구 스테이크 피자&#x27; 포함.  2026.12.26 (토) ~ 12.28 (월) 도미노피자 아듀 2026 포장 할인 라구 스테이크 피자 🎁 종료 이벤트·투표">
+        <span class="entry-marker" aria-hidden="true"></span>
+        <time class="entry-date" datetime="2026-12-28"><b>12.28</b><span>월</span></time>
+        <article class="entry-card">
+          <div class="entry-meta">
+            <span class="cat-badge event">🎁 종료 이벤트·투표</span>
+            <span class="entry-when">2026.12.26 (토) ~ 12.28 (월)</span>
+          </div>
+          <h3 class="entry-title">도미노피자 &#x27;아듀 2026&#x27; 포장 50% 할인</h3>
+          <p class="entry-desc">도미노피자 자사 앱 매니아(온라인 회원) 대상 모든 피자 포장 주문 50% 할인 · ID당 1회 최대 2판 · 리센느가 전속 모델인 겨울 신제품 &#x27;라구 스테이크 피자&#x27; 포함.</p>
+          <div class="src-row">
+              <span class="src-badge press">언론·보도</span><a class="src-link" href="https://www.etnews.com/20261223000173" target="_blank" rel="noopener noreferrer">전자신문 보도 ↗</a>
+          </div>
+        </article>
+      </li>
+      <li class="entry" data-cat="event" data-date="2026-12-27" data-q="디아더스테이지 크리스마스 이벤트 — 2.7ml 향수 무료 증정 공식 릴스에 시향 후기 댓글을 남긴 뒤 성수 플레이엑스스튜디오(연무장길 73) 팝업 현장에서 인증 시 2.7ml 향수 4종 중 1종 무료 증정 (구매 조건 없음).  2026.12.24 (목) ~ 12.27 (일) 10:00~20:00 디아더스테이지 the other stage 크리스마스 향수 성수 팝업 🎁 종료 이벤트·투표">
+        <span class="entry-marker" aria-hidden="true"></span>
+        <time class="entry-date" datetime="2026-12-27"><b>12.27</b><span>일</span></time>
+        <article class="entry-card">
+          <div class="entry-meta">
+            <span class="cat-badge event">🎁 종료 이벤트·투표</span>
+            <span class="entry-when">2026.12.24 (목) ~ 12.27 (일) 10:00~20:00</span>
+          </div>
+          <h3 class="entry-title">디아더스테이지 크리스마스 이벤트 — 2.7mL 향수 무료 증정</h3>
+          <p class="entry-desc">공식 릴스에 시향 후기 댓글을 남긴 뒤 성수 플레이엑스스튜디오(연무장길 73) 팝업 현장에서 인증 시 2.7mL 향수 4종 중 1종 무료 증정 (구매 조건 없음).</p>
+          <div class="src-row">
+              <span class="src-badge official">공식</span><a class="src-link" href="https://www.instagram.com/reel/DhSc9N-uiR8/" target="_blank" rel="noopener noreferrer">공식 인스타 릴스 ↗</a>
+          </div>
+        </article>
+      </li>
+      <li class="entry" data-cat="event" data-date="2026-12-27" data-q="할리스몰 크리스마스 마켓 구매인증 이벤트 할리스몰 크리스마스 마켓 구매 후 회원가입·@hollys_mall 팔로우·댓글·구매 인증 응모 · 1등(1명) 리센느 스페셜팩, 2등(3명) 할리스 디저트 포크, 3등(10명) 적립금 3,000원.  2026.12.21 (월) ~ 12.27 (일) · 당첨 발표 12.30 할리스몰 크리스마스 마켓 구매인증 이벤트 🎁 종료 이벤트·투표">
+        <span class="entry-marker" aria-hidden="true"></span>
+        <time class="entry-date" datetime="2026-12-27"><b>12.27</b><span>일</span></time>
+        <article class="entry-card">
+          <div class="entry-meta">
+            <span class="cat-badge event">🎁 종료 이벤트·투표</span>
+            <span class="entry-when">2026.12.21 (월) ~ 12.27 (일) · 당첨 발표 12.30</span>
+          </div>
+          <h3 class="entry-title">할리스몰 크리스마스 마켓 구매인증 이벤트</h3>
+          <p class="entry-desc">할리스몰 크리스마스 마켓 구매 후 회원가입·@hollys_mall 팔로우·댓글·구매 인증 응모 · 1등(1명) 리센느 스페셜팩, 2등(3명) 할리스 디저트 포크, 3등(10명) 적립금 3,000원.</p>
+          <div class="src-row">
+              <span class="src-badge official">공식</span><a class="src-link" href="https://www.instagram.com/p/DhNKGYCmWVv/" target="_blank" rel="noopener noreferrer">할리스몰 인스타 ↗</a>
+              <span class="src-badge official">공식</span><a class="src-link" href="https://hollysmall.co.kr/xmasmarket" target="_blank" rel="noopener noreferrer">할리스몰 기획전 ↗</a>
+          </div>
+        </article>
+      </li>
+      <li class="entry" data-cat="event" data-date="2026-12-27" data-q="멜론 주간인기상 12월 4주차 — 미나미 〈날 위한 이별〉 미나미 of rescene 〈날 위한 이별〉 후보 · 멜론 앱 주간인기상 투표(유료 1일 3회·무료 1일 1회) · 한해·문세윤 〈love again (feat. 제나 of rescene)〉도 함께 후보. 📊 12월 4주차 최종 3위 (총점 62.29) 2026.12.21 (월) ~ 12.27 (일) 23:59 멜론 주간인기상 4주차 미나미 날 위한 이별 🎁 종료 이벤트·투표">
+        <span class="entry-marker" aria-hidden="true"></span>
+        <time class="entry-date" datetime="2026-12-27"><b>12.27</b><span>일</span></time>
+        <article class="entry-card">
+          <div class="entry-meta">
+            <span class="cat-badge event">🎁 종료 이벤트·투표</span>
+            <span class="entry-when">2026.12.21 (월) ~ 12.27 (일) 23:59</span>
+          </div>
+          <h3 class="entry-title">멜론 주간인기상 12월 4주차 — 미나미 〈날 위한 이별〉</h3>
+          <p class="entry-desc">미나미 of RESCENE 〈날 위한 이별〉 후보 · 멜론 앱 주간인기상 투표(유료 1일 3회·무료 1일 1회) · 한해·문세윤 〈Love Again (feat. 제나 of RESCENE)〉도 함께 후보.</p>
+          <div class="entry-result">📊 12월 4주차 최종 3위 (총점 62.29)</div>
+          <div class="src-row">
+              <span class="src-badge official">공식</span><a class="src-link" href="https://www.melon.com/melonaward/weekAward.htm" target="_blank" rel="noopener noreferrer">멜론 주간인기상 ↗</a>
+          </div>
+        </article>
+      </li>
+      <li class="entry" data-cat="schedule" data-date="2026-12-27" data-q="위드뮤 시즌그리팅 [pages of youth] 팬사인회 비공개 대면 팬사인회 (당첨자 40명).  2026.12.27 (일) 13:00 위드뮤 시즌그리팅 pages of youth 팬사인회 📅 지난 일정·방송·팬싸">
+        <span class="entry-marker" aria-hidden="true"></span>
+        <time class="entry-date" datetime="2026-12-27"><b>12.27</b><span>일</span></time>
+        <article class="entry-card">
+          <div class="entry-meta">
+            <span class="cat-badge schedule">📅 지난 일정·방송·팬싸</span>
+            <span class="entry-when">2026.12.27 (일) 13:00</span>
+          </div>
+          <h3 class="entry-title">위드뮤 시즌그리팅 [PAGES OF YOUTH] 팬사인회</h3>
+          <p class="entry-desc">비공개 대면 팬사인회 (당첨자 40명).</p>
+          <div class="src-row">
+              <span class="src-badge official">공식</span><a class="src-link" href="https://artist.mnetplus.world/main/stg/rescene-official/contents/6af686fbcca8df50a046b605" target="_blank" rel="noopener noreferrer">Mnet Plus 공식 공지 ↗</a>
+          </div>
+        </article>
+      </li>
+      <li class="entry" data-cat="award" data-date="2026-12-26" data-q="2026 kbs 연예대상 40주년 축하 공연 — 원이·미나미 베스트 아이콘상 시상 40주년 축하 공연 라인업에 리센느 합류(〈love attack + with〉 무대) · 원이·미나미가 &#x27;베스트 아이콘상&#x27; 시상자로 등장(수상: 〈슈퍼맨이 돌아왔다〉 아이들) · mc 신동엽·성시경·트와이스 나연. 🎤 리센느 40주년 축하 공연 출연 · 원이·미나미 베스트 아이콘상 시상자 2026.12.26 (토) 21:20 · 여의도 kbs홀 · kbs 2tv 생방송 kbs 연예대상 40주년 축하 공연 베스트 아이콘상 원이 미나미 시상자 love attack with 🏆 수상·하이라이트">
+        <span class="entry-marker" aria-hidden="true"></span>
+        <time class="entry-date" datetime="2026-12-26"><b>12.26</b><span>토</span></time>
+        <article class="entry-card">
+          <div class="entry-meta">
+            <span class="cat-badge award">🏆 수상·하이라이트</span>
+            <span class="entry-when">2026.12.26 (토) 21:20 · 여의도 KBS홀 · KBS 2TV 생방송</span>
+          </div>
+          <h3 class="entry-title">2026 KBS 연예대상 40주년 축하 공연 — 원이·미나미 베스트 아이콘상 시상</h3>
+          <p class="entry-desc">40주년 축하 공연 라인업에 리센느 합류(〈LOVE ATTACK + WITH〉 무대) · 원이·미나미가 &#x27;베스트 아이콘상&#x27; 시상자로 등장(수상: 〈슈퍼맨이 돌아왔다〉 아이들) · MC 신동엽·성시경·트와이스 나연.</p>
+          <div class="entry-result">🎤 리센느 40주년 축하 공연 출연 · 원이·미나미 베스트 아이콘상 시상자</div>
+          <div class="src-row">
+              <span class="src-badge press">언론·보도</span><a class="src-link" href="https://www.spotvnews.co.kr/news/articleView.html?idxno=1027011" target="_blank" rel="noopener noreferrer">스포티비뉴스(시상) ↗</a>
+              <span class="src-badge press">언론·보도</span><a class="src-link" href="https://www.mydaily.co.kr/page/view/2026121708043217595" target="_blank" rel="noopener noreferrer">마이데일리(시상자 확정) ↗</a>
+              <span class="src-badge press">언론·보도</span><a class="src-link" href="https://sports.donga.com/ent/article/all/20261210/135173947/1" target="_blank" rel="noopener noreferrer">스포츠동아(축하 공연) ↗</a>
+          </div>
+        </article>
+      </li>
+      <li class="entry" data-cat="schedule" data-date="2026-12-26" data-q="mbc 〈전지적 참견 시점〉 430회 리센느 출연 (김성규 성덕 만남) 429회 말미 예고편에서 배우 김성규가 리센느 찐팬으로 등장해 리센느와 실제로 만나는 편 · mbc 방송 23:10.  2026.12.26 (토) 23:10 · mbc 전지적 참견 시점 430회 리센느 김성규 📅 지난 일정·방송·팬싸">
+        <span class="entry-marker" aria-hidden="true"></span>
+        <time class="entry-date" datetime="2026-12-26"><b>12.26</b><span>토</span></time>
+        <article class="entry-card">
+          <div class="entry-meta">
+            <span class="cat-badge schedule">📅 지난 일정·방송·팬싸</span>
+            <span class="entry-when">2026.12.26 (토) 23:10 · MBC</span>
+          </div>
+          <h3 class="entry-title">MBC 〈전지적 참견 시점〉 430회 리센느 출연 (김성규 성덕 만남)</h3>
+          <p class="entry-desc">429회 말미 예고편에서 배우 김성규가 리센느 찐팬으로 등장해 리센느와 실제로 만나는 편 · MBC 방송 23:10.</p>
+          <div class="src-row">
+              <span class="src-badge official">공식</span><a class="src-link" href="https://www.youtube.com/watch?v=4DmXKQEWqVc" target="_blank" rel="noopener noreferrer">MBC 공식 430회 예고 ↗</a>
+              <span class="src-badge press">언론·보도</span><a class="src-link" href="https://www.newsen.com/news_view.php?uid=202612192253076110" target="_blank" rel="noopener noreferrer">뉴스엔 ↗</a>
+          </div>
+        </article>
+      </li>
+      <li class="entry" data-cat="schedule" data-date="2026-12-25" data-q="cu 리센느 삼각김밥 6종 포켓cu 예약구매 1차 평일 11:00 매일 다른 상품 하루씩 오픈(한정수량 완판 시 품절) · 12/21 원이 콘치즈참치 · 12/22 제나 불닭마요참치 · 12/23 미나미 쇼가야키 · 12/24 메이 삼겹김치 · 12/25 원이 해물짬뽕 &amp; 리브 마라삼겹 · 이후 12/28~1/29 앵콜 연장 진행(메인 보드).  2026.12.21 (월) ~ 12.25 (금) · 평일 11:00 cu 삼각김밥 6종 포켓cu 예약구매 1차 📅 지난 일정·방송·팬싸">
+        <span class="entry-marker" aria-hidden="true"></span>
+        <time class="entry-date" datetime="2026-12-25"><b>12.25</b><span>금</span></time>
+        <article class="entry-card">
+          <div class="entry-meta">
+            <span class="cat-badge schedule">📅 지난 일정·방송·팬싸</span>
+            <span class="entry-when">2026.12.21 (월) ~ 12.25 (금) · 평일 11:00</span>
+          </div>
+          <h3 class="entry-title">CU 리센느 삼각김밥 6종 포켓CU 예약구매 1차</h3>
+          <p class="entry-desc">평일 11:00 매일 다른 상품 하루씩 오픈(한정수량 완판 시 품절) · 12/21 원이 콘치즈참치 · 12/22 제나 불닭마요참치 · 12/23 미나미 쇼가야키 · 12/24 메이 삼겹김치 · 12/25 원이 해물짬뽕 &amp; 리브 마라삼겹 · 이후 12/28~1/29 앵콜 연장 진행(메인 보드).</p>
+          <div class="src-row">
+              <span class="src-badge official">공식</span><a class="src-link" href="https://x.com/BGFretail/status/2134609848709091827" target="_blank" rel="noopener noreferrer">BGF리테일 공식 X 공지 ↗</a>
+          </div>
+        </article>
+      </li>
+      <li class="entry" data-cat="award" data-date="2026-12-24" data-q="kmva 2026 — 마이원픽·더팬 인기상(여) 수상 확정 제1회 케이팝 뮤직비디오 어워즈 2026(kmva) 여자 인기상에 리센느 &#x27;with&#x27; 수상 확정 (글로벌 팬 투표 100%, 결선 약 46만 표 집계 · 여 루키상은 하데스). 🏆 여자 인기상 수상 확정 2026.12.24 수상 확정 (보드 반영 12.25) kmva 케이팝 뮤직비디오 어워즈 인기상 마이원픽 더팬 with 수상 🏆 수상·하이라이트">
+        <span class="entry-marker" aria-hidden="true"></span>
+        <time class="entry-date" datetime="2026-12-24"><b>12.24</b><span>목</span></time>
+        <article class="entry-card">
+          <div class="entry-meta">
+            <span class="cat-badge award">🏆 수상·하이라이트</span>
+            <span class="entry-when">2026.12.24 수상 확정 (보드 반영 12.25)</span>
+          </div>
+          <h3 class="entry-title">KMVA 2026 — 마이원픽·더팬 인기상(여) 수상 확정</h3>
+          <p class="entry-desc">제1회 케이팝 뮤직비디오 어워즈 2026(KMVA) 여자 인기상에 리센느 &#x27;WITH&#x27; 수상 확정 (글로벌 팬 투표 100%, 결선 약 46만 표 집계 · 여 루키상은 하데스).</p>
+          <div class="entry-result">🏆 여자 인기상 수상 확정</div>
+          <div class="src-row">
+              <span class="src-badge press">언론·보도</span><a class="src-link" href="https://www.nc.press/news/articleView.html?idxno=633970" target="_blank" rel="noopener noreferrer">뉴스컬처(수상 명단) ↗</a>
+          </div>
+        </article>
+      </li>
+      <li class="entry" data-cat="event" data-date="2026-12-24" data-q="더마비 × 원이 네컷포토 증정 (선착순) 네이버 더마비 스토어: [new] 데일리 세라마이드·제로이치 포함 실결제가 2만 원 이상 구매 시 · 무신사: 더마비 행사 제품 2.5만 원 이상 구매 시 리센느 원이 네컷포토 증정 (준비 수량 소진 시 종료).  네이버 2026.12.10 ~ 12.24 · 무신사 12.14 ~ 12.24 (선착순) 더마비 원이 네컷포토 증정 네이버 무신사 🎁 종료 이벤트·투표">
+        <span class="entry-marker" aria-hidden="true"></span>
+        <time class="entry-date" datetime="2026-12-24"><b>12.24</b><span>목</span></time>
+        <article class="entry-card">
+          <div class="entry-meta">
+            <span class="cat-badge event">🎁 종료 이벤트·투표</span>
+            <span class="entry-when">네이버 2026.12.10 ~ 12.24 · 무신사 12.14 ~ 12.24 (선착순)</span>
+          </div>
+          <h3 class="entry-title">더마비 × 원이 네컷포토 증정 (선착순)</h3>
+          <p class="entry-desc">네이버 더마비 스토어: [NEW] 데일리 세라마이드·제로이치 포함 실결제가 2만 원 이상 구매 시 · 무신사: 더마비 행사 제품 2.5만 원 이상 구매 시 리센느 원이 네컷포토 증정 (준비 수량 소진 시 종료).</p>
+          <div class="src-row">
+              <span class="src-badge official">공식</span><a class="src-link" href="https://brand.naver.com/dermab/notice/detail?id=5003185812" target="_blank" rel="noopener noreferrer">더마비 네이버 스토어 공지 ↗</a>
+              <span class="src-badge official">공식</span><a class="src-link" href="https://www.instagram.com/p/DhP2f6hByQZ/" target="_blank" rel="noopener noreferrer">무신사 이벤트 인스타 공지 ↗</a>
+          </div>
+        </article>
+      </li>
+      <li class="entry" data-cat="schedule" data-date="2026-12-24" data-q="2026 sbs 가요대전 day 1 — 〈love attack + with〉 · 〈perfect man〉 레드카펫 13:30 · 본 공연 16:30 (tv 방송 16:50) · 스페셜 무대 2종(선후배 컬래버레이션·30주년 명곡 오마주) 참여 · 본무대 〈love attack + with (holiday ver.)〉, 〈perfect man〉(원곡: 신화) 무대.  2026.12.24 (목) 16:30 · 일산 킨텍스 제1전시장 sbs 가요대전 day 1 perfect man love attack with 킨텍스 레드카펫 📅 지난 일정·방송·팬싸">
+        <span class="entry-marker" aria-hidden="true"></span>
+        <time class="entry-date" datetime="2026-12-24"><b>12.24</b><span>목</span></time>
+        <article class="entry-card">
+          <div class="entry-meta">
+            <span class="cat-badge schedule">📅 지난 일정·방송·팬싸</span>
+            <span class="entry-when">2026.12.24 (목) 16:30 · 일산 킨텍스 제1전시장</span>
+          </div>
+          <h3 class="entry-title">2026 SBS 가요대전 DAY 1 — 〈LOVE ATTACK + With〉 · 〈Perfect Man〉</h3>
+          <p class="entry-desc">레드카펫 13:30 · 본 공연 16:30 (TV 방송 16:50) · 스페셜 무대 2종(선후배 컬래버레이션·30주년 명곡 오마주) 참여 · 본무대 〈LOVE ATTACK + With (Holiday Ver.)〉, 〈Perfect Man〉(원곡: 신화) 무대.</p>
+          <div class="src-row">
+              <span class="src-badge press">언론·보도</span><a class="src-link" href="https://news.sbs.co.kr/news/endPage.do?news_id=N1008837439" target="_blank" rel="noopener noreferrer">SBS 뉴스 공식 라인업 ↗</a>
+              <span class="src-badge press">언론·보도</span><a class="src-link" href="https://www.bntnews.co.kr/article/view/bnt202612170219" target="_blank" rel="noopener noreferrer">bnt뉴스(스페셜 무대) ↗</a>
+              <span class="src-badge official">공식</span><a class="src-link" href="https://www.instagram.com/p/DhCDl4aEz-Z/" target="_blank" rel="noopener noreferrer">@sbsgayo_official 운영안내 ↗</a>
+          </div>
+        </article>
+      </li>
+      <li class="entry" data-cat="schedule" data-date="2026-12-24" data-q="up 코노 시즌 2 ep.10 (메이·제나 mc · 게스트 튜이드) sbskpop x inkigayo 유튜브 공개 · 게스트 튜이드(tuide).  2026.12.24 (목) 19:00 up 코노 시즌2 ep10 메이 제나 mc 튜이드 📅 지난 일정·방송·팬싸">
+        <span class="entry-marker" aria-hidden="true"></span>
+        <time class="entry-date" datetime="2026-12-24"><b>12.24</b><span>목</span></time>
+        <article class="entry-card">
+          <div class="entry-meta">
+            <span class="cat-badge schedule">📅 지난 일정·방송·팬싸</span>
+            <span class="entry-when">2026.12.24 (목) 19:00</span>
+          </div>
+          <h3 class="entry-title">UP 코노 시즌 2 EP.10 (메이·제나 MC · 게스트 튜이드)</h3>
+          <p class="entry-desc">SBSKPOP X INKIGAYO 유튜브 공개 · 게스트 튜이드(TUIDE).</p>
+          <div class="src-row">
+              <span class="src-badge official">공식</span><a class="src-link" href="https://www.youtube.com/watch?v=e11n7yI2PxE" target="_blank" rel="noopener noreferrer">본편 유튜브 보기 ↗</a>
+              <span class="src-badge official">공식</span><a class="src-link" href="https://www.instagram.com/p/DhSX2RDn-Ac/" target="_blank" rel="noopener noreferrer">SBSKPOP 인스타 공지 ↗</a>
+          </div>
+        </article>
+      </li>
+      <li class="entry" data-cat="event" data-date="2026-12-23" data-q="2026 sbs 인기가요 연간 엔딩요정 투표 하이어(higher) 앱 투표 (1표당 루비 10개 · 무제한) · 연말 결방 중 소멸 예정 루비 소진 권장.  2026.12.01 13:00 ~ 12.23 12:00 sbs 인기가요 연간 엔딩요정 하이어 higher 투표 🎁 종료 이벤트·투표">
+        <span class="entry-marker" aria-hidden="true"></span>
+        <time class="entry-date" datetime="2026-12-23"><b>12.23</b><span>수</span></time>
+        <article class="entry-card">
+          <div class="entry-meta">
+            <span class="cat-badge event">🎁 종료 이벤트·투표</span>
+            <span class="entry-when">2026.12.01 13:00 ~ 12.23 12:00</span>
+          </div>
+          <h3 class="entry-title">2026 SBS 인기가요 연간 엔딩요정 투표</h3>
+          <p class="entry-desc">하이어(HIGHER) 앱 투표 (1표당 루비 10개 · 무제한) · 연말 결방 중 소멸 예정 루비 소진 권장.</p>
+          <div class="src-row">
+              <span class="src-badge official">공식</span><a class="src-link" href="https://higher.fan/app/yearly_fairy/6b0d1414d2d9a2efda8900d2?did=6b13d779084cfc07f61dc80a" target="_blank" rel="noopener noreferrer">하이어 공식 투표 ↗</a>
+              <span class="src-badge fan">주최·음총팀</span><a class="src-link" href="https://x.com/ResceneStream/status/2130683539247243617" target="_blank" rel="noopener noreferrer">음총팀 X 안내 ↗</a>
+          </div>
+        </article>
+      </li>
+      <li class="entry" data-cat="event" data-date="2026-12-23" data-q="디 어워즈 2027 인기상 결선 투표 (베스트 그룹·글로벌 초이스) 아이돌픽 베스트 그룹(여자) 결선(12/22 16:00 종료)과 글로벌 초이스 결선(12/23 16:00 종료) 동시 진행.  베스트그룹 ~12.22 16:00 · 글로벌초이스 ~12.23 16:00 디 어워즈 d awards 2027 인기상 결선 글로벌 초이스 베스트 그룹 아이돌픽 🎁 종료 이벤트·투표">
+        <span class="entry-marker" aria-hidden="true"></span>
+        <time class="entry-date" datetime="2026-12-23"><b>12.23</b><span>수</span></time>
+        <article class="entry-card">
+          <div class="entry-meta">
+            <span class="cat-badge event">🎁 종료 이벤트·투표</span>
+            <span class="entry-when">베스트그룹 ~12.22 16:00 · 글로벌초이스 ~12.23 16:00</span>
+          </div>
+          <h3 class="entry-title">디 어워즈 2027 인기상 결선 투표 (베스트 그룹·글로벌 초이스)</h3>
+          <p class="entry-desc">아이돌픽 베스트 그룹(여자) 결선(12/22 16:00 종료)과 글로벌 초이스 결선(12/23 16:00 종료) 동시 진행.</p>
+          <div class="src-row">
+              <span class="src-badge official">공식</span><a class="src-link" href="https://d-awards.world/" target="_blank" rel="noopener noreferrer">디 어워즈 공식 홈페이지 ↗</a>
+          </div>
+        </article>
+      </li>
+      <li class="entry" data-cat="schedule" data-date="2026-12-23" data-q="디 어워즈 2027 매진 구역 추가 티켓 한정 오픈 시상자 라인업 공개 전 매진 전 구역 소량 추가 오픈(trip.com 단독) · 행사 2027.01.16(토) 인천 남동체육관(레드카펫 16:00 / 본식 17:30).  2026.12.23 (수) 20:00 디 어워즈 2027 추가 티켓 오픈 트립닷컴 📅 지난 일정·방송·팬싸">
+        <span class="entry-marker" aria-hidden="true"></span>
+        <time class="entry-date" datetime="2026-12-23"><b>12.23</b><span>수</span></time>
+        <article class="entry-card">
+          <div class="entry-meta">
+            <span class="cat-badge schedule">📅 지난 일정·방송·팬싸</span>
+            <span class="entry-when">2026.12.23 (수) 20:00</span>
+          </div>
+          <h3 class="entry-title">디 어워즈 2027 매진 구역 추가 티켓 한정 오픈</h3>
+          <p class="entry-desc">시상자 라인업 공개 전 매진 전 구역 소량 추가 오픈(Trip.com 단독) · 행사 2027.01.16(토) 인천 남동체육관(레드카펫 16:00 / 본식 17:30).</p>
+          <div class="src-row">
+              <span class="src-badge official">공식</span><a class="src-link" href="https://www.instagram.com/p/DhNGTQ7n2lm/" target="_blank" rel="noopener noreferrer">디 어워즈 공식 인스타 공지 ↗</a>
+              <span class="src-badge official">공식</span><a class="src-link" href="https://d-awards.world/" target="_blank" rel="noopener noreferrer">디 어워즈 공식 홈페이지 ↗</a>
+          </div>
+        </article>
+      </li>
+      <li class="entry" data-cat="schedule" data-date="2026-12-23" data-q="카사베르디 레와비스틱 다이소 한정 패키지 출시 다이소 전용 5포 패키지(18ml×5포) 3,000원 · 구매 시 다이소 한정 리센느 포토카드 5종 중 1종 랜덤 증정.  2026.12.23 (수) 출시 카사베르디 레와비스틱 다이소 출시 포토카드 📅 지난 일정·방송·팬싸">
+        <span class="entry-marker" aria-hidden="true"></span>
+        <time class="entry-date" datetime="2026-12-23"><b>12.23</b><span>수</span></time>
+        <article class="entry-card">
+          <div class="entry-meta">
+            <span class="cat-badge schedule">📅 지난 일정·방송·팬싸</span>
+            <span class="entry-when">2026.12.23 (수) 출시</span>
+          </div>
+          <h3 class="entry-title">카사베르디 레와비스틱 다이소 한정 패키지 출시</h3>
+          <p class="entry-desc">다이소 전용 5포 패키지(18mL×5포) 3,000원 · 구매 시 다이소 한정 리센느 포토카드 5종 중 1종 랜덤 증정.</p>
+          <div class="src-row">
+              <span class="src-badge official">공식</span><a class="src-link" href="https://www.instagram.com/p/DhPRdmOP_I4/" target="_blank" rel="noopener noreferrer">카사베르디 인스타 공지 ↗</a>
+          </div>
+        </article>
+      </li>
+      <li class="entry" data-cat="event" data-date="2026-12-22" data-q="2026 sbs 연예대상 방청 초대 이벤트 상암동 sbs 프리즘타워(12/30) · 만 15세 이상 · 당첨 발표 12/23 개별 문자(1인 2매 · 실물 신분증 지참 · 양도 불가).  2026.12.15 16:00 ~ 12.22 23:59 sbs 연예대상 방청 초대 신청 프리즘타워 🎁 종료 이벤트·투표">
+        <span class="entry-marker" aria-hidden="true"></span>
+        <time class="entry-date" datetime="2026-12-22"><b>12.22</b><span>화</span></time>
+        <article class="entry-card">
+          <div class="entry-meta">
+            <span class="cat-badge event">🎁 종료 이벤트·투표</span>
+            <span class="entry-when">2026.12.15 16:00 ~ 12.22 23:59</span>
+          </div>
+          <h3 class="entry-title">2026 SBS 연예대상 방청 초대 이벤트</h3>
+          <p class="entry-desc">상암동 SBS 프리즘타워(12/30) · 만 15세 이상 · 당첨 발표 12/23 개별 문자(1인 2매 · 실물 신분증 지참 · 양도 불가).</p>
+          <div class="src-row">
+              <span class="src-badge official">공식</span><a class="src-link" href="https://programs.sbs.co.kr/enter/2026entertainment/event/91239" target="_blank" rel="noopener noreferrer">SBS 방청 이벤트 페이지 ↗</a>
+          </div>
+        </article>
+      </li>
+      <li class="entry" data-cat="event" data-date="2026-12-22" data-q="2026 imgc 어워즈 베스트 걸그룹 본선 엠그라운드 50% + 마이원픽 50% 합산 팬투표 100% (본선 top 10 진출).  2026.12.09 00:00 ~ 12.22 23:59 imgc 어워즈 베스트 걸그룹 본선 엠그라운드 마이원픽 🎁 종료 이벤트·투표">
+        <span class="entry-marker" aria-hidden="true"></span>
+        <time class="entry-date" datetime="2026-12-22"><b>12.22</b><span>화</span></time>
+        <article class="entry-card">
+          <div class="entry-meta">
+            <span class="cat-badge event">🎁 종료 이벤트·투표</span>
+            <span class="entry-when">2026.12.09 00:00 ~ 12.22 23:59</span>
+          </div>
+          <h3 class="entry-title">2026 iMGC 어워즈 베스트 걸그룹 본선</h3>
+          <p class="entry-desc">엠그라운드 50% + 마이원픽 50% 합산 팬투표 100% (본선 TOP 10 진출).</p>
+          <div class="src-row">
+              <span class="src-badge press">언론·보도</span><a class="src-link" href="https://supple.kr/news/cmxfdg9g797qsdgw0lfaq7a3w" target="_blank" rel="noopener noreferrer">iMBC연예 공식 보도 ↗</a>
+          </div>
+        </article>
+      </li>
+      <li class="entry" data-cat="schedule" data-date="2026-12-22" data-q="리무진서비스 ep.248 연말 특집 (미나미 출연) 르세라핌 김채원 &amp; 리센느 미나미 공동 게스트 · 18:00 유튜브 kbs kpop 최초공개 · 23:10 kbs 2tv 〈스튜디오 k〉 방송.  2026.12.22 (화) 18:00 리무진서비스 ep248 미나미 김채원 화이트 white 📅 지난 일정·방송·팬싸">
+        <span class="entry-marker" aria-hidden="true"></span>
+        <time class="entry-date" datetime="2026-12-22"><b>12.22</b><span>화</span></time>
+        <article class="entry-card">
+          <div class="entry-meta">
+            <span class="cat-badge schedule">📅 지난 일정·방송·팬싸</span>
+            <span class="entry-when">2026.12.22 (화) 18:00</span>
+          </div>
+          <h3 class="entry-title">리무진서비스 EP.248 연말 특집 (미나미 출연)</h3>
+          <p class="entry-desc">르세라핌 김채원 &amp; 리센느 미나미 공동 게스트 · 18:00 유튜브 KBS Kpop 최초공개 · 23:10 KBS 2TV 〈스튜디오 K〉 방송.</p>
+          <div class="src-row">
+              <span class="src-badge official">공식</span><a class="src-link" href="https://www.youtube.com/watch?v=9sA1oJq8VD4" target="_blank" rel="noopener noreferrer">본편 유튜브 ↗</a>
+              <span class="src-badge official">공식</span><a class="src-link" href="https://www.instagram.com/p/DhE2FP0icGd/" target="_blank" rel="noopener noreferrer">리무진서비스 공식 인스타 ↗</a>
+              <span class="src-badge official">공식</span><a class="src-link" href="https://youtube.com/shorts/msy-YFfWCRA" target="_blank" rel="noopener noreferrer">선공개 쇼츠(Bambi) ↗</a>
+          </div>
+        </article>
+      </li>
+      <li class="entry" data-cat="award" data-date="2026-12-21" data-q="시사저널 &#x27;2026 올해의 연예 인물&#x27; 선정 시사저널 창간 38년째 &#x27;올해의 인물&#x27; 연예 부문에 리센느 선정 — 〈온 세상을 물들인 리센느, 이유 있는 &#x27;돌풍&#x27;〉.  2026.12.21 (월) 시사저널 올해의 인물 연예 인물 선정 🏆 수상·하이라이트">
+        <span class="entry-marker" aria-hidden="true"></span>
+        <time class="entry-date" datetime="2026-12-21"><b>12.21</b><span>월</span></time>
+        <article class="entry-card">
+          <div class="entry-meta">
+            <span class="cat-badge award">🏆 수상·하이라이트</span>
+            <span class="entry-when">2026.12.21 (월)</span>
+          </div>
+          <h3 class="entry-title">시사저널 &#x27;2026 올해의 연예 인물&#x27; 선정</h3>
+          <p class="entry-desc">시사저널 창간 38년째 &#x27;올해의 인물&#x27; 연예 부문에 리센느 선정 — 〈온 세상을 물들인 리센느, 이유 있는 &#x27;돌풍&#x27;〉.</p>
+          <div class="src-row">
+              <span class="src-badge press">언론·보도</span><a class="src-link" href="https://www.sisajournal.com/news/articleView.html?idxno=397413" target="_blank" rel="noopener noreferrer">시사저널 기사 ↗</a>
+          </div>
+        </article>
+      </li>
+      <li class="entry" data-cat="award" data-date="2026-12-21" data-q="스타덤 &#x27;아이엠산타 기부 챌린지&#x27; best idol 최종 1위 스타덤(stardom) &#x27;아이엠산타 기부 챌린지&#x27; 파이널 투표 마감 후 best idol 부문 최종 1위 확정 · 국제산타클로스한국위원회 위촉장 수여. 🏆 best idol 부문 최종 1위 2026.12.21 (월) 15:00 파이널 투표 마감 스타덤 아이엠산타 기부 챌린지 1위 best idol 🏆 수상·하이라이트">
+        <span class="entry-marker" aria-hidden="true"></span>
+        <time class="entry-date" datetime="2026-12-21"><b>12.21</b><span>월</span></time>
+        <article class="entry-card">
+          <div class="entry-meta">
+            <span class="cat-badge award">🏆 수상·하이라이트</span>
+            <span class="entry-when">2026.12.21 (월) 15:00 파이널 투표 마감</span>
+          </div>
+          <h3 class="entry-title">스타덤 &#x27;아이엠산타 기부 챌린지&#x27; BEST IDOL 최종 1위</h3>
+          <p class="entry-desc">스타덤(STARDOM) &#x27;아이엠산타 기부 챌린지&#x27; 파이널 투표 마감 후 BEST IDOL 부문 최종 1위 확정 · 국제산타클로스한국위원회 위촉장 수여.</p>
+          <div class="entry-result">🏆 BEST IDOL 부문 최종 1위</div>
+          <div class="src-row">
+              <span class="src-badge official">공식</span><a class="src-link" href="https://x.com/STARDOM_twt/status/2134921822542152151" target="_blank" rel="noopener noreferrer">스타덤 공식 X ↗</a>
+          </div>
+        </article>
+      </li>
+      <li class="entry" data-cat="event" data-date="2026-12-21" data-q="2026 mbc 가요대제전 : 샤라웃 방청신청 일산 mbc 드림센터 공개홀(상암 아님 주의) · 만 15세 이상 · 당첨 발표 12/24(목) 개별 문자(1인 2매·양도 불가).  2026.12.16 (수) ~ 12.21 (월) 23:59 mbc 가요대제전 샤라웃 방청 신청 🎁 종료 이벤트·투표">
+        <span class="entry-marker" aria-hidden="true"></span>
+        <time class="entry-date" datetime="2026-12-21"><b>12.21</b><span>월</span></time>
+        <article class="entry-card">
+          <div class="entry-meta">
+            <span class="cat-badge event">🎁 종료 이벤트·투표</span>
+            <span class="entry-when">2026.12.16 (수) ~ 12.21 (월) 23:59</span>
+          </div>
+          <h3 class="entry-title">2026 MBC 가요대제전 : 샤라웃 방청신청</h3>
+          <p class="entry-desc">일산 MBC 드림센터 공개홀(상암 아님 주의) · 만 15세 이상 · 당첨 발표 12/24(목) 개별 문자(1인 2매·양도 불가).</p>
+          <div class="src-row">
+              <span class="src-badge official">공식</span><a class="src-link" href="https://m.imbc.com/program/info/1006947100000100000?seq=2414" target="_blank" rel="noopener noreferrer">iMBC 공식 방청신청 ↗</a>
+              <span class="src-badge press">언론·보도</span><a class="src-link" href="https://enews.imbc.com/News/RetrieveNewsInfo/528027" target="_blank" rel="noopener noreferrer">라인업 보도 ↗</a>
+          </div>
+        </article>
+      </li>
+      <li class="entry" data-cat="event" data-date="2026-12-21" data-q="알비레오 × kwda 자선 경매 (1회차) 알비레오 회원 알비포인트로 스타 친필 사인 굿즈 입찰 참여 (수익금 기부).  2026.12.07 ~ 12.21 알비레오 kwda 자선 경매 1회차 🎁 종료 이벤트·투표">
+        <span class="entry-marker" aria-hidden="true"></span>
+        <time class="entry-date" datetime="2026-12-21"><b>12.21</b><span>월</span></time>
+        <article class="entry-card">
+          <div class="entry-meta">
+            <span class="cat-badge event">🎁 종료 이벤트·투표</span>
+            <span class="entry-when">2026.12.07 ~ 12.21</span>
+          </div>
+          <h3 class="entry-title">알비레오 × KWDA 자선 경매 (1회차)</h3>
+          <p class="entry-desc">알비레오 회원 알비포인트로 스타 친필 사인 굿즈 입찰 참여 (수익금 기부).</p>
+          <div class="src-row">
+              <span class="src-badge official">공식</span><a class="src-link" href="https://albidare.albireomobile.com/auctions/2026-kwda/97" target="_blank" rel="noopener noreferrer">알비데어 공식 경매 ↗</a>
+          </div>
+        </article>
+      </li>
+      <li class="entry" data-cat="event" data-date="2026-12-21" data-q="제41회 골든디스크 최애돌 인기상 — 인증서 공유 이벤트 최애돌 앱에서 리센느 투표 후 하트 100개 이상 투표 인증서를 sns에 공유하면 하노이 시상식 티켓 추첨(~12/21) · 본투표(~1/3)는 메인 보드에서 진행 중.  인증서 공유 2026.12.12 ~ 12.21 · 본투표 12.08 ~ 2027.01.03 23:30 골든디스크 최애돌 인기상 인증서 공유 이벤트 🎁 종료 이벤트·투표">
+        <span class="entry-marker" aria-hidden="true"></span>
+        <time class="entry-date" datetime="2026-12-21"><b>12.21</b><span>월</span></time>
+        <article class="entry-card">
+          <div class="entry-meta">
+            <span class="cat-badge event">🎁 종료 이벤트·투표</span>
+            <span class="entry-when">인증서 공유 2026.12.12 ~ 12.21 · 본투표 12.08 ~ 2027.01.03 23:30</span>
+          </div>
+          <h3 class="entry-title">제41회 골든디스크 최애돌 인기상 — 인증서 공유 이벤트</h3>
+          <p class="entry-desc">최애돌 앱에서 리센느 투표 후 하트 100개 이상 투표 인증서를 SNS에 공유하면 하노이 시상식 티켓 추첨(~12/21) · 본투표(~1/3)는 메인 보드에서 진행 중.</p>
+          <div class="src-row">
+              <span class="src-badge official">공식</span><a class="src-link" href="https://magazine.myloveidol.com/ko/posts/choeaedol-event-115071" target="_blank" rel="noopener noreferrer">최애돌 공식 공지 ↗</a>
+          </div>
+        </article>
+      </li>
+      <li class="entry" data-cat="award" data-date="2026-12-20" data-q="리센느 데뷔 1000일 — x 실트 1·2위 · 신사역 축하 광고 데뷔 1000일 기념일 · 공식 유튜브 라이브 〈1000 🩷〉(18:00) · 음총팀 해시태그 총공으로 대한민국 실시간 트렌드 1위 #리센느_천일간_온세상을물들여 · 2위 #bloom_on_rescene 달성 · 신사역 축하 광고 2곳(3호선 신사역 b13 전광판 12/18~12/31, 6번 출구 택시 쉘터 12/20~1/19). 🥇 대한민국 실트 1·2위 달성 2026.12.20 (일) · 데뷔 1000일 데뷔 1000일 천일 실트 총공 1000 라이브 신사역 광고 🏆 수상·하이라이트">
+        <span class="entry-marker" aria-hidden="true"></span>
+        <time class="entry-date" datetime="2026-12-20"><b>12.20</b><span>일</span></time>
+        <article class="entry-card">
+          <div class="entry-meta">
+            <span class="cat-badge award">🏆 수상·하이라이트</span>
+            <span class="entry-when">2026.12.20 (일) · 데뷔 1000일</span>
+          </div>
+          <h3 class="entry-title">리센느 데뷔 1000일 — X 실트 1·2위 · 신사역 축하 광고</h3>
+          <p class="entry-desc">데뷔 1000일 기념일 · 공식 유튜브 라이브 〈1000 🩷〉(18:00) · 음총팀 해시태그 총공으로 대한민국 실시간 트렌드 1위 #리센느_천일간_온세상을물들여 · 2위 #BLOOM_ON_RESCENE 달성 · 신사역 축하 광고 2곳(3호선 신사역 B13 전광판 12/18~12/31, 6번 출구 택시 쉘터 12/20~1/19).</p>
+          <div class="entry-result">🥇 대한민국 실트 1·2위 달성</div>
+          <div class="src-row">
+              <span class="src-badge official">공식</span><a class="src-link" href="https://artist.mnetplus.world/main/stg/rescene-official" target="_blank" rel="noopener noreferrer">리센느 공식 Mnet Plus ↗</a>
+              <span class="src-badge official">공식</span><a class="src-link" href="https://www.youtube.com/watch?v=19-5vVUSgOQ" target="_blank" rel="noopener noreferrer">라이브 다시보기 〈1000 🩷〉 ↗</a>
+              <span class="src-badge fan">주최·음총팀</span><a class="src-link" href="https://x.com/ResceneStream/status/2134624880251502600" target="_blank" rel="noopener noreferrer">음총팀 X(실트 달성) ↗</a>
+          </div>
+        </article>
+      </li>
+      <li class="entry" data-cat="schedule" data-date="2026-12-20" data-q="리센느 데뷔 1000일 기념 팬메이드 사진전 〈滿香 : 만향〉 팬 주최 비공식 전시(수익 발생 시 기부) · 남부터미널역 4-2번 출구 도잉아트 갤러리(b1) · 12/18 14:00~21:00, 19~20 12:00~19:00 · 입장료 10,000원 · 액자·담요·달력 등 굿즈 &amp; 럭키드로우.  2026.12.18 (금) ~ 12.20 (일) · 도잉아트 만향 滿香 사진전 데뷔 1000일 팬메이드 도잉아트 📅 지난 일정·방송·팬싸">
+        <span class="entry-marker" aria-hidden="true"></span>
+        <time class="entry-date" datetime="2026-12-20"><b>12.20</b><span>일</span></time>
+        <article class="entry-card">
+          <div class="entry-meta">
+            <span class="cat-badge schedule">📅 지난 일정·방송·팬싸</span>
+            <span class="entry-when">2026.12.18 (금) ~ 12.20 (일) · 도잉아트</span>
+          </div>
+          <h3 class="entry-title">리센느 데뷔 1000일 기념 팬메이드 사진전 〈滿香 : 만향〉</h3>
+          <p class="entry-desc">팬 주최 비공식 전시(수익 발생 시 기부) · 남부터미널역 4-2번 출구 도잉아트 갤러리(B1) · 12/18 14:00~21:00, 19~20 12:00~19:00 · 입장료 10,000원 · 액자·담요·달력 등 굿즈 &amp; 럭키드로우.</p>
+          <div class="src-row">
+              <span class="src-badge fan">주최·음총팀</span><a class="src-link" href="https://x.com/manhyang0326/status/2115821447545541070" target="_blank" rel="noopener noreferrer">만향 주최측 X ↗</a>
+          </div>
+        </article>
+      </li>
+      <li class="entry" data-cat="schedule" data-date="2026-12-20" data-q="그레인온 × 리센느 &#x27;sweet delivery&#x27; 성수 팝업 성수 일대 거리 샘플링(13:30~16:30) · 인스타 팔로우 시 꽝 없는 룰렛 이벤트.  2026.12.19 (토) ~ 12.20 (일) 13:30~16:30 그레인온 sweet delivery 성수 팝업 샘플링 📅 지난 일정·방송·팬싸">
+        <span class="entry-marker" aria-hidden="true"></span>
+        <time class="entry-date" datetime="2026-12-20"><b>12.20</b><span>일</span></time>
+        <article class="entry-card">
+          <div class="entry-meta">
+            <span class="cat-badge schedule">📅 지난 일정·방송·팬싸</span>
+            <span class="entry-when">2026.12.19 (토) ~ 12.20 (일) 13:30~16:30</span>
+          </div>
+          <h3 class="entry-title">그레인온 × 리센느 &#x27;SWEET DELIVERY&#x27; 성수 팝업</h3>
+          <p class="entry-desc">성수 일대 거리 샘플링(13:30~16:30) · 인스타 팔로우 시 꽝 없는 룰렛 이벤트.</p>
+          <div class="src-row">
+              <span class="src-badge official">공식</span><a class="src-link" href="https://www.instagram.com/p/Dgelc7-jxey/" target="_blank" rel="noopener noreferrer">그레인온 공식 인스타 ↗</a>
+          </div>
+        </article>
+      </li>
+      <li class="entry" data-cat="award" data-date="2026-12-19" data-q="미나미 mbc 〈놀면 뭐하니?〉 &#x27;95 서울가요제 최고 인기스타상 미나미가 김혜림 〈날 위한 이별〉 솔로 무대로 본선 2부에 출연, 온라인 투표로 선정된 &#x27;최고 인기스타상&#x27; 수상 · 경연곡 음원 18:00 공개(수익금 전액 기부). 🏆 최고 인기스타상 수상 2026.12.19 (토) 18:30 · mbc 놀면 뭐하니 서울가요제 미나미 최고 인기스타상 날 위한 이별 🏆 수상·하이라이트">
+        <span class="entry-marker" aria-hidden="true"></span>
+        <time class="entry-date" datetime="2026-12-19"><b>12.19</b><span>토</span></time>
+        <article class="entry-card">
+          <div class="entry-meta">
+            <span class="cat-badge award">🏆 수상·하이라이트</span>
+            <span class="entry-when">2026.12.19 (토) 18:30 · MBC</span>
+          </div>
+          <h3 class="entry-title">미나미 MBC 〈놀면 뭐하니?〉 &#x27;95 서울가요제 최고 인기스타상</h3>
+          <p class="entry-desc">미나미가 김혜림 〈날 위한 이별〉 솔로 무대로 본선 2부에 출연, 온라인 투표로 선정된 &#x27;최고 인기스타상&#x27; 수상 · 경연곡 음원 18:00 공개(수익금 전액 기부).</p>
+          <div class="entry-result">🏆 최고 인기스타상 수상</div>
+          <div class="src-row">
+              <span class="src-badge press">언론·보도</span><a class="src-link" href="https://m.etoday.co.kr/news/view/2662994" target="_blank" rel="noopener noreferrer">이투데이(수상 보도) ↗</a>
+              <span class="src-badge official">공식</span><a class="src-link" href="https://www.youtube.com/watch?v=fHrDDVz7dJE" target="_blank" rel="noopener noreferrer">MBC 본무대 영상 ↗</a>
+          </div>
+        </article>
+      </li>
+      <li class="entry" data-cat="schedule" data-date="2026-12-19" data-q="미니 4집 [pulse] 팬사인회 (원이 불참) 마이스타굿즈 대면 · 개인 영상통화 · 원이는 감기·발열 증세로 충분한 휴식이 필요하다는 의료진 소견에 따라 불참.  2026.12.19 (토) 14:00 pulse 팬사인회 마이스타굿즈 원이 불참 📅 지난 일정·방송·팬싸">
+        <span class="entry-marker" aria-hidden="true"></span>
+        <time class="entry-date" datetime="2026-12-19"><b>12.19</b><span>토</span></time>
+        <article class="entry-card">
+          <div class="entry-meta">
+            <span class="cat-badge schedule">📅 지난 일정·방송·팬싸</span>
+            <span class="entry-when">2026.12.19 (토) 14:00</span>
+          </div>
+          <h3 class="entry-title">미니 4집 [PULSE] 팬사인회 (원이 불참)</h3>
+          <p class="entry-desc">마이스타굿즈 대면 · 개인 영상통화 · 원이는 감기·발열 증세로 충분한 휴식이 필요하다는 의료진 소견에 따라 불참.</p>
+          <div class="src-row">
+              <span class="src-badge official">공식</span><a class="src-link" href="https://x.com/RESCENEofficial/status/2134114231482306615" target="_blank" rel="noopener noreferrer">원이 불참 공지(X) ↗</a>
+              <span class="src-badge official">공식</span><a class="src-link" href="https://bit.ly/4CwlFpS" target="_blank" rel="noopener noreferrer">마이스타굿즈 공지 ↗</a>
+          </div>
+        </article>
+      </li>
+      <li class="entry" data-cat="award" data-date="2026-12-18" data-q="2026 kbs n 브랜드어워즈 — k-pop 대상 수상 2026 kbs n 브랜드어워즈에서 리센느가 k-pop 대상을 수상 · 보드 기록 당시 리센느 참석 여부·시각은 미확인. 🏆 k-pop 대상 수상 2026.12.18 (금) · 상암 스탠포드호텔 그랜드볼룸 2f kbs n 브랜드어워즈 k-pop 대상 수상 🏆 수상·하이라이트">
+        <span class="entry-marker" aria-hidden="true"></span>
+        <time class="entry-date" datetime="2026-12-18"><b>12.18</b><span>금</span></time>
+        <article class="entry-card">
+          <div class="entry-meta">
+            <span class="cat-badge award">🏆 수상·하이라이트</span>
+            <span class="entry-when">2026.12.18 (금) · 상암 스탠포드호텔 그랜드볼룸 2F</span>
+          </div>
+          <h3 class="entry-title">2026 KBS N 브랜드어워즈 — K-POP 대상 수상</h3>
+          <p class="entry-desc">2026 KBS N 브랜드어워즈에서 리센느가 K-POP 대상을 수상 · 보드 기록 당시 리센느 참석 여부·시각은 미확인.</p>
+          <div class="entry-result">🏆 K-POP 대상 수상</div>
+          <div class="src-row">
+              <span class="src-badge press">언론·보도</span><a class="src-link" href="https://swtvnews.com/news/newsview.php?ncode=1065592183123077" target="_blank" rel="noopener noreferrer">SWTV 보도 ↗</a>
+          </div>
+        </article>
+      </li>
+      <li class="entry" data-cat="event" data-date="2026-12-18" data-q="음총팀 리센느 데뷔 1000일 해시태그 투표 12/20 21:00 데뷔 1000일 해시총공 문구 투표 · 국문 8개 후보 중 1개 선택 + 영문 #rescene_1000scenesonestory.  2026.12.17 ~ 12.18 23:59 음총팀 해시태그 투표 데뷔 1000일 총공 🎁 종료 이벤트·투표">
+        <span class="entry-marker" aria-hidden="true"></span>
+        <time class="entry-date" datetime="2026-12-18"><b>12.18</b><span>금</span></time>
+        <article class="entry-card">
+          <div class="entry-meta">
+            <span class="cat-badge event">🎁 종료 이벤트·투표</span>
+            <span class="entry-when">2026.12.17 ~ 12.18 23:59</span>
+          </div>
+          <h3 class="entry-title">음총팀 리센느 데뷔 1000일 해시태그 투표</h3>
+          <p class="entry-desc">12/20 21:00 데뷔 1000일 해시총공 문구 투표 · 국문 8개 후보 중 1개 선택 + 영문 #RESCENE_1000ScenesOneStory.</p>
+          <div class="src-row">
+              <span class="src-badge fan">주최·음총팀</span><a class="src-link" href="https://docs.google.com/forms/d/e/1FAIpQLScULBmtK-gyzgACZwbcr0OXvEVEpRnNiGOPII7vxcKigZE9kw/viewform" target="_blank" rel="noopener noreferrer">구글 폼 투표 ↗</a>
+              <span class="src-badge fan">주최·음총팀</span><a class="src-link" href="https://x.com/ResceneStream/status/2133215364142301614" target="_blank" rel="noopener noreferrer">음총팀 X 공지 ↗</a>
+          </div>
+        </article>
+      </li>
+      <li class="entry" data-cat="schedule" data-date="2026-12-18" data-q="ena·디즈니+ 〈카우몰〉 첫 방송 (원이 1회 게스트) 카드 한 장에 우정이 흔들리는 줄은 몰랐습니다만? · 1회 원이 확정(허성태·에스쿱스·오너) · 미나미 출연 회차 추후 공지.  2026.12.18 (금) 20:30 · ena·디즈니+ 카우몰 ena 디즈니+ 첫 방송 원이 게스트 📅 지난 일정·방송·팬싸">
+        <span class="entry-marker" aria-hidden="true"></span>
+        <time class="entry-date" datetime="2026-12-18"><b>12.18</b><span>금</span></time>
+        <article class="entry-card">
+          <div class="entry-meta">
+            <span class="cat-badge schedule">📅 지난 일정·방송·팬싸</span>
+            <span class="entry-when">2026.12.18 (금) 20:30 · ENA·디즈니+</span>
+          </div>
+          <h3 class="entry-title">ENA·디즈니+ 〈카우몰〉 첫 방송 (원이 1회 게스트)</h3>
+          <p class="entry-desc">카드 한 장에 우정이 흔들리는 줄은 몰랐습니다만? · 1회 원이 확정(허성태·에스쿱스·오너) · 미나미 출연 회차 추후 공지.</p>
+          <div class="src-row">
+              <span class="src-badge official">공식</span><a class="src-link" href="https://www.youtube.com/watch?v=_lO6jP81QqI" target="_blank" rel="noopener noreferrer">디즈니+ 1회 예고편 ↗</a>
+              <span class="src-badge press">언론·보도</span><a class="src-link" href="https://www.slist.kr/news/articleView.html?idxno=789883" target="_blank" rel="noopener noreferrer">싱글리스트 ↗</a>
+              <span class="src-badge press">언론·보도</span><a class="src-link" href="https://www.tenasia.co.kr/article/2026120732424" target="_blank" rel="noopener noreferrer">텐아시아 ↗</a>
+          </div>
+        </article>
+      </li>
+      <li class="entry" data-cat="event" data-date="2026-12-17" data-q="멜론 매거진 &#x27;stage 99 : rescene&#x27; 댓글 이벤트 매거진 좋아요 + 감상평 댓글 작성 시 추첨 10명 멤버 랜덤 사인 폴라로이드 증정 (12/24 발표).  2026.12.03 12:00 ~ 12.17 23:59 멜론 매거진 stage 99 댓글 이벤트 사인 폴라로이드 🎁 종료 이벤트·투표">
+        <span class="entry-marker" aria-hidden="true"></span>
+        <time class="entry-date" datetime="2026-12-17"><b>12.17</b><span>목</span></time>
+        <article class="entry-card">
+          <div class="entry-meta">
+            <span class="cat-badge event">🎁 종료 이벤트·투표</span>
+            <span class="entry-when">2026.12.03 12:00 ~ 12.17 23:59</span>
+          </div>
+          <h3 class="entry-title">멜론 매거진 &#x27;STAGE 99 : RESCENE&#x27; 댓글 이벤트</h3>
+          <p class="entry-desc">매거진 좋아요 + 감상평 댓글 작성 시 추첨 10명 멤버 랜덤 사인 폴라로이드 증정 (12/24 발표).</p>
+          <div class="src-row">
+              <span class="src-badge official">공식</span><a class="src-link" href="https://www.melon.com/musicstory/inform.htm?mstorySeq=17409" target="_blank" rel="noopener noreferrer">멜론 공식 매거진 ↗</a>
+          </div>
+        </article>
+      </li>
+      <li class="entry" data-cat="event" data-date="2026-12-17" data-q="아이돌챔프 〈대기실꾸미기〉 시청 인증 이벤트 유튜브 비하인드 시청 후 #리센느_대꾸_시청_인증 #멤버명 해시태그 인증 시 사인 폴라로이드 추첨.  2026.12.11 17:10 ~ 12.17 23:59 아이돌챔프 대기실꾸미기 시청 인증 대꾸 🎁 종료 이벤트·투표">
+        <span class="entry-marker" aria-hidden="true"></span>
+        <time class="entry-date" datetime="2026-12-17"><b>12.17</b><span>목</span></time>
+        <article class="entry-card">
+          <div class="entry-meta">
+            <span class="cat-badge event">🎁 종료 이벤트·투표</span>
+            <span class="entry-when">2026.12.11 17:10 ~ 12.17 23:59</span>
+          </div>
+          <h3 class="entry-title">아이돌챔프 〈대기실꾸미기〉 시청 인증 이벤트</h3>
+          <p class="entry-desc">유튜브 비하인드 시청 후 #리센느_대꾸_시청_인증 #멤버명 해시태그 인증 시 사인 폴라로이드 추첨.</p>
+          <div class="src-row">
+              <span class="src-badge official">공식</span><a class="src-link" href="https://youtu.be/xJXqKuw5lTY" target="_blank" rel="noopener noreferrer">아이돌챔프 공식 유튜브 ↗</a>
+          </div>
+        </article>
+      </li>
+      <li class="entry" data-cat="event" data-date="2026-12-17" data-q="드래곤빌리지3 × 리센느 sns 공유 이벤트 출석·스탬프 랠리·sns 공유 이벤트 참여 시 추첨 100명 친필 사인 앨범·드래곤 쿠션·달력 증정.  2026.11.19 ~ 12.17 드래곤빌리지3 리센느 sns 공유 🎁 종료 이벤트·투표">
+        <span class="entry-marker" aria-hidden="true"></span>
+        <time class="entry-date" datetime="2026-12-17"><b>12.17</b><span>목</span></time>
+        <article class="entry-card">
+          <div class="entry-meta">
+            <span class="cat-badge event">🎁 종료 이벤트·투표</span>
+            <span class="entry-when">2026.11.19 ~ 12.17</span>
+          </div>
+          <h3 class="entry-title">드래곤빌리지3 × 리센느 SNS 공유 이벤트</h3>
+          <p class="entry-desc">출석·스탬프 랠리·SNS 공유 이벤트 참여 시 추첨 100명 친필 사인 앨범·드래곤 쿠션·달력 증정.</p>
+          <div class="src-row">
+              <span class="src-badge official">공식</span><a class="src-link" href="https://game.naver.com/lounge/Dragon_Village3/board/detail/8480048" target="_blank" rel="noopener noreferrer">공식 라운지 공지 ↗</a>
+              <span class="src-badge press">언론·보도</span><a class="src-link" href="https://zdnet.co.kr/view/?no=20261119150343" target="_blank" rel="noopener noreferrer">ZDNet 기사 ↗</a>
+          </div>
+        </article>
+      </li>
+      <li class="entry" data-cat="schedule" data-date="2026-12-17" data-q="up 코노 시즌 2 ep.9 (메이·제나 mc · 게스트 튜이드) sbskpop x inkigayo 유튜브 공개 · 게스트 튜이드(tuide).  2026.12.17 (목) 19:00 up 코노 시즌2 ep9 메이 제나 mc 튜이드 📅 지난 일정·방송·팬싸">
+        <span class="entry-marker" aria-hidden="true"></span>
+        <time class="entry-date" datetime="2026-12-17"><b>12.17</b><span>목</span></time>
+        <article class="entry-card">
+          <div class="entry-meta">
+            <span class="cat-badge schedule">📅 지난 일정·방송·팬싸</span>
+            <span class="entry-when">2026.12.17 (목) 19:00</span>
+          </div>
+          <h3 class="entry-title">UP 코노 시즌 2 EP.9 (메이·제나 MC · 게스트 튜이드)</h3>
+          <p class="entry-desc">SBSKPOP X INKIGAYO 유튜브 공개 · 게스트 튜이드(TUIDE).</p>
+          <div class="src-row">
+              <span class="src-badge official">공식</span><a class="src-link" href="https://www.youtube.com/@sbskpop" target="_blank" rel="noopener noreferrer">SBSKPOP 공식 유튜브 ↗</a>
+              <span class="src-badge official">공식</span><a class="src-link" href="https://x.com/kpop_sbs/status/2133140075680854184" target="_blank" rel="noopener noreferrer">공식 X 셀카 ↗</a>
+          </div>
+        </article>
+      </li>
+      <li class="entry" data-cat="schedule" data-date="2026-12-17" data-q="the other stage × rescene act i 팝업 &amp; 핸드크림 오픈 12/17~27 성수 플레이엑스 스튜디오 팝업(사전 예약 없이 방문 가능) · 핸드크림 12/17 10:00 카톡 선물하기 단독 오픈.  2026.12.17 (목) · 성수 플레이엑스 스튜디오 더아더스테이지 the other stage act i 팝업 핸드크림 성수 📅 지난 일정·방송·팬싸">
+        <span class="entry-marker" aria-hidden="true"></span>
+        <time class="entry-date" datetime="2026-12-17"><b>12.17</b><span>목</span></time>
+        <article class="entry-card">
+          <div class="entry-meta">
+            <span class="cat-badge schedule">📅 지난 일정·방송·팬싸</span>
+            <span class="entry-when">2026.12.17 (목) · 성수 플레이엑스 스튜디오</span>
+          </div>
+          <h3 class="entry-title">The Other Stage × RESCENE ACT I 팝업 &amp; 핸드크림 오픈</h3>
+          <p class="entry-desc">12/17~27 성수 플레이엑스 스튜디오 팝업(사전 예약 없이 방문 가능) · 핸드크림 12/17 10:00 카톡 선물하기 단독 오픈.</p>
+          <div class="src-row">
+              <span class="src-badge official">공식</span><a class="src-link" href="https://www.instagram.com/theotherstage_official/p/Dgta936GnzI/" target="_blank" rel="noopener noreferrer">The Other Stage 공식 인스타 ↗</a>
+          </div>
+        </article>
+      </li>
+      <li class="entry" data-cat="schedule" data-date="2026-12-17" data-q="리센느 공식 유튜브 라이브 〈원이🤍리마인🤍리브〉 공식 유튜브 라이브 (12/17 00:24~01:39 kst · 1시간 15분 · 원이·리브) · 다시보기 가능.  2026.12.17 (목) 00:24~01:39 유튜브 라이브 원이 리마인 리브 📅 지난 일정·방송·팬싸">
+        <span class="entry-marker" aria-hidden="true"></span>
+        <time class="entry-date" datetime="2026-12-17"><b>12.17</b><span>목</span></time>
+        <article class="entry-card">
+          <div class="entry-meta">
+            <span class="cat-badge schedule">📅 지난 일정·방송·팬싸</span>
+            <span class="entry-when">2026.12.17 (목) 00:24~01:39</span>
+          </div>
+          <h3 class="entry-title">리센느 공식 유튜브 라이브 〈원이🤍리마인🤍리브〉</h3>
+          <p class="entry-desc">공식 유튜브 라이브 (12/17 00:24~01:39 KST · 1시간 15분 · 원이·리브) · 다시보기 가능.</p>
+          <div class="src-row">
+              <span class="src-badge official">공식</span><a class="src-link" href="https://www.youtube.com/watch?v=WS-DBtdcHHA" target="_blank" rel="noopener noreferrer">다시보기 ↗</a>
+          </div>
+        </article>
+      </li>
+      <li class="entry" data-cat="event" data-date="2026-12-16" data-q="뮤직앤드라마 [pulse] 대면·영통 팬사인회 응모 qr ver. 구매 자동 응모(대면 40명·영통 50명, 1/31 진행) · 응모자 전원 대면 &#x27;의사 ver.&#x27; / 영통 &#x27;날개 ver.&#x27; 미공개 포토카드 증정.  2026.12.14 (월) 15:00 ~ 12.16 (수) 23:59 뮤직앤드라마 pulse 팬사인회 응모 영통 대면 🎁 종료 이벤트·투표">
+        <span class="entry-marker" aria-hidden="true"></span>
+        <time class="entry-date" datetime="2026-12-16"><b>12.16</b><span>수</span></time>
+        <article class="entry-card">
+          <div class="entry-meta">
+            <span class="cat-badge event">🎁 종료 이벤트·투표</span>
+            <span class="entry-when">2026.12.14 (월) 15:00 ~ 12.16 (수) 23:59</span>
+          </div>
+          <h3 class="entry-title">뮤직앤드라마 [PULSE] 대면·영통 팬사인회 응모</h3>
+          <p class="entry-desc">QR ver. 구매 자동 응모(대면 40명·영통 50명, 1/31 진행) · 응모자 전원 대면 &#x27;의사 ver.&#x27; / 영통 &#x27;날개 ver.&#x27; 미공개 포토카드 증정.</p>
+          <div class="src-row">
+              <span class="src-badge official">공식</span><a class="src-link" href="https://bit.ly/3XVzdLP" target="_blank" rel="noopener noreferrer">뮤직앤드라마 응모·판매처 ↗</a>
+          </div>
+        </article>
+      </li>
+      <li class="entry" data-cat="event" data-date="2026-12-15" data-q="한터뮤직어워즈 2026 후즈팬덤상 top 40 후즈팬 공식 x에서 리센느(remine) 투표 · 상위 16팀 본선(앱 토너먼트) 진출 → 이후 top 16 조별 리그·결승으로 이어짐.  2026.12.11 15:00 ~ 12.15 14:59 한터뮤직어워즈 후즈팬덤상 top40 투표 🎁 종료 이벤트·투표">
+        <span class="entry-marker" aria-hidden="true"></span>
+        <time class="entry-date" datetime="2026-12-15"><b>12.15</b><span>화</span></time>
+        <article class="entry-card">
+          <div class="entry-meta">
+            <span class="cat-badge event">🎁 종료 이벤트·투표</span>
+            <span class="entry-when">2026.12.11 15:00 ~ 12.15 14:59</span>
+          </div>
+          <h3 class="entry-title">한터뮤직어워즈 2026 후즈팬덤상 TOP 40</h3>
+          <p class="entry-desc">후즈팬 공식 X에서 리센느(REMINE) 투표 · 상위 16팀 본선(앱 토너먼트) 진출 → 이후 TOP 16 조별 리그·결승으로 이어짐.</p>
+          <div class="src-row">
+              <span class="src-badge press">언론·보도</span><a class="src-link" href="https://www.etnews.com/20261211000308" target="_blank" rel="noopener noreferrer">전자신문 ↗</a>
+          </div>
+        </article>
+      </li>
+      <li class="entry" data-cat="event" data-date="2026-12-15" data-q="용산 아이파크몰 &#x27;메리 도파민마스&#x27; 팝업 리트와 메트 캐릭터 굿즈 판매 · 현장 인형뽑기 및 랜덤 키링 증정 이벤트.  2026.12.03 ~ 12.15 · 용산 리빙파크 3층 용산 아이파크몰 메리 도파민마스 팝업 리트와 메트 🎁 종료 이벤트·투표">
+        <span class="entry-marker" aria-hidden="true"></span>
+        <time class="entry-date" datetime="2026-12-15"><b>12.15</b><span>화</span></time>
+        <article class="entry-card">
+          <div class="entry-meta">
+            <span class="cat-badge event">🎁 종료 이벤트·투표</span>
+            <span class="entry-when">2026.12.03 ~ 12.15 · 용산 리빙파크 3층</span>
+          </div>
+          <h3 class="entry-title">용산 아이파크몰 &#x27;메리 도파민마스&#x27; 팝업</h3>
+          <p class="entry-desc">리트와 메트 캐릭터 굿즈 판매 · 현장 인형뽑기 및 랜덤 키링 증정 이벤트.</p>
+          <div class="src-row">
+              <span class="src-badge official">공식</span><a class="src-link" href="https://www.instagram.com/daeppang_dp_official/" target="_blank" rel="noopener noreferrer">대빵소품샵 공식 인스타 ↗</a>
+          </div>
+        </article>
+      </li>
+      <li class="entry" data-cat="event" data-date="2026-12-14" data-q="업비트 × up코노 신청곡 투표 인증 이벤트 업비트 앱 → 더보기 → 혜택/이벤트 → upcono 신청곡 투표 후 인증서 확인 시 아티스트 친필 사인 폴라로이드(3명) 추첨.  2026.12.07 18:00 ~ 12.14 23:59 업비트 up코노 upcono 신청곡 투표 인증 🎁 종료 이벤트·투표">
+        <span class="entry-marker" aria-hidden="true"></span>
+        <time class="entry-date" datetime="2026-12-14"><b>12.14</b><span>월</span></time>
+        <article class="entry-card">
+          <div class="entry-meta">
+            <span class="cat-badge event">🎁 종료 이벤트·투표</span>
+            <span class="entry-when">2026.12.07 18:00 ~ 12.14 23:59</span>
+          </div>
+          <h3 class="entry-title">업비트 × UP코노 신청곡 투표 인증 이벤트</h3>
+          <p class="entry-desc">업비트 앱 → 더보기 → 혜택/이벤트 → UPCONO 신청곡 투표 후 인증서 확인 시 아티스트 친필 사인 폴라로이드(3명) 추첨.</p>
+          <div class="src-row">
+              <span class="src-badge official">공식</span><a class="src-link" href="https://teapawt.net/kpop_sbs" target="_blank" rel="noopener noreferrer">SBSKPOP 공식 공지 ↗</a>
+          </div>
+        </article>
+      </li>
+      <li class="entry" data-cat="schedule" data-date="2026-12-14" data-q="mnet plus 〈my first mama〉 리센느 편 첫 공개 첫 2026 mama awards 순간을 담은 mnet plus 오리지널 콘텐츠 순차 공개.  2026.12.14 (월) 18:00 my first mama mnet plus 첫 공개 📅 지난 일정·방송·팬싸">
+        <span class="entry-marker" aria-hidden="true"></span>
+        <time class="entry-date" datetime="2026-12-14"><b>12.14</b><span>월</span></time>
+        <article class="entry-card">
+          <div class="entry-meta">
+            <span class="cat-badge schedule">📅 지난 일정·방송·팬싸</span>
+            <span class="entry-when">2026.12.14 (월) 18:00</span>
+          </div>
+          <h3 class="entry-title">Mnet Plus 〈MY FIRST MAMA〉 리센느 편 첫 공개</h3>
+          <p class="entry-desc">첫 2026 MAMA AWARDS 순간을 담은 Mnet Plus 오리지널 콘텐츠 순차 공개.</p>
+          <div class="src-row">
+              <span class="src-badge official">공식</span><a class="src-link" href="https://www.mnetplus.world/contents/ko/shows/6b0fcc369a142df79dbb33fc/basic-info" target="_blank" rel="noopener noreferrer">Mnet Plus 프로그램 ↗</a>
+              <span class="src-badge official">공식</span><a class="src-link" href="https://www.mnetplus.world/media/ko/videos/6b16115824f9b461dcf6c1d7" target="_blank" rel="noopener noreferrer">리센느 티저 ↗</a>
+          </div>
+        </article>
+      </li>
+      <li class="entry" data-cat="schedule" data-date="2026-12-13" data-q="2026 뮤직뱅크 글로벌 페스티벌 인 재팬 (도쿄 mufg 스타디움) 12/13 도쿄 mufg 스타디움 녹화분이 12/30(수) 20:30 kbs 2tv·웨이브 day 2로 방송.  2026.12.13 (일) 녹화 · 12.30 (수) 20:30 day 2 방송 뮤직뱅크 글로벌 페스티벌 인 재팬 도쿄 mufg 스타디움 📅 지난 일정·방송·팬싸">
+        <span class="entry-marker" aria-hidden="true"></span>
+        <time class="entry-date" datetime="2026-12-13"><b>12.13</b><span>일</span></time>
+        <article class="entry-card">
+          <div class="entry-meta">
+            <span class="cat-badge schedule">📅 지난 일정·방송·팬싸</span>
+            <span class="entry-when">2026.12.13 (일) 녹화 · 12.30 (수) 20:30 DAY 2 방송</span>
+          </div>
+          <h3 class="entry-title">2026 뮤직뱅크 글로벌 페스티벌 인 재팬 (도쿄 MUFG 스타디움)</h3>
+          <p class="entry-desc">12/13 도쿄 MUFG 스타디움 녹화분이 12/30(수) 20:30 KBS 2TV·웨이브 DAY 2로 방송.</p>
+          <div class="src-row">
+              <span class="src-badge press">언론·보도</span><a class="src-link" href="https://news.kbs.co.kr/news/pc/view/view.do?ncd=8739313" target="_blank" rel="noopener noreferrer">KBS 뉴스 ↗</a>
+              <span class="src-badge press">언론·보도</span><a class="src-link" href="https://www.bntnews.co.kr/article/view/bnt202612130034" target="_blank" rel="noopener noreferrer">bnt뉴스 ↗</a>
+          </div>
+        </article>
+      </li>
+      <li class="entry" data-cat="schedule" data-date="2026-12-13" data-q="리센느 공식 유튜브 기습 라이브 〈오랜만에 까나리즈〉 리브·미나미·제나 기습 라이브 (12/13 21:58~23:06 kst) · 다시보기 가능.  2026.12.13 (일) 21:58~23:06 유튜브 라이브 까나리즈 리브 미나미 제나 기습 📅 지난 일정·방송·팬싸">
+        <span class="entry-marker" aria-hidden="true"></span>
+        <time class="entry-date" datetime="2026-12-13"><b>12.13</b><span>일</span></time>
+        <article class="entry-card">
+          <div class="entry-meta">
+            <span class="cat-badge schedule">📅 지난 일정·방송·팬싸</span>
+            <span class="entry-when">2026.12.13 (일) 21:58~23:06</span>
+          </div>
+          <h3 class="entry-title">리센느 공식 유튜브 기습 라이브 〈오랜만에 까나리즈〉</h3>
+          <p class="entry-desc">리브·미나미·제나 기습 라이브 (12/13 21:58~23:06 KST) · 다시보기 가능.</p>
+          <div class="src-row">
+              <span class="src-badge official">공식</span><a class="src-link" href="https://www.youtube.com/watch?v=lnoilhv6kTE" target="_blank" rel="noopener noreferrer">다시보기 ↗</a>
+          </div>
+        </article>
+      </li>
+      <li class="entry" data-cat="schedule" data-date="2026-12-13" data-q="안원잘부 〈연말기념 멤버별로 선물주기〉 공개 원이 개인 유튜브 채널 &#x27;안녕하세요원이입니다잘부탁드립니다&#x27; 영상 공개 (12/13 17:00).  2026.12.13 (일) 17:00 안원잘부 연말기념 선물주기 원이 유튜브 📅 지난 일정·방송·팬싸">
+        <span class="entry-marker" aria-hidden="true"></span>
+        <time class="entry-date" datetime="2026-12-13"><b>12.13</b><span>일</span></time>
+        <article class="entry-card">
+          <div class="entry-meta">
+            <span class="cat-badge schedule">📅 지난 일정·방송·팬싸</span>
+            <span class="entry-when">2026.12.13 (일) 17:00</span>
+          </div>
+          <h3 class="entry-title">안원잘부 〈연말기념 멤버별로 선물주기〉 공개</h3>
+          <p class="entry-desc">원이 개인 유튜브 채널 &#x27;안녕하세요원이입니다잘부탁드립니다&#x27; 영상 공개 (12/13 17:00).</p>
+          <div class="src-row">
+              <span class="src-badge official">공식</span><a class="src-link" href="https://www.youtube.com/watch?v=JSSeRwunfDI" target="_blank" rel="noopener noreferrer">유튜브 영상 ↗</a>
+          </div>
+        </article>
+      </li>
+    </ol>
+  </section>
+  </main>
+
+  <div class="empty" id="archEmpty" hidden>🔍 조건에 맞는 기록이 없어요. 검색어나 분류를 바꿔 보세요.</div>
+
+  <div class="footer-note">
+    1인 제작 · 운영: <strong>@yoon___remine</strong> (IG·Threads) / <strong>@윤승-z6i</strong> (YouTube)<br>
+    이 페이지는 리마인이 만든 비공식 팬 페이지입니다. 수상·일정 기록은 당시 공식 공지·보도·판매처 출처를 함께 표기했습니다. 잘못된 기록 제보 환영합니다.<br>
+    <a href="index.html">← 현재 보드(일정·이벤트)로 돌아가기</a>
+  </div>
+</div>
+
+<script>
+(function () {
+  var entries = Array.prototype.slice.call(document.querySelectorAll('.entry'));
+  var chapters = Array.prototype.slice.call(document.querySelectorAll('.chapter'));
+  var btns = Array.prototype.slice.call(document.querySelectorAll('.fbtn'));
+  var input = document.getElementById('archSearch');
+  var empty = document.getElementById('archEmpty');
+  var shownEl = document.getElementById('archShown');
+  var mode = 'all';
+
+  function apply() {
+    var term = ((input && input.value) || '').trim().toLowerCase();
+    var tokens = term ? term.split(/\s+/) : [];
+    var shown = 0;
+    entries.forEach(function (el) {
+      var okCat = (mode === 'all') || (el.getAttribute('data-cat') === mode);
+      var hay = (el.getAttribute('data-q') || '').toLowerCase();
+      var okQ = true;
+      for (var i = 0; i < tokens.length; i++) {
+        if (hay.indexOf(tokens[i]) === -1) { okQ = false; break; }
+      }
+      var vis = okCat && okQ;
+      el.classList.toggle('is-hidden', !vis);
+      if (vis) shown++;
+    });
+    chapters.forEach(function (ch) {
+      var n = ch.querySelectorAll('.entry:not(.is-hidden)').length;
+      ch.classList.toggle('is-hidden', n === 0);
+      var c = ch.querySelector('[data-chapter-count]');
+      if (c) c.textContent = n + '건';
+    });
+    if (shownEl) shownEl.textContent = String(shown);
+    if (empty) empty.hidden = (shown !== 0);
+  }
+
+  btns.forEach(function (btn) {
+    btn.addEventListener('click', function () {
+      mode = btn.getAttribute('data-filter') || 'all';
+      btns.forEach(function (b) {
+        var on = (b === btn);
+        b.classList.toggle('active', on);
+        b.setAttribute('aria-pressed', on ? 'true' : 'false');
+      });
+      apply();
+    });
+  });
+  if (input) input.addEventListener('input', apply);
+
+  try {
+    var m = /[?&]cat=(award|event|schedule)/.exec(location.search);
+    if (m) {
+      var target = document.querySelector('.fbtn[data-filter="' + m[1] + '"]');
+      if (target) target.click();
+    }
+  } catch (e) {}
+
+  apply();
+})();
+</script>
+</body>
+</html>

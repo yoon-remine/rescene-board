@@ -1318,6 +1318,30 @@
     margin-top: 14px;
     line-height: 1.6;
   }
+
+  /* v1.7.87 · 연대기(archive.html) 링크 */
+  .archive-link {
+    margin-top: 8px;
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    padding: 4px 11px;
+    border-radius: 999px;
+    border: 1px solid rgba(255, 255, 255, 0.32);
+    background: rgba(255, 255, 255, 0.14);
+    color: #fff;
+    font-size: 11.5px;
+    font-weight: 700;
+    text-decoration: none;
+    white-space: nowrap;
+  }
+  .archive-link:hover { background: rgba(255, 255, 255, 0.24); }
+  .footer-note a.footer-archive-link {
+    color: var(--accent);
+    font-weight: 700;
+    text-decoration: none;
+  }
+  .footer-note a.footer-archive-link:hover { text-decoration: underline; }
   .today-item.is-past {
     background: #f1f5f9;
     border-color: #e2e8f0;
@@ -1869,8 +1893,9 @@
         </div>
         <div class="last-checked" id="lastChecked">
           <span class="pulse-dot" aria-hidden="true"></span>
-          <span>마지막 확인 · 2026.12.30 16:53 KST</span>
+          <span>마지막 확인 · 2026.12.30 18:55 KST</span>
         </div>
+        <a class="archive-link" href="archive.html">📖 지난 기록 · 리센느 연대기 →</a>
       </div>
       <div class="dday-pill">
         <div class="dday-num" id="ddayText">D-51</div>
@@ -4108,8 +4133,9 @@
 
   <div class="footer-note">
     1인 제작 · 운영: <strong>@yoon___remine</strong> (IG·Threads) / <strong>@윤승-z6i</strong> (YouTube)<br>
-    2026.12.21 00:05 KST 기준 확인 · 검증 완료 · 모든 항목에 공식 공지/기사/판매처 출처를 함께 표기했습니다.<br>
-    이 페이지는 리마인이 만든 비공식 팬 페이지입니다. 일정은 변경될 수 있으니 공식 공지를 함께 확인해 주세요. 오류 제보 환영합니다.
+    2026.12.30 18:55 KST 기준 확인 · 검증 완료 · 모든 항목에 공식 공지/기사/판매처 출처를 함께 표기했습니다.<br>
+    이 페이지는 리마인이 만든 비공식 팬 페이지입니다. 일정은 변경될 수 있으니 공식 공지를 함께 확인해 주세요. 오류 제보 환영합니다.<br>
+    <a class="footer-archive-link" href="archive.html">📖 지난 기록 · 리센느 연대기 보기 →</a>
   </div>
 </div>
 
