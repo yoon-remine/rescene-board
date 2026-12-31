@@ -4,24 +4,32 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
 <title>리센느(RESCENE) 일정·이벤트 모음</title>
-<meta name="description" content="리센느(RESCENE) 일정, 이벤트, 투표 마감을 한곳에 모은 비공식 팬 페이지. 오늘 챙길 것부터 참여 가능한 투표까지 30분마다 업데이트됩니다.">
+<meta name="description" content="리센느(RESCENE) 일정, 이벤트, 투표 마감을 한곳에 모은 비공식 팬 페이지. 오늘 챙길 것부터 다가오는 일정까지 한눈에 정리했습니다.">
 <meta property="og:type" content="website">
 <meta property="og:title" content="리센느(RESCENE) 일정·이벤트 모음">
-<meta property="og:description" content="오늘 챙길 것, 투표 마감, 다가오는 일정까지 한눈에. 리마인을 위한 일정 모음 페이지.">
+<meta property="og:description" content="오늘 챙길 것, 투표 마감, 다가오는 일정까지 한눈에 정리한 비영리 팬 보드">
 <meta property="og:url" content="https://yoon-remine.github.io/rescene-board/">
-<meta property="og:image" content="https://yoon-remine.github.io/rescene-board/og.png">
+<meta property="og:image" content="https://yoon-remine.github.io/rescene-board/assets/og-board.png?v=2">
 <meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://yoon-remine.github.io/rescene-board/assets/og-board.png?v=2">
 <link rel="canonical" href="https://yoon-remine.github.io/rescene-board/">
 <link rel="icon" href="favicon.ico" sizes="any">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
 <meta name="google-site-verification" content="SeDRwDw0tI77cTl6LwuiZWoVKeCraPP96RQKgOcH8JY" />
 <meta name="naver-site-verification" content="d8a547b217def6b81cc9de6d7966c6c1652a9109" />
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Hahmlet:wght@400;500;600;700&display=swap">
 <style>
   :root {
     --bg: #faf7fc;
     --bg-card: #ffffff;
     --bg-soft: #f3ecf9;
-    --hero: linear-gradient(135deg, #2d1b4e 0%, #522d80 55%, #7b43a8 100%);
+    --hero:
+      radial-gradient(120% 100% at 100% 0%, rgba(255, 255, 255, 0.08) 0%, rgba(255, 255, 255, 0) 52%),
+      radial-gradient(85% 95% at 0% 100%, rgba(170, 210, 255, 0.16) 0%, rgba(170, 210, 255, 0) 60%),
+      radial-gradient(60% 70% at 88% 96%, rgba(247, 196, 226, 0.06) 0%, rgba(247, 196, 226, 0) 70%),
+      linear-gradient(135deg, #292f60 0%, #3c4280 52%, #4e4e86 100%);
     --text: #1f162b;
     --text-sub: #6b5b7b;
     --text-muted: #9889a8;
@@ -48,7 +56,10 @@
       --bg: #130e1c;
       --bg-card: #1d152a;
       --bg-soft: #281e39;
-      --hero: linear-gradient(135deg, #24143f 0%, #3f2268 60%, #5b2f87 100%);
+      --hero:
+        radial-gradient(120% 100% at 100% 0%, rgba(255, 255, 255, 0.08) 0%, rgba(255, 255, 255, 0) 52%),
+        radial-gradient(85% 95% at 0% 100%, rgba(150, 190, 255, 0.12) 0%, rgba(150, 190, 255, 0) 60%),
+        linear-gradient(135deg, #1e2247 0%, #2f3366 52%, #434274 100%);
       --text: #f5effb;
       --text-sub: #c2b3d4;
       --text-muted: #8b7b9e;
@@ -113,12 +124,28 @@
     position: absolute;
     top: -45px;
     right: -35px;
-    width: 170px;
-    height: 170px;
+    width: 190px;
+    height: 190px;
     border-radius: 50%;
-    background: radial-gradient(circle, rgba(244, 114, 182, 0.3) 0%, transparent 70%);
+    background: radial-gradient(circle, rgba(214, 206, 255, 0.26) 0%, rgba(255, 208, 232, 0.10) 45%, transparent 72%);
     pointer-events: none;
   }
+
+  /* [PULSE] 겨울 파스텔 — 눈꽃 워터마크 (장식, 텍스트 가독성 영향 없음) */
+  .hero::before {
+    content: "";
+    position: absolute;
+    right: 10px;
+    bottom: -34px;
+    width: 190px;
+    height: 190px;
+    opacity: 0.08;
+    background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='-20 -20 40 40'%3E%3Cg fill='none' stroke='%23ffffff' stroke-width='1.5' stroke-linecap='round'%3E%3Cpath d='M0 -19V19M-16.5 -9.5L16.5 9.5M-16.5 9.5L16.5 -9.5'/%3E%3Cpath d='M0 -19l-3.6 3.6M0 -19l3.6 3.6M0 19l-3.6 -3.6M0 19l3.6 -3.6'/%3E%3Cpath d='M-16.5 -9.5l1.7 -4.8M-16.5 -9.5l-4.8 -1.7M16.5 9.5l-1.7 4.8M16.5 9.5l4.8 1.7'/%3E%3Cpath d='M-16.5 9.5l-4.8 1.7M-16.5 9.5l1.7 4.8M16.5 -9.5l4.8 -1.7M16.5 -9.5l-1.7 -4.8'/%3E%3C/g%3E%3C/svg%3E") center / contain no-repeat;
+    pointer-events: none;
+    z-index: 0;
+  }
+
+  .hero > * { position: relative; z-index: 1; }
 
   .hero-top {
     display: flex;
@@ -129,23 +156,24 @@
 
   .hero-kicker {
     font-size: 11px;
-    letter-spacing: 0.08em;
-    color: #e9d5ff;
+    letter-spacing: 0.16em;
+    color: #f7f5ff;
     font-weight: 700;
-    margin-bottom: 4px;
+    margin-bottom: 5px;
   }
 
   .hero-title {
     font-family: 'Hahmlet', 'Pretendard', serif;
-    font-size: 21px;
+    font-size: 23px;
     font-weight: 700;
+    letter-spacing: -0.005em;
     margin: 0;
     line-height: 1.25;
   }
 
   .hero-sub {
     font-size: 12px;
-    color: #e9d5ff;
+    color: #f7f5ff;
     margin-top: 6px;
   }
 
@@ -157,7 +185,7 @@
   .hero-src {
     margin-top: 8px;
     font-size: 11.5px;
-    color: #ddd6fe;
+    color: #f7f5ff;
     display: flex;
     flex-wrap: wrap;
     align-items: center;
@@ -177,9 +205,9 @@
     gap: 6px;
     font-size: 11.5px;
     font-weight: 600;
-    color: #f3e8ff;
+    color: #ffffff;
     background: rgba(15, 23, 42, 0.22);
-    border: 1px solid rgba(255, 255, 255, 0.2);
+    border: 1px solid rgba(255, 255, 255, 0.22);
     border-radius: 999px;
     padding: 4px 10px;
   }
@@ -209,7 +237,7 @@
     border-radius: 10px;
     padding: 7px 11px;
     font-size: 11.5px;
-    color: #f3e8ff;
+    color: #f7f5ff;
     width: fit-content;
     max-width: 100%;
   }
@@ -217,7 +245,7 @@
   .creator-label {
     font-weight: 700;
     font-size: 11px;
-    color: #e9d5ff;
+    color: #ffffff;
   }
 
   .creator-accounts {
@@ -248,8 +276,8 @@
 
   .dday-pill {
     flex-shrink: 0;
-    background: rgba(255, 255, 255, 0.16);
-    border: 1px solid rgba(255, 255, 255, 0.25);
+    background: rgba(255, 255, 255, 0.08);
+    border: 1px solid rgba(255, 255, 255, 0.24);
     border-radius: 14px;
     padding: 8px 12px;
     text-align: center;
@@ -264,7 +292,7 @@
 
   .dday-label {
     font-size: 10px;
-    color: #e9d5ff;
+    color: #f7f5ff;
     margin-top: 2px;
   }
 
@@ -283,7 +311,7 @@
   }
 
   .stat-box {
-    background: rgba(255, 255, 255, 0.1);
+    background: rgba(255, 255, 255, 0.06);
     border-radius: 12px;
     padding: 8px 10px;
     text-align: center;
@@ -297,7 +325,7 @@
 
   .stat-lbl {
     font-size: 11px;
-    color: #ddd6fe;
+    color: #f7f5ff;
   }
 
   /* 상단 배너 통계 카드 → 해당 탭으로 이동 (v1.6.40) */
@@ -564,8 +592,10 @@
   }
 
   .card-title {
-    font-size: 16px;
+    font-family: 'Hahmlet', 'Pretendard', serif;
+    font-size: 16.5px;
     font-weight: 700;
+    letter-spacing: -0.005em;
     margin: 0;
   }
 
