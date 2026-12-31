@@ -1091,7 +1091,11 @@
   ];
   var DEFAULT_MONTH = '2027-01';
   var DOW = ['일', '월', '화', '수', '목', '금', '토'];
-  var TODAY_KEY = '2026-12-31';
+  /* 오늘(KST) — "오늘" 배지·지난 일정 표시에 사용 */
+  var TODAY_KEY = (function() {
+    var d = new Date(Date.now() + 9 * 3600 * 1000);
+    return d.getUTCFullYear() + '-' + pad2(d.getUTCMonth() + 1) + '-' + pad2(d.getUTCDate());
+  })();
 
   var gridEl = document.getElementById('calGrid');
   var detailDateEl = document.getElementById('detailDate');
