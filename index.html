@@ -1341,6 +1341,17 @@
     white-space: nowrap;
   }
   .archive-link:hover { background: rgba(255, 255, 255, 0.24); }
+  /* v1.7.96 · 히어로 보조 링크 줄 (연대기 · 월간 캘린더) */
+  .hero-nav-links {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 6px;
+    margin-top: 8px;
+  }
+  .hero-nav-links .archive-link { margin-top: 0; }
+  .archive-link.calendar-link { background: rgba(255, 255, 255, 0.2); }
+  .archive-link.calendar-link:hover { background: rgba(255, 255, 255, 0.3); }
   .footer-note a.footer-archive-link {
     color: var(--accent);
     font-weight: 700;
@@ -1900,7 +1911,10 @@
           <span class="pulse-dot" aria-hidden="true"></span>
           <span>마지막 확인 · 2026.12.31 22:34 KST</span>
         </div>
-        <a class="archive-link" href="archive.html">📖 지난 기록 · 리센느 연대기 →</a>
+        <div class="hero-nav-links">
+          <a class="archive-link" href="archive.html">📖 지난 기록 · 리센느 연대기 →</a>
+          <a class="archive-link calendar-link" href="calendar.html">🗓️ 월간 캘린더 →</a>
+        </div>
       </div>
       <div class="dday-pill">
         <div class="dday-num" id="ddayText">D-50</div>
@@ -4213,6 +4227,7 @@
     2026.12.31 22:34 KST 기준 확인 · 검증 완료 · 모든 항목에 공식 공지/기사/판매처 출처를 함께 표기했습니다.<br>
     이 페이지는 리마인이 만든 비공식 팬 페이지입니다. 일정은 변경될 수 있으니 공식 공지를 함께 확인해 주세요. 오류 제보 환영합니다.<br>
     <a class="footer-archive-link" href="archive.html">📖 지난 기록 · 리센느 연대기 보기 →</a>
+    · <a class="footer-archive-link footer-calendar-link" href="calendar.html">🗓️ 월간 캘린더 보기 →</a>
   </div>
 </div>
 

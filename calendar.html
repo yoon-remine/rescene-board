@@ -1,0 +1,1394 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<title>🗓️ 리센느 월간 캘린더 — RESCENE · JANUARY 2027</title>
+<meta name="description" content="리센느(RESCENE) 월간 일정 캘린더. 2026년 12월 · 2027년 1월 · 2월의 방송·시상식·팬사인회·콜라보 출시 일정을 파스텔 겨울 포스터 감성으로 한눈에. 실선 = 확정, 점선 = 예정. 공식 출처 링크 포함.">
+<meta property="og:type" content="website">
+<meta property="og:title" content="🗓️ 리센느 월간 캘린더 — RESCENE · JANUARY 2027">
+<meta property="og:description" content="리센느 월간 일정을 포스터형 캘린더로. 실선 확정 · 점선 예정 · 공식 출처 포함.">
+<meta property="og:url" content="https://yoon-remine.github.io/rescene-board/calendar.html">
+<meta property="og:image" content="https://yoon-remine.github.io/rescene-board/og.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="canonical" href="https://yoon-remine.github.io/rescene-board/calendar.html">
+<link rel="icon" href="favicon.ico" sizes="any">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<meta name="google-site-verification" content="SeDRwDw0tI77cTl6LwuiZWoVKeCraPP96RQKgOcH8JY" />
+<meta name="naver-site-verification" content="d8a547b217def6b81cc9de6d7966c6c1652a9109" />
+<style>
+  :root {
+    --page1: #dbeafa;
+    --page2: #e7e1f8;
+    --page3: #f8e3ef;
+    --page4: #fdeef1;
+    --ink: #26304a;
+    --ink-sub: #5a6783;
+    --ink-muted: #8b97ae;
+    --poster-title: #2b3457;
+    --poster-kicker: #6b7aa8;
+    --cell-bg: rgba(255, 255, 255, 0.93);
+    --cell-empty: rgba(255, 255, 255, 0.35);
+    --cell-hover: #ffffff;
+    --cell-today: #fff6fa;
+    --cell-border: rgba(255, 255, 255, 0.9);
+    --cell-shadow: 0 2px 8px rgba(80, 100, 150, 0.07);
+    --panel-glass: rgba(255, 255, 255, 0.55);
+    --panel-border: rgba(255, 255, 255, 0.78);
+    --tab-bg: rgba(255, 255, 255, 0.55);
+    --tab-active: #ffffff;
+    --tab-ink: #5a6783;
+    --tab-ink-active: #26304a;
+    --link: #6d4bc9;
+    --pill-bg: rgba(255, 255, 255, 0.62);
+    --pill-border: rgba(255, 255, 255, 0.85);
+    --pill-ink: #3c2f6b;
+    --tag-ink: #6d7ba6;
+  }
+
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --page1: #141832;
+      --page2: #1c1b3b;
+      --page3: #272046;
+      --page4: #31243f;
+      --ink: #f1edfb;
+      --ink-sub: #c3bcdc;
+      --ink-muted: #8e87ab;
+      --poster-title: #f1edfb;
+      --poster-kicker: #a79fd0;
+      --cell-bg: rgba(34, 28, 58, 0.88);
+      --cell-empty: rgba(34, 28, 58, 0.35);
+      --cell-hover: #2d254b;
+      --cell-today: #3a2c56;
+      --cell-border: rgba(120, 110, 170, 0.32);
+      --cell-shadow: 0 2px 10px rgba(0, 0, 0, 0.35);
+      --panel-glass: rgba(30, 26, 54, 0.6);
+      --panel-border: rgba(120, 110, 170, 0.3);
+      --tab-bg: rgba(40, 34, 70, 0.65);
+      --tab-active: #5b4a9e;
+      --tab-ink: #c3bcdc;
+      --tab-ink-active: #ffffff;
+      --link: #c4b5fd;
+      --pill-bg: rgba(40, 34, 70, 0.7);
+      --pill-border: rgba(120, 110, 170, 0.35);
+      --pill-ink: #e6defa;
+      --tag-ink: #a79fd0;
+    }
+  }
+
+  * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+  html { overflow-x: hidden; }
+  html, body { margin: 0; padding: 0; }
+  body {
+    font-family: 'Pretendard', -apple-system, BlinkMacSystemFont, 'Apple SD Gothic Neo', 'Noto Sans KR', sans-serif;
+    color: var(--ink);
+    line-height: 1.48;
+    word-break: keep-all;
+    overflow-wrap: break-word;
+    min-height: 100vh;
+  }
+
+  /* ── 겨울 파스텔 배경 (눈꽃·별빛) ── */
+  .winter-bg {
+    position: fixed;
+    inset: 0;
+    z-index: 0;
+    overflow: hidden;
+    pointer-events: none;
+    background: linear-gradient(155deg, var(--page1) 0%, var(--page2) 34%, var(--page3) 68%, var(--page4) 100%);
+  }
+  .winter-bg::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background-image:
+      radial-gradient(rgba(255, 255, 255, 0.9) 1px, transparent 1.7px),
+      radial-gradient(rgba(255, 255, 255, 0.5) 1px, transparent 1.7px);
+    background-size: 150px 150px, 230px 230px;
+    background-position: 22px 34px, 90px 120px;
+    opacity: 0.6;
+  }
+  .bg-flake { position: absolute; color: #ffffff; opacity: 0.55; }
+  .bg-flake.f1 { width: 130px; height: 130px; top: -22px; right: 4%; }
+  .bg-flake.f2 { width: 74px; height: 74px; top: 24%; left: -16px; opacity: 0.45; }
+  .bg-flake.f3 { width: 56px; height: 56px; bottom: 12%; right: 2%; opacity: 0.5; }
+  .bg-flake.f4 { width: 96px; height: 96px; bottom: -26px; left: 5%; opacity: 0.4; }
+  .bg-flake.f5 { width: 40px; height: 40px; top: 7%; left: 31%; opacity: 0.5; }
+
+  @media (prefers-color-scheme: dark) {
+    .bg-flake { opacity: 0.16; }
+    .winter-bg::before { opacity: 0.18; }
+  }
+
+  .wrap {
+    position: relative;
+    z-index: 1;
+    max-width: 1240px;
+    margin: 0 auto;
+    padding: 14px 20px calc(36px + env(safe-area-inset-bottom));
+  }
+
+  /* ── 상단 바 ── */
+  .top-bar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px 12px;
+    flex-wrap: wrap;
+    margin-bottom: 12px;
+  }
+  .back-link {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    text-decoration: none;
+    font-weight: 800;
+    font-size: 12.5px;
+    color: var(--pill-ink);
+    background: var(--pill-bg);
+    border: 1px solid var(--pill-border);
+    padding: 7px 13px;
+    border-radius: 999px;
+    backdrop-filter: blur(8px);
+    box-shadow: 0 4px 14px rgba(70, 80, 140, 0.12);
+  }
+  .top-right { display: flex; align-items: center; gap: 6px 8px; flex-wrap: wrap; justify-content: flex-end; }
+  .top-tag { font-size: 10.5px; letter-spacing: 0.22em; font-weight: 800; color: var(--tag-ink); }
+  .last-check {
+    font-size: 11px;
+    font-weight: 700;
+    color: var(--tag-ink);
+    background: var(--pill-bg);
+    padding: 5px 10px;
+    border-radius: 999px;
+    border: 1px solid var(--pill-border);
+  }
+  .arch-link {
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    text-decoration: none;
+    font-weight: 800;
+    font-size: 12px;
+    color: var(--pill-ink);
+    background: var(--pill-bg);
+    border: 1px solid var(--pill-border);
+    padding: 6px 12px;
+    border-radius: 999px;
+  }
+  .back-link:hover, .arch-link:hover { filter: brightness(1.04); }
+
+  /* ── 레이아웃: 왼쪽 포스터 + 오른쪽 달력 ── */
+  .layout {
+    display: grid;
+    grid-template-columns: minmax(330px, 430px) minmax(0, 1fr);
+    gap: 26px;
+    align-items: start;
+  }
+
+  /* ── 왼쪽 포스터 패널 ── */
+  .poster { text-align: center; padding: 4px 2px 0; }
+  .poster-kicker {
+    font-size: 10.5px;
+    letter-spacing: 0.32em;
+    font-weight: 800;
+    color: var(--poster-kicker);
+    margin: 4px 0 12px;
+  }
+  .poster-frame {
+    position: relative;
+    border-radius: 26px;
+    overflow: hidden;
+    aspect-ratio: 520 / 400;
+    background: #dbe6fa;
+    box-shadow: 0 20px 44px rgba(70, 80, 140, 0.24), inset 0 0 0 1px rgba(255, 255, 255, 0.6);
+  }
+  .poster-svg { width: 100%; height: 100%; display: block; }
+  /* PHOTO SLOT: 사용자가 직접 찍은 사진·허락받은 팬아트로 포스터를 채우려면
+     <div class="poster-frame"> 안에 <div class="poster-photo" style="background-image:url('사진경로.jpg')"></div> 를 넣고
+     .poster-photo{display:block} 으로 두면 아래 장식(.poster-art)을 덮습니다. 공식 사진·멤버 사진은 넣지 않습니다. */
+  .poster-photo { position: absolute; inset: 0; background-size: cover; background-position: center; display: none; }
+  .poster-frame.has-photo .poster-photo { display: block; }
+  .poster-frame.has-photo .poster-art { display: none; }
+  .poster-art { position: absolute; inset: 0; }
+  .poster-title {
+    font-family: Georgia, 'Times New Roman', serif;
+    font-weight: 700;
+    font-size: clamp(19px, 2vw, 25px);
+    letter-spacing: 0.02em;
+    color: var(--poster-title);
+    margin: 20px 0 14px;
+    white-space: nowrap;
+  }
+  .members { display: flex; justify-content: center; gap: clamp(8px, 1.7vw, 20px); margin: 0 0 15px; }
+  .member { display: flex; flex-direction: column; align-items: center; gap: 6px; }
+  /* MEMBER PHOTO SLOT: .member-avatar 에 style="background-image:url('멤버.jpg')" 를 주면 사진이 원형으로 채워집니다. */
+  .member-avatar {
+    width: 52px;
+    height: 52px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: var(--av-bg);
+    background-size: cover;
+    background-position: center;
+    color: #ffffff;
+    font-family: Georgia, 'Times New Roman', serif;
+    font-weight: 700;
+    font-size: 19px;
+    text-shadow: 0 1px 2px rgba(60, 50, 90, 0.35);
+    box-shadow: 0 0 0 2.5px #ffffff, 0 0 0 4.5px var(--av-ring), 0 6px 14px rgba(70, 80, 140, 0.18);
+  }
+  .av-woni { --av-bg: linear-gradient(150deg, #f9b8cf, #ef6f9b); --av-ring: #f39ab8; }
+  .av-liv { --av-bg: linear-gradient(150deg, #a9c8fb, #6b93ea); --av-ring: #8fb0f2; }
+  .av-minami { --av-bg: linear-gradient(150deg, #cdb6f8, #9a78e8); --av-ring: #b198f0; }
+  .av-may { --av-bg: linear-gradient(150deg, #ffd9a6, #f1ab4b); --av-ring: #f6c073; }
+  .av-zena { --av-bg: linear-gradient(150deg, #a9ded5, #5fb8aa); --av-ring: #86ccc0; }
+  .member-name { font-size: 11.5px; font-weight: 800; color: var(--ink); line-height: 1.1; }
+  .member-name b { display: block; font-size: 9px; letter-spacing: 0.08em; color: var(--ink-muted); font-weight: 800; margin-top: 2px; }
+
+  .legend {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    align-items: center;
+    gap: 4px 8px;
+    font-size: 11.5px;
+    font-weight: 700;
+    color: var(--ink-sub);
+    margin-bottom: 13px;
+  }
+  .lg-item { display: inline-flex; align-items: center; gap: 5px; }
+  .lg-chip {
+    width: 18px;
+    height: 11px;
+    border-radius: 4px;
+    border: 1.6px solid #8fb8dd;
+    background: #e4f1fd;
+    display: inline-block;
+  }
+  .lg-chip.dashed { border-style: dashed; border-color: #dcb45f; background: #fff4d7; }
+  .lg-dot { color: var(--ink-muted); }
+
+  .poster-concert { padding: 2px 4px 0; }
+  .pc-line1 { font-size: 13px; font-weight: 800; color: var(--ink); }
+  .pc-line2 { font-size: 11.5px; font-weight: 800; color: #c73f6c; margin-top: 4px; }
+  @media (prefers-color-scheme: dark) { .pc-line2 { color: #ff9cc2; } }
+  .poster-meta { margin-top: 12px; font-size: 10.5px; font-weight: 600; color: var(--ink-muted); line-height: 1.6; }
+  .poster-meta-en { letter-spacing: 0.1em; font-weight: 700; font-size: 9.5px; margin-top: 3px; }
+
+  /* ── 모바일 컴팩트 배너 (데스크톱 숨김) ── */
+  .mobile-banner { display: none; }
+
+  /* ── 오른쪽 달력 패널 ── */
+  .calendar-panel { min-width: 0; }
+  .cal-toolbar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px 10px;
+    flex-wrap: wrap;
+    margin-bottom: 12px;
+  }
+  .month-tabs {
+    display: inline-flex;
+    background: var(--tab-bg);
+    border: 1px solid var(--panel-border);
+    padding: 3px;
+    border-radius: 999px;
+    backdrop-filter: blur(8px);
+    box-shadow: 0 4px 14px rgba(70, 80, 140, 0.08);
+  }
+  .m-tab {
+    appearance: none;
+    border: 0;
+    background: transparent;
+    color: var(--tab-ink);
+    font-family: inherit;
+    font-weight: 800;
+    font-size: 12.5px;
+    padding: 7px 14px;
+    border-radius: 999px;
+    cursor: pointer;
+    letter-spacing: 0.02em;
+  }
+  .m-tab.active { background: var(--tab-active); color: var(--tab-ink-active); box-shadow: 0 3px 10px rgba(70, 80, 140, 0.16); }
+  .cal-nav { display: inline-flex; align-items: center; gap: 6px; }
+  .cal-nav-btn {
+    width: 30px;
+    height: 30px;
+    border-radius: 50%;
+    border: 1px solid var(--panel-border);
+    background: var(--tab-bg);
+    color: var(--ink-sub);
+    font-size: 11px;
+    cursor: pointer;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+  }
+  .cal-nav-btn:disabled { opacity: 0.3; cursor: default; }
+  .cal-month-label { font-size: 13px; font-weight: 800; color: var(--ink); min-width: 88px; text-align: center; }
+
+  .week-head { display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); gap: 5px; margin-bottom: 5px; }
+  .week-head span { text-align: center; font-size: 10.5px; font-weight: 800; letter-spacing: 0.12em; color: var(--ink-muted); padding: 2px 0; }
+  .week-head .sun { color: #d4556c; }
+  .week-head .sat { color: #3f72c8; }
+  @media (prefers-color-scheme: dark) {
+    .week-head .sun { color: #ff8fa3; }
+    .week-head .sat { color: #8fb4ff; }
+  }
+
+  .cal-grid { display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); gap: 5px; }
+  .cal-cell {
+    position: relative;
+    min-height: 92px;
+    background: var(--cell-bg);
+    border-radius: 10px;
+    border: 1px solid var(--cell-border);
+    box-shadow: var(--cell-shadow);
+    padding: 5px 5px 6px;
+    display: flex;
+    flex-direction: column;
+    gap: 3px;
+    cursor: pointer;
+    transition: background 0.15s, box-shadow 0.15s;
+  }
+  .cal-cell.cal-blank { background: transparent; box-shadow: none; border: 0; cursor: default; min-height: 0; }
+  .cal-cell:not(.cal-blank):hover { background: var(--cell-hover); }
+  .cal-cell.is-selected { box-shadow: 0 0 0 2px rgba(140, 110, 220, 0.55), var(--cell-shadow); }
+  .cal-cell.is-today { background: var(--cell-today); box-shadow: inset 0 0 0 1.6px #f0a2c2, var(--cell-shadow); }
+  .day-head { display: flex; align-items: center; justify-content: space-between; gap: 2px; min-height: 16px; }
+  .day-num { font-size: 13.5px; font-weight: 800; color: var(--ink-sub); line-height: 1; font-variant-numeric: tabular-nums; }
+  .dow-0 .day-num { color: #d4556c; }
+  .dow-6 .day-num { color: #3f72c8; }
+  .is-past .day-num { opacity: 0.55; }
+  .is-past .chip { opacity: 0.74; }
+  .today-tag { font-size: 8.5px; font-weight: 800; color: #ffffff; background: #ec7fab; padding: 1px 5px; border-radius: 999px; letter-spacing: 0.04em; }
+  @media (prefers-color-scheme: dark) {
+    .dow-0 .day-num { color: #ff8fa3; }
+    .dow-6 .day-num { color: #8fb4ff; }
+  }
+
+  .chips { display: flex; flex-direction: column; gap: 3px; }
+  .dots { display: none; }
+
+  /* ── 파스텔 톤 ── */
+  .tone-peach { --tone-bg: #fff0dd; --tone-bd: #f1c48f; --tone-ink: #7f4b16; --tone-sub: #a5773f; --tone-tag: #ffe1bb; }
+  .tone-butter { --tone-bg: #fff4d2; --tone-bd: #e7c463; --tone-ink: #755510; --tone-sub: #987a31; --tone-tag: #ffe9a6; }
+  .tone-sky { --tone-bg: #e3f0fd; --tone-bd: #8fc3eb; --tone-ink: #1d4c78; --tone-sub: #4d77a1; --tone-tag: #cbe4fa; }
+  .tone-rose { --tone-bg: #ffe6ef; --tone-bd: #f2a4bf; --tone-ink: #8a2850; --tone-sub: #b25a7e; --tone-tag: #fbd0de; }
+  .tone-lav { --tone-bg: #ece7ff; --tone-bd: #c1b0f5; --tone-ink: #472a86; --tone-sub: #7660ad; --tone-tag: #dbd0fb; }
+  .tone-mint { --tone-bg: #e1f4ef; --tone-bd: #8fd2c4; --tone-ink: #1d5a50; --tone-sub: #4b8278; --tone-tag: #c9ede6; }
+
+  @media (prefers-color-scheme: dark) {
+    .tone-peach { --tone-bg: rgba(241, 170, 90, 0.16); --tone-bd: rgba(241, 185, 120, 0.55); --tone-ink: #ffd9b2; --tone-sub: #d6ab80; --tone-tag: rgba(241, 185, 120, 0.22); }
+    .tone-butter { --tone-bg: rgba(233, 199, 90, 0.15); --tone-bd: rgba(235, 205, 110, 0.55); --tone-ink: #ffe8ab; --tone-sub: #d8c07c; --tone-tag: rgba(235, 205, 110, 0.22); }
+    .tone-sky { --tone-bg: rgba(120, 180, 235, 0.15); --tone-bd: rgba(140, 195, 240, 0.55); --tone-ink: #cbe6ff; --tone-sub: #9bc0e0; --tone-tag: rgba(140, 195, 240, 0.22); }
+    .tone-rose { --tone-bg: rgba(242, 140, 178, 0.16); --tone-bd: rgba(244, 165, 195, 0.55); --tone-ink: #ffd0e0; --tone-sub: #e0a3ba; --tone-tag: rgba(244, 165, 195, 0.22); }
+    .tone-lav { --tone-bg: rgba(170, 145, 240, 0.17); --tone-bd: rgba(190, 170, 246, 0.55); --tone-ink: #e2d6ff; --tone-sub: #b8a8e0; --tone-tag: rgba(190, 170, 246, 0.22); }
+    .tone-mint { --tone-bg: rgba(110, 200, 185, 0.15); --tone-bd: rgba(130, 210, 195, 0.5); --tone-ink: #c9f2ea; --tone-sub: #96c8be; --tone-tag: rgba(130, 210, 195, 0.22); }
+  }
+
+  /* ── 일정 칩 (데스크톱) ── */
+  .chip {
+    appearance: none;
+    font-family: inherit;
+    text-align: left;
+    display: block;
+    width: 100%;
+    border-radius: 8px;
+    padding: 4px 5px 5px;
+    background: var(--tone-bg);
+    border: 1.4px solid var(--tone-bd);
+    color: var(--tone-ink);
+    cursor: pointer;
+    transition: transform 0.12s, box-shadow 0.12s;
+    box-shadow: 0 1px 3px rgba(90, 100, 150, 0.08);
+  }
+  .chip:hover { transform: translateY(-1px); box-shadow: 0 4px 10px rgba(90, 100, 150, 0.16); }
+  .chip.dashed { border-style: dashed; }
+  .chip.is-selected { box-shadow: 0 0 0 2px rgba(124, 58, 237, 0.35); }
+  .chip-top { display: flex; align-items: center; justify-content: space-between; gap: 2px; }
+  .chip-tag { font-size: 8px; font-weight: 800; padding: 0.5px 4px; border-radius: 4px; background: var(--tone-tag); letter-spacing: 0.02em; white-space: nowrap; }
+  .chip-time { font-size: 9px; font-weight: 800; color: var(--tone-sub); white-space: nowrap; font-variant-numeric: tabular-nums; }
+  .chip-title { display: block; font-size: 10.8px; font-weight: 800; line-height: 1.24; margin-top: 2px; overflow-wrap: anywhere; }
+  .chip-sub { display: block; font-size: 9px; font-weight: 700; color: var(--tone-sub); line-height: 1.22; margin-top: 1px; overflow-wrap: anywhere; }
+
+  .dot { width: 6px; height: 6px; border-radius: 50%; display: inline-block; background: var(--tone-bd); }
+  .dot.dashed { background: transparent; border: 1.4px solid var(--tone-bd); }
+  .dot-more { font-size: 8px; font-weight: 800; color: var(--ink-muted); }
+
+  /* ── 새해 장식 셀 ── */
+  .cal-cell.is-newyear { background: linear-gradient(155deg, #ffe4ee, #ffd3e2); border-color: rgba(255, 255, 255, 0.9); }
+  .cal-cell.is-newyear .day-num { color: #e04a6b; }
+  .newyear-deco { flex: 1; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 1px; position: relative; padding-bottom: 4px; }
+  .ny-top { position: absolute; top: 0; right: 0; font-size: 8px; font-weight: 800; letter-spacing: 0.1em; color: #d76b8b; }
+  .ny-flake { font-size: 30px; color: #ffffff; line-height: 1; text-shadow: 0 2px 6px rgba(220, 120, 160, 0.35); }
+  .ny-bot { font-family: Georgia, 'Times New Roman', serif; font-size: 11px; font-weight: 600; font-style: italic; color: #c25a7c; }
+
+  /* ── 상세·기간·미정 블록 ── */
+  .detail-block, .range-block, .undated-block {
+    margin-top: 14px;
+    background: var(--panel-glass);
+    border: 1px solid var(--panel-border);
+    border-radius: 18px;
+    padding: 12px 14px 14px;
+    backdrop-filter: blur(10px);
+    box-shadow: 0 8px 24px rgba(70, 80, 140, 0.08);
+  }
+  .detail-head { display: flex; align-items: baseline; justify-content: space-between; gap: 8px; flex-wrap: wrap; margin-bottom: 8px; }
+  .detail-date { font-size: 15px; font-weight: 800; color: var(--ink); }
+  .detail-count { font-size: 11.5px; font-weight: 700; color: var(--ink-muted); }
+  .detail-list { display: flex; flex-direction: column; gap: 8px; }
+  .detail-card { border-radius: 14px; padding: 11px 13px 12px; background: var(--tone-bg); border: 1.6px solid var(--tone-bd); color: var(--tone-ink); }
+  .detail-card.dashed { border-style: dashed; }
+  .detail-card.is-focus { box-shadow: 0 0 0 2.5px rgba(124, 58, 237, 0.28); }
+  .dc-top { display: flex; align-items: center; flex-wrap: wrap; gap: 6px; }
+  .dc-status { font-size: 10px; font-weight: 800; padding: 1.5px 7px; border-radius: 999px; border: 1.4px solid currentColor; background: rgba(255, 255, 255, 0.65); }
+  .dc-status.dashed { border-style: dashed; }
+  @media (prefers-color-scheme: dark) { .dc-status { background: rgba(20, 16, 40, 0.45); } }
+  .dc-cat { font-size: 10px; font-weight: 800; padding: 1.5px 7px; border-radius: 999px; background: var(--tone-tag); }
+  .dc-time { margin-left: auto; font-size: 11.5px; font-weight: 800; color: var(--tone-sub); }
+  .dc-title { margin: 7px 0 2px; font-size: 16px; font-weight: 800; line-height: 1.38; letter-spacing: -0.01em; }
+  .dc-place { font-size: 12px; font-weight: 700; color: var(--tone-sub); margin-top: 2px; }
+  .dc-desc { margin: 6px 0 9px; font-size: 12.8px; line-height: 1.62; }
+  .dc-src { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 6px; font-size: 11.5px; }
+  .src-badge { font-size: 9.5px; font-weight: 800; padding: 1px 6px; border-radius: 999px; background: rgba(255, 255, 255, 0.72); border: 1px solid var(--tone-bd); }
+  @media (prefers-color-scheme: dark) { .src-badge { background: rgba(20, 16, 40, 0.45); } }
+  .dc-src a { color: var(--tone-ink); font-weight: 800; text-decoration: underline; text-underline-offset: 2px; }
+  .dc-src a:hover { opacity: 0.75; }
+  .detail-empty { font-size: 12.5px; color: var(--ink-muted); padding: 6px 2px 2px; }
+
+  .block-title { font-size: 12.5px; font-weight: 800; color: var(--ink); margin-bottom: 8px; display: flex; align-items: center; gap: 6px; }
+  .block-title .count { font-size: 11px; color: var(--ink-muted); font-weight: 700; }
+  .range-list { display: grid; grid-template-columns: repeat(auto-fill, minmax(230px, 1fr)); gap: 7px; }
+  .range-card {
+    appearance: none;
+    font-family: inherit;
+    text-align: left;
+    cursor: pointer;
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+    padding: 8px 10px;
+    border-radius: 12px;
+    background: var(--tone-bg);
+    border: 1.5px solid var(--tone-bd);
+    color: var(--tone-ink);
+  }
+  .range-card.dashed { border-style: dashed; }
+  .range-card.is-selected { box-shadow: 0 0 0 2px rgba(124, 58, 237, 0.35); }
+  .rc-dates { font-size: 10px; font-weight: 800; color: var(--tone-sub); letter-spacing: 0.02em; }
+  .rc-title { font-size: 12px; font-weight: 800; line-height: 1.32; }
+  .rc-meta { font-size: 10.5px; font-weight: 600; color: var(--tone-sub); line-height: 1.3; }
+
+  .panel-foot { display: flex; flex-wrap: wrap; justify-content: center; gap: 4px 8px; margin-top: 14px; font-size: 11px; font-weight: 700; color: var(--ink-muted); text-align: center; }
+  .panel-foot a { color: var(--link); font-weight: 800; text-decoration: none; }
+  .panel-foot a:hover { text-decoration: underline; }
+
+  .footer-note { margin-top: 22px; text-align: center; font-size: 11px; color: var(--ink-muted); line-height: 1.7; }
+  .footer-note strong { color: var(--ink-sub); }
+  .footer-note a { color: var(--link); font-weight: 700; text-decoration: none; }
+  .footer-note a:hover { text-decoration: underline; }
+
+  /* ── 모바일 (<960px): 컴팩트 배너 + 점 달력 + 날짜 탭 상세 ── */
+  @media (max-width: 959px) {
+    .layout { display: block; }
+    .poster { display: none; }
+    .mobile-banner {
+      display: block;
+      position: relative;
+      overflow: hidden;
+      border-radius: 20px;
+      padding: 14px 14px 12px;
+      margin-bottom: 12px;
+      background: linear-gradient(140deg, #d4e5fb 0%, #e2daf7 46%, #f9deed 100%);
+      border: 1px solid rgba(255, 255, 255, 0.8);
+      box-shadow: 0 12px 28px rgba(70, 80, 140, 0.18);
+      text-align: center;
+    }
+    .mobile-banner .mb-flake { position: absolute; right: 8px; top: 0; font-size: 58px; line-height: 1; color: #ffffff; opacity: 0.6; }
+    .mb-kicker { font-size: 9.5px; letter-spacing: 0.26em; font-weight: 800; color: #62719e; margin-bottom: 5px; }
+    .mb-title { font-family: Georgia, 'Times New Roman', serif; font-weight: 700; font-size: 21px; letter-spacing: 0.02em; color: #2b3457; }
+    .mb-members { display: flex; justify-content: center; gap: 14px; margin: 10px 0 8px; }
+    .mb-members .member { gap: 4px; }
+    .mb-members .member-avatar { width: 30px; height: 30px; font-size: 12px; box-shadow: 0 0 0 1.6px #ffffff, 0 0 0 2.8px var(--av-ring); }
+    .mb-members .member-name { font-size: 9px; color: #3a4670; }
+    .mb-members .member-name b { display: none; }
+    .mb-legend { font-size: 10px; font-weight: 700; color: #5f6d92; }
+    .mb-legend .lg-chip { width: 14px; height: 9px; vertical-align: -1px; margin: 0 3px 0 6px; }
+    @media (prefers-color-scheme: dark) {
+      .mobile-banner { background: linear-gradient(140deg, #2a2c58 0%, #32295c 46%, #4a2f55 100%); border-color: rgba(120, 110, 170, 0.35); }
+      .mb-kicker { color: #a79fd0; }
+      .mb-title { color: #f1edfb; }
+      .mb-members .member-name { color: #d6cfee; }
+      .mb-legend { color: #b6aed4; }
+    }
+    .cal-cell { min-height: 58px; padding: 4px 3px; border-radius: 9px; }
+    .chip { display: none !important; }
+    .dots { display: flex; flex-wrap: wrap; gap: 2px; margin-top: 1px; padding-left: 1px; }
+    .day-num { font-size: 12.5px; }
+    .today-tag { display: none; }
+    .ny-flake { font-size: 15px; }
+    .ny-bot { font-size: 7.5px; }
+    .ny-top { font-size: 6px; letter-spacing: 0.04em; }
+    .newyear-deco { padding-bottom: 0; }
+    .cal-grid { gap: 4px; }
+    .week-head { gap: 4px; }
+    .range-list { grid-template-columns: 1fr; }
+    .dc-title { font-size: 15px; }
+  }
+
+  @media (max-width: 560px) {
+    .wrap { padding: 10px 10px calc(30px + env(safe-area-inset-bottom)); }
+    .top-bar { margin-bottom: 10px; }
+    .top-tag { display: none; }
+    .m-tab { padding: 7px 11px; font-size: 12px; }
+    .cal-month-label { min-width: 74px; font-size: 12.5px; }
+    .cal-nav-btn { width: 28px; height: 28px; }
+    .cal-cell { min-height: 54px; }
+    .detail-block, .range-block, .undated-block { padding: 10px 10px 12px; border-radius: 16px; }
+    .dc-time { margin-left: 0; }
+  }
+</style>
+</head>
+<body>
+
+<!-- 눈꽃 모양 정의 (배경·포스터에서 재사용) -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
+  <defs>
+    <g id="snowflake">
+      <g fill="none" stroke="#ffffff" stroke-width="1.5" stroke-linecap="round">
+        <path d="M0 -19V19M-16.5 -9.5L16.5 9.5M-16.5 9.5L16.5 -9.5"/>
+        <path d="M0 -19l-3.6 3.6M0 -19l3.6 3.6M0 19l-3.6 -3.6M0 19l3.6 -3.6"/>
+        <path d="M-16.5 -9.5l1.7 -4.8M-16.5 -9.5l-4.8 -1.7M16.5 9.5l-1.7 4.8M16.5 9.5l4.8 1.7"/>
+        <path d="M-16.5 9.5l-4.8 1.7M-16.5 9.5l1.7 4.8M16.5 -9.5l4.8 -1.7M16.5 -9.5l-1.7 -4.8"/>
+      </g>
+    </g>
+  </defs>
+</svg>
+
+<div class="winter-bg" aria-hidden="true">
+  <svg class="bg-flake f1" viewBox="-20 -20 40 40"><use href="#snowflake"/></svg>
+  <svg class="bg-flake f2" viewBox="-20 -20 40 40"><use href="#snowflake"/></svg>
+  <svg class="bg-flake f3" viewBox="-20 -20 40 40"><use href="#snowflake"/></svg>
+  <svg class="bg-flake f4" viewBox="-20 -20 40 40"><use href="#snowflake"/></svg>
+  <svg class="bg-flake f5" viewBox="-20 -20 40 40"><use href="#snowflake"/></svg>
+</div>
+
+<div class="wrap">
+
+  <header class="top-bar">
+    <a class="back-link" href="index.html">← 보드로 돌아가기</a>
+    <div class="top-right">
+      <span class="last-check">마지막 확인 · 2026.12.31 22:35 KST</span>
+      <span class="top-tag">RESCENE · MONTHLY CALENDAR</span>
+      <a class="arch-link" href="archive.html">📖 리센느 연대기</a>
+    </div>
+  </header>
+
+  <main class="layout">
+
+    <!-- ══ 왼쪽: 겨울 포스터 패널 (데스크톱) ══ -->
+    <aside class="poster" aria-label="리센느 월간 포스터">
+      <div class="poster-kicker">RESCENE / WINTER COLLECTION · 01</div>
+
+      <div class="poster-frame" id="posterFrame">
+        <!-- PHOTO SLOT: 직접 찍은 사진·허락받은 팬아트로 교체할 때
+             <div class="poster-photo" style="background-image:url('내사진.jpg')"></div> 를 아래에 넣고
+             posterFrame 엘리먼트에 class="poster-frame has-photo" 를 붙이면 됩니다.
+             (공식 사진·실제 멤버 사진은 초상권·저작권 때문에 기본 포함하지 않습니다) -->
+        <div class="poster-photo" aria-hidden="true"></div>
+        <div class="poster-art" aria-hidden="true">
+          <svg class="poster-svg" viewBox="0 0 520 400" preserveAspectRatio="xMidYMid slice" role="img" aria-label="파스텔 겨울 포스터 장식 — 눈꽃과 별빛, 날개와 리본 모티프, 인물 없음">
+            <defs>
+              <linearGradient id="pSky" x1="0" y1="0" x2="0" y2="1">
+                <stop offset="0" stop-color="#cfe4fb"/>
+                <stop offset="0.42" stop-color="#dcd7f5"/>
+                <stop offset="0.72" stop-color="#f2d9ee"/>
+                <stop offset="1" stop-color="#fde6ec"/>
+              </linearGradient>
+              <radialGradient id="pGlow" cx="0.5" cy="0.5" r="0.5">
+                <stop offset="0" stop-color="#ffffff" stop-opacity="0.95"/>
+                <stop offset="0.5" stop-color="#fff3fb" stop-opacity="0.55"/>
+                <stop offset="1" stop-color="#ffffff" stop-opacity="0"/>
+              </radialGradient>
+              <linearGradient id="pWing" x1="0" y1="0" x2="0" y2="1">
+                <stop offset="0" stop-color="#ffffff" stop-opacity="0.95"/>
+                <stop offset="1" stop-color="#ffe0ee" stop-opacity="0.62"/>
+              </linearGradient>
+              <linearGradient id="pGlass" x1="0" y1="0" x2="1" y2="1">
+                <stop offset="0" stop-color="#ffffff" stop-opacity="0.55"/>
+                <stop offset="0.45" stop-color="#ffffff" stop-opacity="0.10"/>
+                <stop offset="1" stop-color="#ffffff" stop-opacity="0.42"/>
+              </linearGradient>
+            </defs>
+            <rect width="520" height="400" fill="url(#pSky)"/>
+            <g fill="#ffffff" opacity="0.85">
+              <circle cx="60" cy="70" r="1.6"/><circle cx="92" cy="46" r="1"/><circle cx="150" cy="60" r="1.3"/>
+              <circle cx="330" cy="48" r="1.2"/><circle cx="470" cy="64" r="1.6"/><circle cx="455" cy="210" r="1.2"/>
+              <circle cx="70" cy="230" r="1.1"/><circle cx="118" cy="300" r="1.3"/><circle cx="410" cy="290" r="1.2"/>
+            </g>
+            <circle cx="405" cy="106" r="120" fill="url(#pGlow)"/>
+            <circle cx="405" cy="106" r="40" fill="#ffffff" opacity="0.92"/>
+            <circle cx="405" cy="106" r="40" fill="none" stroke="#ffffff" stroke-opacity="0.7" stroke-width="1.2"/>
+            <rect x="28" y="24" width="464" height="352" rx="26" fill="url(#pGlass)" stroke="#ffffff" stroke-opacity="0.7" stroke-width="2"/>
+            <rect x="40" y="36" width="440" height="328" rx="20" fill="none" stroke="#ffffff" stroke-opacity="0.45" stroke-width="1"/>
+            <path d="M0 332 C 90 300 170 318 260 330 C 350 342 440 312 520 326 L520 400 L0 400 Z" fill="#ffffff" fill-opacity="0.66"/>
+            <path d="M0 356 C 110 332 220 356 330 352 C 420 348 470 340 520 346 L520 400 L0 400 Z" fill="#ffffff" fill-opacity="0.86"/>
+            <g fill="url(#pWing)" stroke="#ffffff" stroke-opacity="0.65" stroke-width="1">
+              <path d="M252 214 C 214 168 156 142 86 150 C 128 160 162 170 192 186 C 152 186 120 194 98 208 C 138 210 172 210 200 216 C 172 226 150 238 138 254 C 178 246 220 234 252 222 Z"/>
+            </g>
+            <g fill="url(#pWing)" stroke="#ffffff" stroke-opacity="0.65" stroke-width="1" transform="translate(520 0) scale(-1 1)">
+              <path d="M252 214 C 214 168 156 142 86 150 C 128 160 162 170 192 186 C 152 186 120 194 98 208 C 138 210 172 210 200 216 C 172 226 150 238 138 254 C 178 246 220 234 252 222 Z"/>
+            </g>
+            <g transform="translate(260 262)">
+              <path d="M-6 0 C -34 -22 -70 -20 -80 -2 C -68 16 -32 16 -6 6 Z" fill="#ffffff" fill-opacity="0.78" stroke="#f6b7cf" stroke-width="1"/>
+              <path d="M6 0 C 34 -22 70 -20 80 -2 C 68 16 32 16 6 6 Z" fill="#ffffff" fill-opacity="0.78" stroke="#f6b7cf" stroke-width="1"/>
+              <path d="M-8 5 C -18 22 -28 34 -40 44 C -26 40 -12 30 -4 14 Z" fill="#ffd7e6" fill-opacity="0.85"/>
+              <path d="M8 5 C 18 22 28 34 40 44 C 26 40 12 30 4 14 Z" fill="#ffd7e6" fill-opacity="0.85"/>
+              <rect x="-11" y="-6" width="22" height="18" rx="8" fill="#ffd3e4" stroke="#ffffff" stroke-width="1.5"/>
+            </g>
+            <text x="260" y="176" text-anchor="middle" fill="#2c3560" font-family="Georgia, 'Times New Roman', serif" font-size="58" letter-spacing="9" font-weight="700" opacity="0.92">RESCENE</text>
+            <text x="260" y="204" text-anchor="middle" fill="#5b6787" font-family="Georgia, 'Times New Roman', serif" font-size="12.5" letter-spacing="4.6">WINTER COLLECTION · 2027</text>
+            <use href="#snowflake" transform="translate(64 62) scale(1.15)" opacity="0.8"/>
+            <use href="#snowflake" transform="translate(462 52) scale(0.75)" opacity="0.75"/>
+            <use href="#snowflake" transform="translate(56 300) scale(0.65)" opacity="0.7"/>
+            <use href="#snowflake" transform="translate(468 320) scale(0.9)" opacity="0.7"/>
+            <use href="#snowflake" transform="translate(160 84) scale(0.45)" opacity="0.65"/>
+            <use href="#snowflake" transform="translate(352 330) scale(0.5)" opacity="0.65"/>
+          </svg>
+        </div>
+      </div>
+
+      <h1 class="poster-title" id="posterTitle">RESCENE — JANUARY 2027</h1>
+
+      <div class="members" aria-label="리센느 멤버 5인">
+        <!-- MEMBER PHOTO SLOT: 각 .member-avatar 에 background-image:url('멤버사진.jpg') 를 넣으면 사진으로 바뀝니다 -->
+        <div class="member">
+          <div class="member-avatar av-woni"><span>원</span></div>
+          <div class="member-name">원이<b>WONI</b></div>
+        </div>
+        <div class="member">
+          <div class="member-avatar av-liv"><span>리</span></div>
+          <div class="member-name">리브<b>LIV</b></div>
+        </div>
+        <div class="member">
+          <div class="member-avatar av-minami"><span>미</span></div>
+          <div class="member-name">미나미<b>MINAMI</b></div>
+        </div>
+        <div class="member">
+          <div class="member-avatar av-may"><span>메</span></div>
+          <div class="member-name">메이<b>MAY</b></div>
+        </div>
+        <div class="member">
+          <div class="member-avatar av-zena"><span>제</span></div>
+          <div class="member-name">제나<b>ZENA</b></div>
+        </div>
+      </div>
+
+      <div class="legend">
+        <span class="lg-item"><span class="lg-chip"></span>실선 확정</span>
+        <span class="lg-dot">·</span>
+        <span class="lg-item"><span class="lg-chip dashed"></span>점선 출연일·출시 예정</span>
+        <span class="lg-dot">/</span>
+        <span class="lg-item">CU는 상품 출시</span>
+      </div>
+
+      <div class="poster-concert">
+        <div class="pc-line1">2.19–21 서울 올림픽홀 첫 단독 콘서트 · 전석 매진</div>
+        <div class="pc-line2">★ 부산·대전·광주 추가 공연 확정 / 날짜·장소·예매 미정</div>
+      </div>
+
+      <div class="poster-meta">
+        <div>한국시간 기준 · 2026.12.31 22:35 확인 · 변동 가능</div>
+        <div class="poster-meta-en"><span id="posterDateEn">01 JAN 2027</span> / RESCENE / UNOFFICIAL FAN CALENDAR</div>
+      </div>
+    </aside>
+
+    <!-- ══ 오른쪽: 달력 패널 ══ -->
+    <section class="calendar-panel" aria-label="월간 달력">
+
+      <!-- 모바일 컴팩트 겨울 배너 -->
+      <div class="mobile-banner">
+        <span class="mb-flake" aria-hidden="true">❅</span>
+        <div class="mb-kicker">RESCENE / WINTER COLLECTION · 01</div>
+        <div class="mb-title" id="mobileTitle">RESCENE — JANUARY 2027</div>
+        <div class="mb-members" aria-label="리센느 멤버 5인">
+          <div class="member"><div class="member-avatar av-woni"><span>원</span></div><div class="member-name">원이</div></div>
+          <div class="member"><div class="member-avatar av-liv"><span>리</span></div><div class="member-name">리브</div></div>
+          <div class="member"><div class="member-avatar av-minami"><span>미</span></div><div class="member-name">미나미</div></div>
+          <div class="member"><div class="member-avatar av-may"><span>메</span></div><div class="member-name">메이</div></div>
+          <div class="member"><div class="member-avatar av-zena"><span>제</span></div><div class="member-name">제나</div></div>
+        </div>
+        <div class="mb-legend"><span class="lg-chip"></span>실선 확정<span class="lg-chip dashed"></span>점선 예정 / CU는 상품 출시</div>
+      </div>
+
+      <div class="cal-toolbar">
+        <div class="month-tabs" role="group" aria-label="월 전환">
+          <button type="button" class="m-tab" data-month="2026-12" aria-pressed="false">2026.12</button>
+          <button type="button" class="m-tab active" data-month="2027-01" aria-pressed="true">2027.01</button>
+          <button type="button" class="m-tab" data-month="2027-02" aria-pressed="false">2027.02</button>
+        </div>
+        <div class="cal-nav">
+          <button type="button" class="cal-nav-btn" id="prevMonth" aria-label="이전 달">◀</button>
+          <span class="cal-month-label" id="calMonthLabel" aria-live="polite">2027년 1월</span>
+          <button type="button" class="cal-nav-btn" id="nextMonth" aria-label="다음 달">▶</button>
+        </div>
+      </div>
+
+      <div class="week-head" aria-hidden="true">
+        <span class="sun">SUN</span><span>MON</span><span>TUE</span><span>WED</span><span>THU</span><span class="fri">FRI</span><span class="sat">SAT</span>
+      </div>
+
+      <div class="cal-grid" id="calGrid" aria-label="월간 달력 그리드"></div>
+
+      <!-- 선택한 날짜 상세 -->
+      <div class="detail-block" id="detailBlock" aria-live="polite">
+        <div class="detail-head">
+          <div class="detail-date" id="detailDate">—</div>
+          <div class="detail-count" id="detailCount"></div>
+        </div>
+        <div class="detail-list" id="detailList"></div>
+      </div>
+
+      <!-- 이 달의 기간 일정 -->
+      <div class="range-block" id="rangeBlock">
+        <div class="block-title">↔ 이 달에 걸친 기간 일정 <span class="count" id="rangeCount"></span></div>
+        <div class="range-list" id="rangeList"></div>
+      </div>
+
+      <!-- 일정 미정 -->
+      <div class="undated-block">
+        <div class="block-title">📌 일정 미정 · 추후 공지</div>
+        <div class="range-list" id="undatedList"></div>
+      </div>
+
+      <div class="panel-foot">
+        <span>마지막 확인 · 2026.12.31 22:35 KST</span>
+        <span>·</span>
+        <a href="index.html">보드에서 전체 일정 보기 →</a>
+        <span>·</span>
+        <a href="archive.html">📖 리센느 연대기</a>
+      </div>
+    </section>
+  </main>
+
+  <div class="footer-note">
+    1인 제작 · 운영: <strong>@yoon___remine</strong> (IG·Threads) / <strong>@윤승-z6i</strong> (YouTube)<br>
+    한국시간(KST) 기준 · 2026.12.31 22:35 확인 · 모든 일정에 공식 공지/기사/판매처 출처를 함께 표기했습니다.<br>
+    이 페이지는 리마인이 만든 비공식 팬 페이지입니다. 일정은 변경될 수 있으니 공식 공지를 함께 확인해 주세요. · <a href="index.html">메인 보드</a> · <a href="archive.html">리센느 연대기</a>
+  </div>
+</div>
+
+<script>
+(function() {
+  'use strict';
+
+  /* ════════════════════════════════════════════════════════════════════
+     일정 데이터 — 모두 rescene-migration/board/index.html(#panel-schedule·굿즈 카드)과
+     archive.html(지난 일정·방송·팬싸)에서 검증된 항목만 옮겼습니다.
+       · date/end : YYYY-MM-DD (end 가 있으면 기간 일정)
+       · solid    : true = 확정(실선) / false = 예정(점선)
+       · tone     : peach · butter · sky · rose · lav · mint
+       · src      : [ [배지, 링크문구, URL], ... ]  (공식 공지·보도만)
+     ════════════════════════════════════════════════════════════════════ */
+  var EVENTS = [
+    /* ── 2026년 12월 · 지난 일정 (archive.html 지난 일정·방송·팬싸) ── */
+    { id: 'd1213a', date: '2026-12-13', time: '17:00', tag: '유튜브', cat: '방송', tone: 'peach', solid: true,
+      short: '안원잘부 선물주기', sub: '원이 유튜브 · 17:00',
+      title: '안원잘부 〈연말기념 멤버별로 선물주기〉 공개',
+      place: '원이 개인 유튜브 채널',
+      desc: '원이 개인 유튜브 채널 〈안녕하세요원이입니다잘부탁드립니다〉 영상 공개 (12/13 17:00).',
+      src: [['영상', '유튜브 영상 ↗', 'https://www.youtube.com/watch?v=JSSeRwunfDI']] },
+    { id: 'd1213b', date: '2026-12-13', time: '21:58', tag: 'LIVE', cat: '라이브', tone: 'rose', solid: true,
+      short: '기습 라이브 까나리즈', sub: '리브·미나미·제나 · 21:58',
+      title: '리센느 공식 유튜브 기습 라이브 〈오랜만에 까나리즈〉',
+      place: '리센느 공식 유튜브',
+      desc: '리브·미나미·제나 기습 라이브 (12/13 21:58~23:06 KST) · 다시보기 가능.',
+      src: [['영상', '다시보기 ↗', 'https://www.youtube.com/watch?v=lnoilhv6kTE']] },
+    { id: 'd1213c', date: '2026-12-13', time: '', tag: 'KBS', cat: '공연', tone: 'butter', solid: true,
+      short: '뮤뱅 글로벌 페스티벌', sub: '도쿄 MUFG 스타디움 · 녹화',
+      title: '2026 뮤직뱅크 글로벌 페스티벌 인 재팬 (도쿄 MUFG 스타디움)',
+      place: '도쿄 MUFG 스타디움',
+      desc: '12/13 도쿄 MUFG 스타디움 녹화분이 12/30(수) 20:30 KBS 2TV·웨이브 DAY 2로 방송.',
+      src: [['언론', 'KBS 뉴스 ↗', 'https://news.kbs.co.kr/news/pc/view/view.do?ncd=8739313'], ['언론', 'bnt뉴스 ↗', 'https://www.bntnews.co.kr/article/view/bnt202612130034']] },
+    { id: 'd1214', date: '2026-12-14', time: '18:00', tag: 'Mnet', cat: '방송', tone: 'peach', solid: true,
+      short: 'MY FIRST MAMA', sub: 'Mnet Plus · 18:00',
+      title: 'Mnet Plus 〈MY FIRST MAMA〉 리센느 편 첫 공개',
+      place: 'Mnet Plus',
+      desc: '첫 2026 MAMA AWARDS 순간을 담은 Mnet Plus 오리지널 콘텐츠 순차 공개.',
+      src: [['공식', 'Mnet Plus 프로그램 ↗', 'https://www.mnetplus.world/contents/ko/shows/6b0fcc369a142df79dbb33fc/basic-info'], ['공식', '리센느 티저 ↗', 'https://www.mnetplus.world/media/ko/videos/6b16115824f9b461dcf6c1d7']] },
+    { id: 'd1217a', date: '2026-12-17', time: '00:24', tag: 'LIVE', cat: '라이브', tone: 'rose', solid: true,
+      short: '유튜브 라이브 (원이·리브)', sub: '00:24~01:39 · 다시보기',
+      title: '리센느 공식 유튜브 라이브 〈원이🤍리마인🤍리브〉',
+      place: '리센느 공식 유튜브',
+      desc: '공식 유튜브 라이브 (12/17 00:24~01:39 KST · 1시간 15분 · 원이·리브) · 다시보기 가능.',
+      src: [['영상', '다시보기 ↗', 'https://www.youtube.com/watch?v=WS-DBtdcHHA']] },
+    { id: 'd1217b', date: '2026-12-17', time: '19:00', tag: 'SBS', cat: '방송', tone: 'peach', solid: true,
+      short: 'UP 코노 EP.9', sub: '메이·제나 MC · 19:00',
+      title: 'UP 코노 시즌 2 EP.9 (메이·제나 MC · 게스트 튜이드)',
+      place: 'SBSKPOP X INKIGAYO 유튜브',
+      desc: 'SBSKPOP X INKIGAYO 유튜브 공개 · 게스트 튜이드(TUIDE).',
+      src: [['공식', 'SBSKPOP 공식 유튜브 ↗', 'https://www.youtube.com/@sbskpop'], ['공식', '공식 X 셀카 ↗', 'https://x.com/kpop_sbs/status/2133140075680854184']] },
+    { id: 'd1218', date: '2026-12-18', time: '20:30', tag: 'ENA', cat: '방송', tone: 'peach', solid: true,
+      short: '카우몰 첫 방송', sub: 'ENA·디즈니+ · 20:30',
+      title: 'ENA·디즈니+ 〈카우몰〉 첫 방송 (원이 1회 게스트)',
+      place: 'ENA·디즈니+',
+      desc: '카드 한 장에 우정이 흔들리는 줄은 몰랐습니다만? · 1회 원이 확정(허성태·에스쿱스·오너) · 미나미 출연 회차 추후 공지.',
+      src: [['공식', '디즈니+ 1회 예고편 ↗', 'https://www.youtube.com/watch?v=_lO6jP81QqI'], ['언론', '싱글리스트 ↗', 'https://www.slist.kr/news/articleView.html?idxno=789883'], ['언론', '텐아시아 ↗', 'https://www.tenasia.co.kr/article/2026120732424']] },
+    { id: 'd1219', date: '2026-12-19', time: '14:00', tag: '팬싸', cat: '팬사인회', tone: 'rose', solid: true,
+      short: 'PULSE 팬사인회', sub: '원이 불참 · 14:00',
+      title: '미니 4집 [PULSE] 팬사인회 (원이 불참)',
+      place: '마이스타굿즈 (대면·영상통화)',
+      desc: '마이스타굿즈 대면 · 개인 영상통화 · 원이는 감기·발열 증세로 충분한 휴식이 필요하다는 의료진 소견에 따라 불참.',
+      src: [['공식', '원이 불참 공지(X) ↗', 'https://x.com/RESCENEofficial/status/2134114231482306615'], ['공식', '마이스타굿즈 공지 ↗', 'https://bit.ly/4CwlFpS']] },
+    { id: 'd1222', date: '2026-12-22', time: '18:00', tag: 'KBS', cat: '방송', tone: 'peach', solid: true,
+      short: '리무진서비스 EP.248', sub: '미나미 출연 · 18:00',
+      title: '리무진서비스 EP.248 연말 특집 (미나미 출연)',
+      place: 'KBS Kpop 유튜브 · KBS 2TV 〈스튜디오 K〉',
+      desc: '르세라핌 김채원 & 리센느 미나미 공동 게스트 · 18:00 유튜브 KBS Kpop 최초공개 · 23:10 KBS 2TV 〈스튜디오 K〉 방송.',
+      src: [['영상', '본편 유튜브 ↗', 'https://www.youtube.com/watch?v=9sA1oJq8VD4'], ['공식', '리무진서비스 공식 인스타 ↗', 'https://www.instagram.com/p/DhE2FP0icGd/'], ['영상', '선공개 쇼츠(Bambi) ↗', 'https://youtube.com/shorts/msy-YFfWCRA']] },
+    { id: 'd1223a', date: '2026-12-23', time: '20:00', tag: 'D', cat: '시상식', tone: 'butter', solid: true,
+      short: '디 어워즈 추가 티켓 오픈', sub: 'Trip.com 단독 · 20:00',
+      title: '디 어워즈 2027 매진 구역 추가 티켓 한정 오픈',
+      place: 'Trip.com 단독',
+      desc: '시상자 라인업 공개 전 매진 전 구역 소량 추가 오픈(Trip.com 단독) · 행사 2027.01.16(토) 인천 남동체육관(레드카펫 16:00 / 본식 17:30).',
+      src: [['공식', '디 어워즈 공식 인스타 공지 ↗', 'https://www.instagram.com/p/DhNGTQ7n2lm/'], ['공식', '디 어워즈 공식 홈페이지 ↗', 'https://d-awards.world/']] },
+    { id: 'd1223b', date: '2026-12-23', time: '', tag: '출시', cat: '출시', tone: 'sky', solid: true,
+      short: '레와비스틱 다이소 출시', sub: '다이소 한정 패키지',
+      title: '카사베르디 레와비스틱 다이소 한정 패키지 출시',
+      place: '다이소',
+      desc: '다이소 전용 5포 패키지(18mL×5포) 3,000원 · 구매 시 다이소 한정 리센느 포토카드 5종 중 1종 랜덤 증정.',
+      src: [['공식', '카사베르디 인스타 공지 ↗', 'https://www.instagram.com/p/DhPRdmOP_I4/']] },
+    { id: 'd1224a', date: '2026-12-24', time: '16:30', tag: 'SBS', cat: '공연', tone: 'butter', solid: true,
+      short: 'SBS 가요대전 DAY 1', sub: '일산 킨텍스 · 16:30',
+      title: '2026 SBS 가요대전 DAY 1 — 〈LOVE ATTACK + With〉 · 〈Perfect Man〉',
+      place: '일산 킨텍스 제1전시장',
+      desc: '레드카펫 13:30 · 본 공연 16:30 (TV 방송 16:50) · 스페셜 무대 2종(선후배 컬래버레이션·30주년 명곡 오마주) 참여 · 본무대 〈LOVE ATTACK + With (Holiday Ver.)〉, 〈Perfect Man〉(원곡: 신화) 무대.',
+      src: [['언론', 'SBS 뉴스 공식 라인업 ↗', 'https://news.sbs.co.kr/news/endPage.do?news_id=N1008837439'], ['언론', 'bnt뉴스(스페셜 무대) ↗', 'https://www.bntnews.co.kr/article/view/bnt202612170219'], ['공식', '@sbsgayo_official 운영안내 ↗', 'https://www.instagram.com/p/DhCDl4aEz-Z/']] },
+    { id: 'd1224b', date: '2026-12-24', time: '19:00', tag: 'SBS', cat: '방송', tone: 'peach', solid: true,
+      short: 'UP 코노 EP.10', sub: '메이·제나 MC · 19:00',
+      title: 'UP 코노 시즌 2 EP.10 (메이·제나 MC · 게스트 튜이드)',
+      place: 'SBSKPOP X INKIGAYO 유튜브',
+      desc: 'SBSKPOP X INKIGAYO 유튜브 공개 · 게스트 튜이드(TUIDE).',
+      src: [['영상', '본편 유튜브 보기 ↗', 'https://www.youtube.com/watch?v=e11n7yI2PxE'], ['공식', 'SBSKPOP 인스타 공지 ↗', 'https://www.instagram.com/p/DhSX2RDn-Ac/']] },
+    { id: 'd1226', date: '2026-12-26', time: '23:10', tag: 'MBC', cat: '방송', tone: 'peach', solid: true,
+      short: '전지적 참견 시점 430회', sub: 'MBC · 23:10',
+      title: 'MBC 〈전지적 참견 시점〉 430회 리센느 출연 (김성규 성덕 만남)',
+      place: 'MBC',
+      desc: '429회 말미 예고편에서 배우 김성규가 리센느 찐팬으로 등장해 리센느와 실제로 만나는 편 · MBC 방송 23:10.',
+      src: [['공식', 'MBC 공식 430회 예고 ↗', 'https://www.youtube.com/watch?v=4DmXKQEWqVc'], ['언론', '뉴스엔 ↗', 'https://www.newsen.com/news_view.php?uid=202612192253076110']] },
+    { id: 'd1227', date: '2026-12-27', time: '13:00', tag: '팬싸', cat: '팬사인회', tone: 'rose', solid: true,
+      short: '시즌그리팅 팬사인회', sub: '위드뮤 · 13:00',
+      title: '위드뮤 시즌그리팅 [PAGES OF YOUTH] 팬사인회',
+      place: '위드뮤 (비공개 대면)',
+      desc: '비공개 대면 팬사인회 (당첨자 40명).',
+      src: [['공식', 'Mnet Plus 공식 공지 ↗', 'https://artist.mnetplus.world/main/stg/rescene-official/contents/6af686fbcca8df50a046b605']] },
+    { id: 'd1229a', date: '2026-12-29', time: '08:00', tag: 'MBC', cat: '방송', tone: 'butter', solid: true,
+      short: '가요대제전 사전녹화', sub: '인원 체크 08:00',
+      title: '2026 MBC 가요대제전 사전녹화 (단독 복귀·500명+예비 20명)',
+      place: 'MBC 가요대제전 사전녹화 현장',
+      desc: '12/23 합동·200명 축소 공지 → 12/24 재논의 끝에 단독 사전녹화 복귀 · 기존 당첨자 500명 + 예비 20명 명단 재안내 · 교통편·숙박 등 개인 사유 불참 시 본 방송에 한해 불이익 없음.',
+      src: [['언론', '뉴스엔 보도 ↗', 'https://m.newsen.com/news_view.php?uid=202612251604022410'], ['공식', 'Mnet Plus 재안내(12/23) ↗', 'https://artist.mnetplus.world/main/stg/rescene-official/contents/6b2b75724e273269f49919d9']] },
+    { id: 'd1229b', date: '2026-12-29', time: '', tag: 'CU', cat: '출시', tone: 'rose', solid: true,
+      short: 'CU 삼각김밥 출시', sub: '원이 · 제나',
+      title: 'CU 리센느 삼각김밥 출시 — 원이 콘치즈참치 · 제나 불닭마요참치',
+      place: 'CU 점포 (오프라인 출시)',
+      desc: '포켓CU 앵콜 연장 예약구매 12/28(월)~ → 12/29(화) 오프라인 출시 · 원이 콘치즈참치 · 제나 불닭마요참치 · 각 1,800원',
+      src: [['공식', 'BGF리테일 공식 X 공지 ↗', 'https://x.com/BGFretail/status/2134609848709091827'], ['공식', 'CU 인스타 (스탬프 이벤트) ↗', 'https://www.instagram.com/p/DhSYwJ9BglS/']] },
+    { id: 'd1230a', date: '2026-12-30', time: '14:00', tag: 'MBC', cat: '방송', tone: 'butter', solid: true,
+      short: '가요대제전 미나미 사녹', sub: '상암 MBC 공개홀 · 14:00',
+      title: '2026 MBC 가요대제전 미나미 스페셜 무대 사전녹화',
+      place: '상암 MBC 공개홀',
+      desc: '입장 86명(+예비 5명) · 인원 체크 12:10~13:10 (신청 12/22 20:00~20:10 마감).',
+      src: [['공식', 'Mnet Plus 공식 공지 ↗', 'https://artist.mnetplus.world/main/stg/rescene-official/surveys/6b29db921b78a11551c2c63f']] },
+    { id: 'd1230b', date: '2026-12-30', time: '15:30', tag: 'MBC', cat: '방송', tone: 'butter', solid: true,
+      short: '가요대제전 메이·제나 사녹', sub: '일산 MBC 드림센터 · 15:30',
+      title: '2026 MBC 가요대제전 메이&제나 스페셜 무대 사전녹화',
+      place: '일산 MBC 드림센터',
+      desc: '입장 186명(+예비 10명) · 인원 체크 13:00~14:30 (신청 12/22 21:00~21:10 마감).',
+      src: [['공식', 'Mnet Plus 공식 공지 ↗', 'https://artist.mnetplus.world/main/stg/rescene-official/surveys/6b29dfd11b78a11551c2c64b']] },
+    { id: 'd1230c', date: '2026-12-30', time: '20:30', tag: 'KBS', cat: '방송', tone: 'peach', solid: true,
+      short: '뮤뱅 글로벌 DAY 2 방송', sub: 'KBS 2TV · 20:30',
+      title: '2026 뮤직뱅크 글로벌 페스티벌 인 재팬 DAY 2 방송',
+      place: 'KBS 2TV · 웨이브',
+      desc: 'KBS 2TV·웨이브(20:30~23:20 예정 · 일본 KBS World·Hulu 동시 방송) · 12/13 도쿄 MUFG 스타디움 녹화분 (리센느 출연).',
+      src: [['언론', 'KBS 뉴스 ↗', 'https://news.kbs.co.kr/news/pc/view/view.do?ncd=8739313'], ['언론', 'bnt뉴스 ↗', 'https://www.bntnews.co.kr/article/view/bnt202612130034']] },
+    { id: 'd1230d', date: '2026-12-30', time: '20:50', tag: 'SBS', cat: '시상식', tone: 'butter', solid: true,
+      short: 'SBS 연예대상 축하무대', sub: 'SBS 생방송 · 20:50',
+      title: '2026 SBS 연예대상 (리센느 〈Pretty Girl〉 축하무대 · 원이 시상자)',
+      place: 'SBS 생방송',
+      desc: "콘셉트 'THE FACE', MC 차태현·전현무·주우재 · 리센느 단독 〈Pretty Girl〉 축하무대(2부 오프닝) 및 원이 시상자 출연 (이지혜·태리 합동 무대는 취소).",
+      src: [['언론', 'SBS 연예뉴스(출연 확정) ↗', 'https://ent.sbs.co.kr/news/article.do?article_id=E10010327019'], ['공식', 'SBS 공식 축하무대 클립 ↗', 'https://www.youtube.com/watch?v=gCvNleRiO3M']] },
+    { id: 'd1231a', date: '2026-12-31', time: '19:00', tag: 'SBS', cat: '방송', tone: 'peach', solid: true,
+      short: 'UP 코노 시즌 2', sub: '메이·제나 MC · 19:00',
+      title: 'UP 코노 시즌 2 (메이·제나 MC)',
+      place: 'SBSKPOP X INKIGAYO 유튜브',
+      desc: 'SBSKPOP X INKIGAYO 유튜브 공개',
+      src: [['공식', 'SBSKPOP 공식 유튜브 ↗', 'https://www.youtube.com/@sbskpop']] },
+    { id: 'd1231b', date: '2026-12-31', time: '공개', tag: '멜론', cat: '콘텐츠', tone: 'mint', solid: true,
+      short: "멜론 '2026 연말결산'", sub: '공개 · 일상 콘텐츠',
+      title: "멜론 '2026 연말결산' 리센느 공개",
+      place: '멜론',
+      desc: '일상 콘텐츠 · 직접 꾸린 플레이리스트 · 포토카드 이벤트',
+      src: [['공식', '멜론 공식 X 공지 ↗', 'https://teapawt.org/melon/status/2130861027340484799']] },
+    { id: 'd1231c', date: '2026-12-31', time: '20:50', tag: 'MBC', cat: '공연', tone: 'butter', solid: true,
+      short: 'MBC 가요대제전', sub: '일산 MBC · 20:50',
+      title: '2026 MBC 가요대제전 : 샤라웃',
+      place: '일산 MBC 드림센터 공개홀',
+      desc: '총 37팀 출연 · MC 샤이니 민호·에스파 카리나·투어스 도훈 (생방송 · 일산 MBC 드림센터 공개홀) · 1차 컬래버: 미나미×MEOVV 안나×izna 방지민×ALLDAY PROJECT 영서 / 메이·제나×MEOVV 엘라×TUIDE 엘레나·지아 (추가 컬래버 예고)',
+      src: [['공식', 'iMBC 공식 보도 ↗', 'https://enews.imbc.com/News/RetrieveNewsInfo/528027'], ['언론', '뉴스엔(1차 컬래버 라인업) ↗', 'https://m.newsen.com/news_view.php?uid=202612221025390410'], ['공식', '방청신청 안내 ↗', 'https://m.imbc.com/program/info/1006947100000100000?seq=2414']] },
+
+    /* ── 2027년 1월 ── */
+    { id: 'j0102', date: '2027-01-02', time: '23:10', tag: 'MBC', cat: '방송', tone: 'peach', solid: true,
+      short: '전지적 참견 시점 431회', sub: 'MBC · 431회',
+      title: 'MBC 〈전지적 참견 시점〉 431회 리센느 출연 (꿈을 향한 리센느의 여정)',
+      place: 'MBC',
+      desc: 'MBC 방송 (토 23:10 정규 편성) · MBC 공식 유튜브 431회 예고 공개 (꿈을 향한 리센느의 여정 & 돌아온 테토녀 박주현)',
+      src: [['공식', 'MBC 공식 431회 예고 ↗', 'https://www.youtube.com/watch?v=KXdly3dL_FU']] },
+    { id: 'j0105', date: '2027-01-05', time: '', tag: 'CU', cat: '출시', tone: 'sky', solid: true,
+      short: 'CU 삼각김밥 출시', sub: '미나미 · 메이',
+      title: 'CU 리센느 삼각김밥 출시 — 미나미 쇼가야키 · 메이 삼겹김치',
+      place: 'CU 점포 (오프라인 출시)',
+      desc: '포켓CU 앵콜 연장 예약구매 1/4(월)~ → 1/5(화) 오프라인 출시 · 미나미 쇼가야키 · 메이 삼겹김치 · 각 1,800원',
+      src: [['공식', 'BGF리테일 공식 X 공지 ↗', 'https://x.com/BGFretail/status/2134609848709091827'], ['공식', 'CU 인스타 (스탬프 이벤트) ↗', 'https://www.instagram.com/p/DhSYwJ9BglS/']] },
+    { id: 'j0109', date: '2027-01-09', time: '', tag: 'GDA', cat: '시상식', tone: 'butter', solid: false,
+      short: '골든디스크 DAY 1', sub: '리센느 출연은 1/10',
+      title: '제41회 골든디스크어워즈 DAY 1',
+      place: '베트남 하노이 VEC 야외 특설무대',
+      desc: '제41회 골든디스크어워즈 1일차 · 리센느 출연일은 DAY 2(1/10) · 베트남 하노이 VEC 야외 특설무대',
+      src: [['공식', '골든디스크 공식 투표 ↗', 'https://www.goldendisc.co.kr/ko/vote']] },
+    { id: 'j0110', date: '2027-01-10', time: '', tag: 'GDA', cat: '시상식', tone: 'butter', solid: true,
+      short: '골든디스크어워즈', sub: '하노이 · DAY 2',
+      title: '제41회 골든디스크어워즈 DAY 2 — 리센느 출연',
+      place: '베트남 하노이 VEC 야외 특설무대',
+      desc: '제41회 골든디스크어워즈 DAY 2(1/10) 리센느 출연 · 베트남 하노이 VEC 야외 특설무대',
+      src: [['공식', '골든디스크 투표 안내 ↗', 'https://www.myloveidol.com/goldendisc/ko/'], ['공식', '골든디스크 공식 투표 ↗', 'https://www.goldendisc.co.kr/ko/vote']] },
+    { id: 'j0112', date: '2027-01-12', time: '', tag: 'CU', cat: '출시', tone: 'rose', solid: true,
+      short: 'CU 삼각김밥 출시', sub: '리브 · 원이',
+      title: 'CU 리센느 삼각김밥 출시 — 리브 마라삼겹 · 원이 해물짬뽕',
+      place: 'CU 점포 (오프라인 출시)',
+      desc: '포켓CU 앵콜 연장 예약구매 1/11(월)~ → 1/12(화) 오프라인 출시 · 리브 마라삼겹 · 원이 해물짬뽕 · 각 1,800원',
+      src: [['공식', 'BGF리테일 공식 X 공지 ↗', 'https://x.com/BGFretail/status/2134609848709091827'], ['공식', 'CU 인스타 (스탬프 이벤트) ↗', 'https://www.instagram.com/p/DhSYwJ9BglS/']] },
+    { id: 'j0116', date: '2027-01-16', time: '17:30', timeFull: '레드카펫 16:00 / 본식 17:30', tag: 'D', cat: '시상식', tone: 'peach', solid: true,
+      short: '디 어워즈 2027', sub: '인천 남동체육관 · 17:30',
+      title: '디 어워즈 2027 (D AWARDS)',
+      place: '인천 남동체육관',
+      desc: '레드카펫 16:00 / 본식 17:30 · 12/23(수) 20:00 매진 전 구역 추가 티켓 소량 오픈(Trip.com 단독 · R Seat·VIP Standing 레드카펫 포함 현재 구매 가능)',
+      src: [['공식', '디 어워즈 공식 홈페이지 ↗', 'https://d-awards.world/'], ['공식', '추가 티켓 공지 ↗', 'https://www.instagram.com/p/DhNGTQ7n2lm/']] },
+    { id: 'j0121', date: '2027-01-21', time: '', tag: 'CU', cat: '출시', tone: 'butter', solid: false,
+      short: 'CU 스낵 5종', sub: '출시 예정 · 콜라보',
+      title: 'CU 리센느 스낵(PBiCK) 5종 출시 예정',
+      place: 'CU 점포',
+      desc: '2027.01.21(목)~ 출시 · 카라멜 팝콘(원이) · 황치즈 칩(리브) · 김 스낵(미나미) · 치즈볼(메이) · 라면스틱(제나) · 가격 미표기',
+      src: [['공식', 'CU 인스타 (스탬프 이벤트) ↗', 'https://www.instagram.com/p/DhSYwJ9BglS/'], ['언론', '데일리안 보도 ↗', 'https://www.dailian.co.kr/news/view/1729479/']] },
+    { id: 'j0129', date: '2027-01-29', time: '', tag: 'HMA', cat: '시상식', tone: 'butter', solid: true,
+      short: '한터뮤직어워즈 2026', sub: '고양 킨텍스 · 출연 확정',
+      title: '34주년 한터뮤직어워즈 2026 (HMA) — 리센느 출연 확정',
+      place: '고양 킨텍스 제1전시장 1홀',
+      desc: '고양 킨텍스 제1전시장 1홀 · 12/28 공개 1차 아티스트 라인업 포함(현장 출연 확정) · 리센느 본상(TOP10)·인기상 등 후보',
+      src: [['공식', '한터 공식 홈페이지 ↗', 'https://awards.hanteo.com/'], ['공식', '한터뉴스 ↗', 'https://www.hanteonews.com/ko/article/94417'], ['언론', '스포츠경향 ↗', 'https://news.nate.com/view/20261215n03828']] },
+    { id: 'j0131', date: '2027-01-31', time: '18:00', tag: '팬싸', cat: '팬사인회', tone: 'rose', solid: true,
+      short: 'PULSE 팬사인회', sub: '대면·영통 · 18:00',
+      title: '뮤직앤드라마 [PULSE] 대면·영통 팬사인회',
+      place: '뮤직앤드라마 (1부 대면 · 2부 1:1 영상통화)',
+      desc: '1부 대면(40명, 18:00) · 종료 후 2부 1:1 영상통화(50명) · 응모 ~12/16',
+      src: [['공식', '뮤직앤드라마 공식 공지 ↗', 'https://bit.ly/3XVzdLP']] },
+
+    /* ── 2027년 2월 ── */
+    { id: 'f0219', date: '2027-02-19', time: '20:00', tag: '콘서트', cat: '공연', tone: 'lav', solid: true,
+      short: '첫 단독 콘서트', sub: '올림픽홀 · 1일차 20:00',
+      title: '첫 단독 콘서트 〈NOTES : BLOOMING〉 — 서울 1일차 (금 20:00)',
+      place: '올림픽공원 올림픽홀',
+      desc: '〈NOTES : BLOOMING〉 서울 공연 1일차(금 20:00) · 올림픽공원 올림픽홀 · 서울 전석 매진 · 대전·광주·부산 추가 공연 확정(상세 일정 추후 공지)',
+      src: [['언론', '톱스타뉴스 ↗', 'https://www.topstarnews.net/news/articleView.html?idxno=16283549'], ['공식', '쿠팡플레이 추가 공연 공지 ↗', 'https://x.com/CoupangPlay/status/2132267748692787380']] },
+    { id: 'f0220', date: '2027-02-20', time: '18:00', tag: '콘서트', cat: '공연', tone: 'lav', solid: true,
+      short: '첫 단독 콘서트', sub: '올림픽홀 · 2일차 18:00',
+      title: '첫 단독 콘서트 〈NOTES : BLOOMING〉 — 서울 2일차 (토 18:00)',
+      place: '올림픽공원 올림픽홀',
+      desc: '〈NOTES : BLOOMING〉 서울 공연 2일차(토 18:00) · 올림픽공원 올림픽홀 · 서울 전석 매진 · 대전·광주·부산 추가 공연 확정(상세 일정 추후 공지)',
+      src: [['언론', '톱스타뉴스 ↗', 'https://www.topstarnews.net/news/articleView.html?idxno=16283549'], ['공식', '쿠팡플레이 추가 공연 공지 ↗', 'https://x.com/CoupangPlay/status/2132267748692787380']] },
+    { id: 'f0221', date: '2027-02-21', time: '17:00', tag: '콘서트', cat: '공연', tone: 'lav', solid: true,
+      short: '첫 단독 콘서트', sub: '올림픽홀 · 3일차 17:00',
+      title: '첫 단독 콘서트 〈NOTES : BLOOMING〉 — 서울 3일차 (일 17:00)',
+      place: '올림픽공원 올림픽홀',
+      desc: '〈NOTES : BLOOMING〉 서울 공연 3일차(일 17:00) · 올림픽공원 올림픽홀 · 서울 전석 매진 · 대전·광주·부산 추가 공연 확정(상세 일정 추후 공지)',
+      src: [['언론', '톱스타뉴스 ↗', 'https://www.topstarnews.net/news/articleView.html?idxno=16283549'], ['공식', '쿠팡플레이 추가 공연 공지 ↗', 'https://x.com/CoupangPlay/status/2132267748692787380']] },
+    { id: 'f0219b', date: '2027-02-19', time: '', tag: 'CU', cat: '이벤트', tone: 'sky', solid: true,
+      short: 'CU 띠부씰 당첨 발표', sub: '스탬프 이벤트 · 포켓CU 확인',
+      title: 'CU 띠부씰 190종 스탬프 이벤트 경품 당첨 발표',
+      place: '포켓CU 확인',
+      desc: 'CU 띠부씰 스탬프 이벤트(12/23~2/14) 경품 당첨 발표 · 경품 상세는 포켓CU 확인',
+      src: [['공식', 'CU 인스타 (스탬프 이벤트) ↗', 'https://www.instagram.com/p/DhSYwJ9BglS/'], ['언론', '데일리안 보도 ↗', 'https://www.dailian.co.kr/news/view/1729479/']] },
+
+    /* ── 기간 일정 (시작일~종료일, 달력 칸 대신 "이 달에 걸친 기간 일정"에 표시) ── */
+    { id: 'r1217', date: '2026-12-17', end: '2026-12-27', tag: '팝업', cat: '전시·팝업', tone: 'mint', solid: true,
+      sub: '성수 플레이엑스 스튜디오 · 사전 예약 없이 방문 가능',
+      title: 'The Other Stage × RESCENE ACT I 팝업 & 핸드크림 오픈',
+      place: '성수 플레이엑스 스튜디오',
+      desc: '12/17~27 성수 플레이엑스 스튜디오 팝업(사전 예약 없이 방문 가능) · 핸드크림 12/17 10:00 카톡 선물하기 단독 오픈.',
+      src: [['공식', 'The Other Stage 공식 인스타 ↗', 'https://www.instagram.com/theotherstage_official/p/Dgta936GnzI/']] },
+    { id: 'r1218', date: '2026-12-18', end: '2026-12-20', tag: '전시', cat: '전시·팝업', tone: 'mint', solid: true,
+      sub: '도잉아트 갤러리(B1) · 입장료 10,000원',
+      title: '리센느 데뷔 1000일 기념 팬메이드 사진전 〈滿香 : 만향〉',
+      place: '도잉아트 갤러리 (B1) · 남부터미널역 4-2번 출구',
+      desc: '팬 주최 비공식 전시(수익 발생 시 기부) · 남부터미널역 4-2번 출구 도잉아트 갤러리(B1) · 12/18 14:00~21:00, 19~20 12:00~19:00 · 입장료 10,000원 · 액자·담요·달력 등 굿즈 & 럭키드로우.',
+      src: [['주최', '만향 주최측 X ↗', 'https://x.com/manhyang0326/status/2115821447545541070']] },
+    { id: 'r1219', date: '2026-12-19', end: '2026-12-20', tag: '팝업', cat: '전시·팝업', tone: 'mint', solid: true,
+      sub: '성수 일대 거리 샘플링 13:30~16:30',
+      title: "그레인온 × 리센느 'SWEET DELIVERY' 성수 팝업",
+      place: '성수 일대',
+      desc: '성수 일대 거리 샘플링(13:30~16:30) · 인스타 팔로우 시 꽝 없는 룰렛 이벤트.',
+      src: [['공식', '그레인온 공식 인스타 ↗', 'https://www.instagram.com/p/Dgelc7-jxey/']] },
+    { id: 'r1221', date: '2026-12-21', end: '2026-12-25', tag: 'CU', cat: '출시', tone: 'sky', solid: true,
+      sub: '평일 11:00 · 매일 1종씩 오픈 · 한정수량',
+      title: 'CU 리센느 삼각김밥 6종 포켓CU 예약구매 1차',
+      place: '포켓CU 앱',
+      desc: '평일 11:00 매일 다른 상품 하루씩 오픈(한정수량 완판 시 품절) · 12/21 원이 콘치즈참치 · 12/22 제나 불닭마요참치 · 12/23 미나미 쇼가야키 · 12/24 메이 삼겹김치 · 12/25 원이 해물짬뽕 & 리브 마라삼겹 · 이후 12/28~1/29 앵콜 연장 진행(메인 보드).',
+      src: [['공식', 'BGF리테일 공식 X 공지 ↗', 'https://x.com/BGFretail/status/2134609848709091827']] },
+    { id: 'r1222', date: '2026-12-22', end: '2027-01-08', tag: 'CU', cat: '출시', tone: 'sky', solid: true,
+      sub: '평일 14:00 · 포켓CU 예약구매 · 소진 시 조기 종료',
+      title: 'CU 리센느 호빵 3종 1차 점포 출시 & 포켓CU 예약구매',
+      place: 'CU 점포 · 포켓CU 앱',
+      desc: '평일 14:00 오픈 (주말 미진행 · 소진 시 조기 종료) · 1차 12/22(화)~1/1(금): 미나미 고기가득 야호빵·리브&제나 매콤 소세지호빵(12/23 점포 출시) · 2차 12/29(화)~1/8(금): 원이&메이 달구마 단팥호빵(12/30 점포 출시)',
+      src: [['공식', 'BGF리테일 공식 X 공지 ↗', 'https://x.com/BGFretail/status/2134609848709091827']] },
+    { id: 'r1223', date: '2026-12-23', end: '2027-02-14', tag: 'CU', cat: '이벤트', tone: 'sky', solid: true,
+      sub: '띠부씰 190종 · 구매·포켓CU 적립 후 응모 · 당첨 발표 2/19',
+      title: 'CU 띠부씰 190종 & 스탬프 이벤트',
+      place: 'CU · 포켓CU 앱',
+      desc: '호빵 1~30번(30종) · 삼각김밥 31~110번(80종) · 스낵 111~190번(80종) 동봉 · 구매 및 포켓CU 적립 후 이벤트 페이지 응모하기 클릭 (중복 참여 가능 · 당첨 발표 2027.02.19 · 경품 상세는 포켓CU 확인)',
+      src: [['공식', 'CU 인스타 (스탬프 이벤트) ↗', 'https://www.instagram.com/p/DhSYwJ9BglS/'], ['언론', '데일리안 보도 ↗', 'https://www.dailian.co.kr/news/view/1729479/']] },
+    { id: 'r1228', date: '2026-12-28', end: '2027-01-29', tag: 'CU', cat: '출시', tone: 'sky', solid: true,
+      sub: '평일 11:00 재입고 · 각 1,800원 · 포켓CU 위클리팝업',
+      title: 'CU 리센느 삼각김밥 6종 포켓CU 예약구매 앵콜 연장 (위클리팝업)',
+      place: '포켓CU 앱',
+      desc: '12/28(월)~2027.01.29(금) 평일 11:00 재입고 오픈 (주말 미진행 · 일별 준비수량 소진 시 조기 마감) · 각 1,800원 · 12/28(월)~ 원이 콘치즈참치·제나 불닭마요참치(12/29 화 오프라인 출시) · 1/4(월)~ 미나미 쇼가야키·메이 삼겹김치(1/5 화 출시) · 1/11(월)~ 리브 마라삼겹·원이 해물짬뽕(1/12 화 출시) · 포켓CU 앱 위클리팝업 배너 확인(제보)',
+      src: [['공식', 'BGF리테일 공식 X 공지 ↗', 'https://x.com/BGFretail/status/2134609848709091827'], ['공식', 'CU 인스타 (스탬프 이벤트) ↗', 'https://www.instagram.com/p/DhSYwJ9BglS/']] }
+  ];
+
+  /* ── 일정 미정 (index.html #panel-schedule '일정 미정 · 추후 공지') ── */
+  var UNDATED = [
+    { id: 'u-melon', tag: '멜론', cat: '콘텐츠', tone: 'peach', solid: false,
+      sub: '2026년 12월 4주차 오픈 예정 · 정확한 날짜 미공지',
+      title: "멜론 'ARTIST RECORD 2026 (아티스트 레코드)' 리센느 포함",
+      desc: '2026년 성과·데이터 집대성 콘텐츠(정확한 오픈 날짜 미공지) · 11월 Global-K Chart 월간 2위 (1위 BIGBANG, 2위 리센느, 3위 IVE)',
+      src: [['공식', '멜론매거진 ↗', 'https://www.melon.com/musicstory/inform.htm?mstorySeq=17423']] },
+    { id: 'u-tour', tag: '콘서트', cat: '공연', tone: 'lav', solid: false,
+      sub: '상세 일정 추후 공지 · 쿠팡플레이 단독 예매',
+      title: '〈NOTES : BLOOMING〉 대전·광주·부산 공연 확정',
+      desc: '서울 전석 매진 기념 추가 공연 · 쿠팡플레이 단독 예매 (상세 일정 추후 공지)',
+      src: [['공식', '쿠팡플레이 공식 X ↗', 'https://x.com/CoupangPlay/status/2132267748692787380']] }
+  ];
+
+  var MONTHS = [
+    { key: '2026-12', y: 2026, m: 12, label: '2026년 12월', en: 'DECEMBER 2026', dateEn: '01 DEC 2026' },
+    { key: '2027-01', y: 2027, m: 1, label: '2027년 1월', en: 'JANUARY 2027', dateEn: '01 JAN 2027' },
+    { key: '2027-02', y: 2027, m: 2, label: '2027년 2월', en: 'FEBRUARY 2027', dateEn: '01 FEB 2027' }
+  ];
+  var DEFAULT_MONTH = '2027-01';
+  var DOW = ['일', '월', '화', '수', '목', '금', '토'];
+  var TODAY_KEY = '2026-12-31';
+
+  var gridEl = document.getElementById('calGrid');
+  var detailDateEl = document.getElementById('detailDate');
+  var detailCountEl = document.getElementById('detailCount');
+  var detailListEl = document.getElementById('detailList');
+  var rangeListEl = document.getElementById('rangeList');
+  var rangeCountEl = document.getElementById('rangeCount');
+  var undatedListEl = document.getElementById('undatedList');
+  var monthLabelEl = document.getElementById('calMonthLabel');
+  var posterTitleEl = document.getElementById('posterTitle');
+  var posterDateEnEl = document.getElementById('posterDateEn');
+  var mobileTitleEl = document.getElementById('mobileTitle');
+  var prevBtn = document.getElementById('prevMonth');
+  var nextBtn = document.getElementById('nextMonth');
+  var tabs = Array.prototype.slice.call(document.querySelectorAll('.m-tab'));
+  var detailBlock = document.getElementById('detailBlock');
+
+  var state = { monthKey: DEFAULT_MONTH, selectedDate: null, selectedId: null, rangeId: null };
+
+  function pad2(n) { return (n < 10 ? '0' : '') + n; }
+  function esc(s) {
+    return String(s == null ? '' : s)
+      .replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
+  }
+  function parseKey(k) { var p = k.split('-'); return { y: parseInt(p[0], 10), m: parseInt(p[1], 10), d: parseInt(p[2], 10) }; }
+  function dowOf(k) { var p = parseKey(k); return new Date(Date.UTC(p.y, p.m - 1, p.d)).getUTCDay(); }
+  function daysInMonth(y, m) { return new Date(Date.UTC(y, m, 0)).getUTCDate(); }
+  function fmtKoDate(k) { var p = parseKey(k); return p.y + '.' + pad2(p.m) + '.' + pad2(p.d) + ' (' + DOW[dowOf(k)] + ')'; }
+  function fmtRangeShort(e) {
+    var a = parseKey(e.date), b = parseKey(e.end);
+    var head = a.m + '.' + a.d;
+    var tail = (a.y !== b.y ? b.y + '.' : '') + b.m + '.' + b.d;
+    return head + ' ~ ' + tail;
+  }
+  function rangeDays(e) {
+    return Math.round((Date.UTC(parseKey(e.end).y, parseKey(e.end).m - 1, parseKey(e.end).d) - Date.UTC(parseKey(e.date).y, parseKey(e.date).m - 1, parseKey(e.date).d)) / 86400000) + 1;
+  }
+  function byId(id) {
+    for (var i = 0; i < EVENTS.length; i++) if (EVENTS[i].id === id) return EVENTS[i];
+    for (var j = 0; j < UNDATED.length; j++) if (UNDATED[j].id === id) return UNDATED[j];
+    return null;
+  }
+  function timeMinutes(e) {
+    var t = e.time || '';
+    var m = t.match(/^(\d{1,2}):(\d{2})$/);
+    if (m) return parseInt(m[1], 10) * 60 + parseInt(m[2], 10);
+    return 24 * 60;
+  }
+  function eventsForDate(key) {
+    return EVENTS.filter(function(e) { return !e.end && e.date === key; }).sort(function(a, b) { return timeMinutes(a) - timeMinutes(b); });
+  }
+  function rangesForMonth(mk) {
+    return EVENTS.filter(function(e) { return !!e.end && e.date.slice(0, 7) <= mk && e.end.slice(0, 7) >= mk; })
+      .sort(function(a, b) { return a.date < b.date ? -1 : a.date > b.date ? 1 : 0; });
+  }
+  function monthByKey(k) { for (var i = 0; i < MONTHS.length; i++) if (MONTHS[i].key === k) return MONTHS[i]; return null; }
+  function firstEventDateInMonth(m) {
+    var total = daysInMonth(m.y, m.m), upcoming = null, first = null;
+    for (var d = 1; d <= total; d++) {
+      var k = m.key + '-' + pad2(d);
+      if (eventsForDate(k).length) {
+        if (!first) first = k;
+        if (!upcoming && k >= TODAY_KEY) upcoming = k;
+      }
+    }
+    return upcoming || first || (m.key + '-01');
+  }
+
+  /* ── 칩 / 카드 HTML ── */
+  function chipHTML(e) {
+    var sel = state.selectedId === e.id ? ' is-selected' : '';
+    return '<button type="button" class="chip tone-' + e.tone + (e.solid ? '' : ' dashed') + sel + '" data-id="' + e.id + '" aria-label="' + esc(e.title) + '">'
+      + '<span class="chip-top"><span class="chip-tag">' + esc(e.tag) + '</span>'
+      + (e.time ? '<span class="chip-time">' + esc(e.time) + '</span>' : '')
+      + '</span>'
+      + '<span class="chip-title">' + esc(e.short) + '</span>'
+      + (e.sub ? '<span class="chip-sub">' + esc(e.sub) + '</span>' : '')
+      + '</button>';
+  }
+
+  function detailCardHTML(e, focus) {
+    var statusTxt = e.solid ? '확정' : '예정';
+    var timeTxt;
+    if (e.end) {
+      timeTxt = fmtRangeShort(e) + ' · ' + rangeDays(e) + '일간';
+    } else {
+      timeTxt = e.timeFull || e.time || '';
+    }
+    var srcHTML = (e.src || []).map(function(s) {
+      return '<span class="src-badge">' + esc(s[0]) + '</span><a href="' + esc(s[2]) + '" target="_blank" rel="noopener noreferrer">' + esc(s[1]) + '</a>';
+    }).join('');
+    return '<article class="detail-card tone-' + e.tone + (e.solid ? '' : ' dashed') + (focus ? ' is-focus' : '') + '">'
+      + '<div class="dc-top">'
+      + '<span class="dc-status' + (e.solid ? '' : ' dashed') + '">' + statusTxt + '</span>'
+      + '<span class="dc-cat">' + esc(e.cat) + '</span>'
+      + (timeTxt ? '<span class="dc-time">' + esc(timeTxt) + '</span>' : '')
+      + '</div>'
+      + '<h3 class="dc-title">' + esc(e.title) + '</h3>'
+      + (e.place ? '<div class="dc-place">📍 ' + esc(e.place) + '</div>' : '')
+      + '<p class="dc-desc">' + esc(e.desc) + '</p>'
+      + '<div class="dc-src">' + srcHTML + '</div>'
+      + '</article>';
+  }
+
+  /* ── 렌더: 달력 그리드 ── */
+  function renderGrid() {
+    var mo = monthByKey(state.monthKey);
+    var total = daysInMonth(mo.y, mo.m);
+    var first = dowOf(mo.key + '-01');
+    var html = '';
+    var i;
+    for (i = 0; i < first; i++) html += '<div class="cal-cell cal-blank" aria-hidden="true"></div>';
+    for (var d = 1; d <= total; d++) {
+      var key = mo.key + '-' + pad2(d);
+      var dow = (first + d - 1) % 7;
+      var evs = eventsForDate(key);
+      var cls = 'cal-cell dow-' + dow;
+      if (key === TODAY_KEY) cls += ' is-today';
+      if (key < TODAY_KEY) cls += ' is-past';
+      if (evs.length) cls += ' has-ev';
+      if (key === state.selectedDate) cls += ' is-selected';
+      if (key === '2027-01-01') cls += ' is-newyear';
+      var aria = key + ' (' + DOW[dow] + ') ' + (evs.length ? '일정 ' + evs.length + '건: ' + evs.map(function(x) { return x.short; }).join(', ') : '일정 없음');
+      html += '<div class="' + cls + '" data-date="' + key + '" role="group" aria-label="' + esc(aria) + '">';
+      html += '<div class="day-head"><span class="day-num">' + d + '</span>' + (key === TODAY_KEY ? '<span class="today-tag">오늘</span>' : '') + '</div>';
+      if (key === '2027-01-01') {
+        html += '<div class="newyear-deco" aria-hidden="true"><span class="ny-top">NEW YEAR</span><span class="ny-flake">❅</span><span class="ny-bot">Happy 2027</span></div>';
+      }
+      html += '<div class="chips">';
+      for (i = 0; i < evs.length; i++) html += chipHTML(evs[i]);
+      html += '</div>';
+      if (evs.length) {
+        html += '<div class="dots" aria-hidden="true">';
+        for (i = 0; i < evs.length && i < 4; i++) html += '<i class="dot tone-' + evs[i].tone + (evs[i].solid ? '' : ' dashed') + '"></i>';
+        if (evs.length > 4) html += '<span class="dot-more">+' + (evs.length - 4) + '</span>';
+        html += '</div>';
+      }
+      html += '</div>';
+    }
+    var rest = (7 - ((first + total) % 7)) % 7;
+    for (i = 0; i < rest; i++) html += '<div class="cal-cell cal-blank" aria-hidden="true"></div>';
+    gridEl.innerHTML = html;
+  }
+
+  /* ── 렌더: 기간 일정 ── */
+  function renderRanges() {
+    var list = rangesForMonth(state.monthKey);
+    rangeCountEl.textContent = list.length ? list.length + '건' : '';
+    if (!list.length) {
+      rangeListEl.innerHTML = '<div class="detail-empty">이 달에 걸친 기간 일정은 없습니다.</div>';
+      return;
+    }
+    rangeListEl.innerHTML = list.map(function(e) {
+      var sel = state.rangeId === e.id ? ' is-selected' : '';
+      return '<button type="button" class="range-card tone-' + e.tone + (e.solid ? '' : ' dashed') + sel + '" data-rid="' + e.id + '">'
+        + '<span class="rc-dates">' + esc(fmtRangeShort(e)) + ' · ' + rangeDays(e) + '일간</span>'
+        + '<span class="rc-title">' + esc(e.title) + '</span>'
+        + '<span class="rc-meta">' + esc(e.sub || '') + '</span>'
+        + '</button>';
+    }).join('');
+  }
+
+  /* ── 렌더: 일정 미정 ── */
+  function renderUndated() {
+    undatedListEl.innerHTML = UNDATED.map(function(e) {
+      var sel = state.rangeId === e.id ? ' is-selected' : '';
+      return '<button type="button" class="range-card tone-' + e.tone + (e.solid ? '' : ' dashed') + sel + '" data-rid="' + e.id + '">'
+        + '<span class="rc-dates">' + esc(e.cat) + (e.solid ? ' · 확정' : ' · 날짜 미정') + '</span>'
+        + '<span class="rc-title">' + esc(e.title) + '</span>'
+        + '<span class="rc-meta">' + esc(e.sub || '') + '</span>'
+        + '</button>';
+    }).join('');
+  }
+
+  /* ── 렌더: 선택 상세 ── */
+  function renderDetail() {
+    if (state.rangeId) {
+      var re = byId(state.rangeId);
+      if (re) {
+        if (re.end) {
+          detailDateEl.textContent = fmtKoDate(re.date) + ' ~ ' + fmtKoDate(re.end);
+          detailCountEl.textContent = '기간 일정 · ' + rangeDays(re) + '일간';
+        } else {
+          detailDateEl.textContent = '📌 일정 미정 · 추후 공지';
+          detailCountEl.textContent = '날짜 미정';
+        }
+        detailListEl.innerHTML = detailCardHTML(re, true);
+        return;
+      }
+    }
+    var key = state.selectedDate;
+    var evs = eventsForDate(key);
+    detailDateEl.textContent = fmtKoDate(key) + (key < TODAY_KEY ? ' · 지난 일정' : '');
+    detailCountEl.textContent = evs.length ? '일정 ' + evs.length + '건' : '등록된 일정 없음';
+    if (!evs.length) {
+      detailListEl.innerHTML = '<div class="detail-empty">이 날짜에는 등록된 일정이 없습니다. 다른 날짜나 아래 기간 일정을 눌러 보세요.</div>';
+      return;
+    }
+    detailListEl.innerHTML = evs.map(function(e) { return detailCardHTML(e, state.selectedId === e.id); }).join('');
+  }
+
+  function renderAll() {
+    renderGrid();
+    renderRanges();
+    renderUndated();
+    renderDetail();
+  }
+
+  function updateStatic() {
+    var mo = monthByKey(state.monthKey);
+    var idx = MONTHS.indexOf(mo);
+    monthLabelEl.textContent = mo.label;
+    posterTitleEl.textContent = 'RESCENE — ' + mo.en;
+    posterDateEnEl.textContent = mo.dateEn;
+    mobileTitleEl.textContent = 'RESCENE — ' + mo.en;
+    tabs.forEach(function(t) {
+      var on = t.getAttribute('data-month') === state.monthKey;
+      t.classList.toggle('active', on);
+      t.setAttribute('aria-pressed', on ? 'true' : 'false');
+    });
+    prevBtn.disabled = idx <= 0;
+    nextBtn.disabled = idx >= MONTHS.length - 1;
+  }
+
+  function setMonth(mk) {
+    var mo = monthByKey(mk);
+    if (!mo) return;
+    state.monthKey = mk;
+    state.rangeId = null;
+    state.selectedId = null;
+    state.selectedDate = firstEventDateInMonth(mo);
+    updateStatic();
+    renderAll();
+  }
+
+  function scrollToDetailIfMobile() {
+    if (window.matchMedia && window.matchMedia('(max-width: 959px)').matches) {
+      try { detailBlock.scrollIntoView({ behavior: 'smooth', block: 'start' }); }
+      catch (err) { detailBlock.scrollIntoView(); }
+    }
+  }
+
+  /* ── 이벤트 ── */
+  gridEl.addEventListener('click', function(ev) {
+    var t = ev.target;
+    var chip = t && t.closest ? t.closest('.chip') : null;
+    if (chip) {
+      var id = chip.getAttribute('data-id');
+      var e = byId(id);
+      if (!e) return;
+      state.selectedId = id;
+      state.selectedDate = e.date;
+      state.rangeId = null;
+      renderAll();
+      scrollToDetailIfMobile();
+      return;
+    }
+    var cell = t && t.closest ? t.closest('.cal-cell[data-date]') : null;
+    if (cell) {
+      state.selectedDate = cell.getAttribute('data-date');
+      state.selectedId = null;
+      state.rangeId = null;
+      renderAll();
+      scrollToDetailIfMobile();
+    }
+  });
+
+  function onListClick(ev) {
+    var t = ev.target;
+    var card = t && t.closest ? t.closest('.range-card') : null;
+    if (!card) return;
+    var rid = card.getAttribute('data-rid');
+    if (!rid) return;
+    state.rangeId = rid;
+    state.selectedId = null;
+    state.selectedDate = null;
+    renderAll();
+    scrollToDetailIfMobile();
+  }
+  rangeListEl.addEventListener('click', onListClick);
+  undatedListEl.addEventListener('click', onListClick);
+
+  tabs.forEach(function(t) {
+    t.addEventListener('click', function() { setMonth(t.getAttribute('data-month')); });
+  });
+  prevBtn.addEventListener('click', function() {
+    var i = MONTHS.indexOf(monthByKey(state.monthKey));
+    if (i > 0) setMonth(MONTHS[i - 1].key);
+  });
+  nextBtn.addEventListener('click', function() {
+    var i = MONTHS.indexOf(monthByKey(state.monthKey));
+    if (i < MONTHS.length - 1) setMonth(MONTHS[i + 1].key);
+  });
+
+  /* ── 시작: 기본 2027년 1월 ── */
+  setMonth(DEFAULT_MONTH);
+})();
+</script>
+</body>
+</html>
