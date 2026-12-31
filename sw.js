@@ -1,0 +1,134 @@
+/* 리센느 보드 서비스워커 (v1.7.105 · PWA)
+   - HTML 문서(내비게이션·*.html): Network-First → 배포 즉시 최신본, 오프라인일 때만 캐시 폴백
+   - 정적 자산(manifest·아이콘·assets/*): Stale-While-Revalidate(캐시 우선 + 백그라운드 갱신)
+   - 외부 도메인(YouTube, 폰트 CDN, 이미지 CDN 등) 요청은 가로채지 않고 그대로 통과
+*/
+const CACHE_PREFIX = 'rescene-board-';
+const CACHE_NAME = 'rescene-board-v1';
+const SCOPE = '/rescene-board/';
+
+/* 첫 설치 시 미리 받아 둘 핵심 자산 (오프라인에서도 바로 열리도록) */
+const PRECACHE_URLS = [
+  '/rescene-board/',
+  '/rescene-board/index.html',
+  '/rescene-board/calendar.html',
+  '/rescene-board/archive.html',
+  '/rescene-board/manifest.json',
+  '/rescene-board/assets/icon-192.png',
+  '/rescene-board/assets/icon-512.png',
+  '/rescene-board/assets/icon-maskable-512.png',
+  '/rescene-board/assets/apple-touch-icon.png',
+  '/rescene-board/assets/og-board.png',
+  '/rescene-board/assets/og-calendar.png',
+  '/rescene-board/assets/rescene-cc/group.jpg',
+  '/rescene-board/assets/rescene-cc/woni.jpg',
+  '/rescene-board/assets/rescene-cc/liv.jpg',
+  '/rescene-board/assets/rescene-cc/minami.jpg',
+  '/rescene-board/assets/rescene-cc/may.jpg',
+  '/rescene-board/assets/rescene-cc/zena.jpg'
+];
+
+/* ---------- install ---------- */
+self.addEventListener('install', (event) => {
+  event.waitUntil(
+    caches.open(CACHE_NAME)
+      .then((cache) => Promise.all(
+        PRECACHE_URLS.map((url) =>
+          cache.add(new Request(url, { cache: 'reload' })).catch(() => null)
+        )
+      ))
+      .then(() => self.skipWaiting())
+  );
+});
+
+/* ---------- activate: 구버전 캐시 정리 + 즉시 제어 ---------- */
+self.addEventListener('activate', (event) => {
+  event.waitUntil(
+    caches.keys()
+      .then((keys) => Promise.all(
+        keys
+          .filter((key) => key.startsWith(CACHE_PREFIX) && key !== CACHE_NAME)
+          .map((key) => caches.delete(key))
+      ))
+      .then(() => self.clients.claim())
+  );
+});
+
+/* ---------- helpers ---------- */
+function isHtmlRequest(request, url) {
+  if (request.mode === 'navigate') return true;
+  if (request.destination === 'document') return true;
+  const p = url.pathname;
+  return p === SCOPE || p === SCOPE.slice(0, -1) || p.endsWith('.html') || p.endsWith('/');
+}
+
+/* HTML: Network-First (항상 최신 버전 시도 → 성공 시 캐시 갱신, 실패 시 캐시 폴백) */
+async function networkFirst(request, url) {
+  const cache = await caches.open(CACHE_NAME);
+  try {
+    const response = await fetch(request, { cache: 'no-store' });
+    if (response && response.ok) {
+      cache.put(request, response.clone()).catch(() => {});
+    }
+    return response;
+  } catch (err) {
+    const cached = await cache.match(request, { ignoreSearch: true });
+    if (cached) return cached;
+    /* 내비게이션 오프라인 폴백: 요청 문서가 없으면 index.html */
+    const fallback =
+      (await cache.match(SCOPE)) ||
+      (await cache.match('/rescene-board/index.html'));
+    if (fallback && request.mode === 'navigate') return fallback;
+    return new Response(
+      '<!doctype html><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>오프라인</title><p style="font-family:sans-serif;padding:24px">지금은 오프라인 상태예요. 연결된 뒤 다시 열어 주세요.</p>',
+      { status: 503, headers: { 'Content-Type': 'text/html; charset=utf-8' } }
+    );
+  }
+}
+
+/* 정적 자산: Stale-While-Revalidate (캐시 즉시 응답 + 백그라운드 최신화) */
+async function staleWhileRevalidate(event, request) {
+  const cache = await caches.open(CACHE_NAME);
+  const cached = await cache.match(request, { ignoreSearch: true });
+  const network = fetch(request)
+    .then((response) => {
+      if (response && response.ok) {
+        cache.put(request, response.clone()).catch(() => {});
+      }
+      return response;
+    })
+    .catch(() => null);
+
+  if (cached) {
+    event.waitUntil(network);
+    return cached;
+  }
+  const fresh = await network;
+  if (fresh) return fresh;
+  return new Response('', { status: 504, statusText: 'Offline' });
+}
+
+/* ---------- fetch ---------- */
+self.addEventListener('fetch', (event) => {
+  const request = event.request;
+  if (request.method !== 'GET') return;
+
+  let url;
+  try {
+    url = new URL(request.url);
+  } catch (err) {
+    return;
+  }
+
+  /* 외부 도메인(유튜브·폰트·이미지 CDN 등)은 가로채지 않고 그대로 통과 */
+  if (url.origin !== self.location.origin) return;
+
+  /* 이 앱 범위(/rescene-board/) 밖의 요청도 그대로 통과 */
+  if (!url.pathname.startsWith(SCOPE) && url.pathname !== SCOPE.slice(0, -1)) return;
+
+  if (isHtmlRequest(request, url)) {
+    event.respondWith(networkFirst(request, url));
+  } else {
+    event.respondWith(staleWhileRevalidate(event, request));
+  }
+});

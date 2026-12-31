@@ -13,8 +13,15 @@
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:image" content="https://yoon-remine.github.io/rescene-board/assets/og-calendar.png?v=2">
 <link rel="canonical" href="https://yoon-remine.github.io/rescene-board/calendar.html">
+<link rel="manifest" href="/rescene-board/manifest.json">
 <link rel="icon" href="favicon.ico" sizes="any">
-<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link rel="apple-touch-icon" href="/rescene-board/assets/apple-touch-icon.png">
+<meta name="theme-color" content="#e7e1f8">
+<meta name="theme-color" media="(prefers-color-scheme: dark)" content="#1c1b3b">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="apple-mobile-web-app-title" content="리센느 보드">
 <meta name="google-site-verification" content="SeDRwDw0tI77cTl6LwuiZWoVKeCraPP96RQKgOcH8JY" />
 <meta name="naver-site-verification" content="d8a547b217def6b81cc9de6d7966c6c1652a9109" />
 <style>
@@ -1395,6 +1402,14 @@
   /* ── 시작: 기본 2027년 1월 ── */
   setMonth(DEFAULT_MONTH);
 })();
+</script>
+<script>
+/* v1.7.105 · 서비스워커 등록 (PWA) */
+if ('serviceWorker' in navigator) {
+  window.addEventListener('load', function () {
+    navigator.serviceWorker.register('/rescene-board/sw.js')['catch'](function () {});
+  });
+}
 </script>
 </body>
 </html>
