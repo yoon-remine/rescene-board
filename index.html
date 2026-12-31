@@ -193,6 +193,11 @@
     flex-shrink: 0;
   }
 
+  .last-checked.stale .pulse-dot {
+    background: #fbbf24;
+    box-shadow: 0 0 0 2px rgba(251, 191, 36, 0.32);
+  }
+
   .creator-bar {
     margin-top: 10px;
     display: flex;
@@ -1891,9 +1896,9 @@
             </span>
           </div>
         </div>
-        <div class="last-checked" id="lastChecked">
+        <div class="last-checked" id="lastChecked" data-updated="2026-12-31T22:34:00+09:00">
           <span class="pulse-dot" aria-hidden="true"></span>
-          <span>마지막 확인 · 2026.12.31 21:25 KST</span>
+          <span>마지막 확인 · 2026.12.31 22:34 KST</span>
         </div>
         <a class="archive-link" href="archive.html">📖 지난 기록 · 리센느 연대기 →</a>
       </div>
@@ -4205,7 +4210,7 @@
 
   <div class="footer-note">
     1인 제작 · 운영: <strong>@yoon___remine</strong> (IG·Threads) / <strong>@윤승-z6i</strong> (YouTube)<br>
-    2026.12.31 21:25 KST 기준 확인 · 검증 완료 · 모든 항목에 공식 공지/기사/판매처 출처를 함께 표기했습니다.<br>
+    2026.12.31 22:34 KST 기준 확인 · 검증 완료 · 모든 항목에 공식 공지/기사/판매처 출처를 함께 표기했습니다.<br>
     이 페이지는 리마인이 만든 비공식 팬 페이지입니다. 일정은 변경될 수 있으니 공식 공지를 함께 확인해 주세요. 오류 제보 환영합니다.<br>
     <a class="footer-archive-link" href="archive.html">📖 지난 기록 · 리센느 연대기 보기 →</a>
   </div>
@@ -4225,6 +4230,24 @@
     else el.textContent = 'D+' + Math.abs(diff);
   }
   updateDday();
+
+  function updateFreshness() {
+    var lc = document.getElementById('lastChecked');
+    if (!lc) return;
+    var iso = lc.getAttribute('data-updated');
+    if (!iso) return;
+    var ts = Date.parse(iso);
+    if (isNaN(ts)) return;
+    var ageHours = (Date.now() - ts) / (1000 * 60 * 60);
+    if (ageHours >= 24) {
+      lc.classList.add('stale');
+      var txt = lc.querySelector('span:last-child');
+      if (txt && txt.textContent.indexOf('업데이트 지연') === -1) {
+        txt.textContent = txt.textContent + ' · 업데이트 지연';
+      }
+    }
+  }
+  updateFreshness();
 
   var tabBtns = document.querySelectorAll('.tab-btn');
   var panels = document.querySelectorAll('.panel');
