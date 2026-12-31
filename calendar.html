@@ -201,17 +201,48 @@
     border-radius: 26px;
     overflow: hidden;
     aspect-ratio: 520 / 400;
-    background: #dbe6fa;
-    box-shadow: 0 20px 44px rgba(70, 80, 140, 0.24), inset 0 0 0 1px rgba(255, 255, 255, 0.6);
+    background: linear-gradient(150deg, rgba(255, 255, 255, 0.94), rgba(223, 232, 252, 0.9));
+    box-shadow: 0 20px 44px rgba(70, 80, 140, 0.24), inset 0 0 0 1px rgba(255, 255, 255, 0.7);
   }
-  .poster-svg { width: 100%; height: 100%; display: block; }
-  /* PHOTO SLOT: 사용자가 직접 찍은 사진·허락받은 팬아트로 포스터를 채우려면
-     <div class="poster-frame"> 안에 <div class="poster-photo" style="background-image:url('사진경로.jpg')"></div> 를 넣고
-     .poster-photo{display:block} 으로 두면 아래 장식(.poster-art)을 덮습니다. 공식 사진·멤버 사진은 넣지 않습니다. */
-  .poster-photo { position: absolute; inset: 0; background-size: cover; background-position: center; display: none; }
-  .poster-frame.has-photo .poster-photo { display: block; }
-  .poster-frame.has-photo .poster-art { display: none; }
-  .poster-art { position: absolute; inset: 0; }
+  /* PHOTO: Wikimedia Commons CC BY 4.0 (K-POPIT 케이팝잇) 단체컷.
+     프로스트 화이트 테두리 안쪽에 둥근 모서리(18px)로 채우고, 위에 눈꽃 장식을 겹칩니다.
+     사진을 바꿀 때는 assets/rescene-cc/group.jpg만 교체하면 됩니다. */
+  .poster-photo {
+    position: absolute;
+    top: 7px;
+    left: 7px;
+    width: calc(100% - 14px);
+    height: calc(100% - 14px);
+    border-radius: 18px;
+    object-fit: cover;
+    object-position: center 20%;
+    display: block;
+    border: 2.5px solid rgba(255, 255, 255, 0.92);
+    background: #e6edfb;
+    box-shadow: 0 8px 22px rgba(60, 70, 130, 0.2);
+  }
+  .poster-frame::after {
+    content: "";
+    position: absolute;
+    inset: 7px;
+    border-radius: 18px;
+    pointer-events: none;
+    box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.35), inset 0 -40px 44px -26px rgba(210, 224, 250, 0.6);
+  }
+  .poster-flake {
+    position: absolute;
+    z-index: 2;
+    color: #ffffff;
+    width: 42px;
+    height: 42px;
+    top: 16px;
+    right: 16px;
+    opacity: 0.9;
+    filter: drop-shadow(0 1px 3px rgba(70, 90, 140, 0.4));
+    pointer-events: none;
+  }
+  .poster-flake.small { width: 24px; height: 24px; top: auto; right: auto; bottom: 18px; left: 18px; opacity: 0.85; }
+  @media (prefers-color-scheme: dark) { .poster-flake { opacity: 0.75; } }
   .poster-title {
     font-family: Georgia, 'Times New Roman', serif;
     font-weight: 700;
@@ -228,6 +259,7 @@
     width: 52px;
     height: 52px;
     border-radius: 50%;
+    overflow: hidden;
     display: flex;
     align-items: center;
     justify-content: center;
@@ -240,6 +272,14 @@
     font-size: 19px;
     text-shadow: 0 1px 2px rgba(60, 50, 90, 0.35);
     box-shadow: 0 0 0 2.5px #ffffff, 0 0 0 4.5px var(--av-ring), 0 6px 14px rgba(70, 80, 140, 0.18);
+  }
+  .member-avatar img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: center 18%;
+    display: block;
+    border-radius: 50%;
   }
   .av-woni { --av-bg: linear-gradient(150deg, #f9b8cf, #ef6f9b); --av-ring: #f39ab8; }
   .av-liv { --av-bg: linear-gradient(150deg, #a9c8fb, #6b93ea); --av-ring: #8fb0f2; }
@@ -278,6 +318,12 @@
   @media (prefers-color-scheme: dark) { .pc-line2 { color: #ff9cc2; } }
   .poster-meta { margin-top: 12px; font-size: 10.5px; font-weight: 600; color: var(--ink-muted); line-height: 1.6; }
   .poster-meta-en { letter-spacing: 0.1em; font-weight: 700; font-size: 9.5px; margin-top: 3px; }
+  /* 사진 크레딧(CC BY 4.0) + 비영리 안내 */
+  .photo-credit { margin-top: 9px; font-size: 9.5px; font-weight: 600; color: var(--ink-muted); line-height: 1.6; }
+  .photo-credit a { color: var(--link); font-weight: 700; text-decoration: none; }
+  .photo-credit a:hover { text-decoration: underline; }
+  .photo-credit span { display: block; }
+  .photo-credit .pc-nonprofit { margin-top: 2px; }
 
   /* ── 모바일 컴팩트 배너 (데스크톱 숨김) ── */
   .mobile-banner { display: none; }
@@ -520,12 +566,18 @@
     .mb-members .member-name b { display: none; }
     .mb-legend { font-size: 10px; font-weight: 700; color: #5f6d92; }
     .mb-legend .lg-chip { width: 14px; height: 9px; vertical-align: -1px; margin: 0 3px 0 6px; }
+    .mb-credit { margin-top: 7px; font-size: 8.5px; font-weight: 600; line-height: 1.5; color: #62719e; word-break: keep-all; }
+    .mb-credit a { color: #5b46c0; font-weight: 700; text-decoration: none; }
+    .mb-credit a:hover { text-decoration: underline; }
+    .mb-credit span { display: block; }
     @media (prefers-color-scheme: dark) {
       .mobile-banner { background: linear-gradient(140deg, #2a2c58 0%, #32295c 46%, #4a2f55 100%); border-color: rgba(120, 110, 170, 0.35); }
       .mb-kicker { color: #a79fd0; }
       .mb-title { color: #f1edfb; }
       .mb-members .member-name { color: #d6cfee; }
       .mb-legend { color: #b6aed4; }
+      .mb-credit { color: #b6aed4; }
+      .mb-credit a { color: #c4b5fd; }
     }
     .cal-cell { min-height: 58px; padding: 4px 3px; border-radius: 9px; }
     .chip { display: none !important; }
@@ -597,95 +649,34 @@
       <div class="poster-kicker">RESCENE / WINTER COLLECTION · 01</div>
 
       <div class="poster-frame" id="posterFrame">
-        <!-- PHOTO SLOT: 직접 찍은 사진·허락받은 팬아트로 교체할 때
-             <div class="poster-photo" style="background-image:url('내사진.jpg')"></div> 를 아래에 넣고
-             posterFrame 엘리먼트에 class="poster-frame has-photo" 를 붙이면 됩니다.
-             (공식 사진·실제 멤버 사진은 초상권·저작권 때문에 기본 포함하지 않습니다) -->
-        <div class="poster-photo" aria-hidden="true"></div>
-        <div class="poster-art" aria-hidden="true">
-          <svg class="poster-svg" viewBox="0 0 520 400" preserveAspectRatio="xMidYMid slice" role="img" aria-label="파스텔 겨울 포스터 장식 — 눈꽃과 별빛, 날개와 리본 모티프, 인물 없음">
-            <defs>
-              <linearGradient id="pSky" x1="0" y1="0" x2="0" y2="1">
-                <stop offset="0" stop-color="#cfe4fb"/>
-                <stop offset="0.42" stop-color="#dcd7f5"/>
-                <stop offset="0.72" stop-color="#f2d9ee"/>
-                <stop offset="1" stop-color="#fde6ec"/>
-              </linearGradient>
-              <radialGradient id="pGlow" cx="0.5" cy="0.5" r="0.5">
-                <stop offset="0" stop-color="#ffffff" stop-opacity="0.95"/>
-                <stop offset="0.5" stop-color="#fff3fb" stop-opacity="0.55"/>
-                <stop offset="1" stop-color="#ffffff" stop-opacity="0"/>
-              </radialGradient>
-              <linearGradient id="pWing" x1="0" y1="0" x2="0" y2="1">
-                <stop offset="0" stop-color="#ffffff" stop-opacity="0.95"/>
-                <stop offset="1" stop-color="#ffe0ee" stop-opacity="0.62"/>
-              </linearGradient>
-              <linearGradient id="pGlass" x1="0" y1="0" x2="1" y2="1">
-                <stop offset="0" stop-color="#ffffff" stop-opacity="0.55"/>
-                <stop offset="0.45" stop-color="#ffffff" stop-opacity="0.10"/>
-                <stop offset="1" stop-color="#ffffff" stop-opacity="0.42"/>
-              </linearGradient>
-            </defs>
-            <rect width="520" height="400" fill="url(#pSky)"/>
-            <g fill="#ffffff" opacity="0.85">
-              <circle cx="60" cy="70" r="1.6"/><circle cx="92" cy="46" r="1"/><circle cx="150" cy="60" r="1.3"/>
-              <circle cx="330" cy="48" r="1.2"/><circle cx="470" cy="64" r="1.6"/><circle cx="455" cy="210" r="1.2"/>
-              <circle cx="70" cy="230" r="1.1"/><circle cx="118" cy="300" r="1.3"/><circle cx="410" cy="290" r="1.2"/>
-            </g>
-            <circle cx="405" cy="106" r="120" fill="url(#pGlow)"/>
-            <circle cx="405" cy="106" r="40" fill="#ffffff" opacity="0.92"/>
-            <circle cx="405" cy="106" r="40" fill="none" stroke="#ffffff" stroke-opacity="0.7" stroke-width="1.2"/>
-            <rect x="28" y="24" width="464" height="352" rx="26" fill="url(#pGlass)" stroke="#ffffff" stroke-opacity="0.7" stroke-width="2"/>
-            <rect x="40" y="36" width="440" height="328" rx="20" fill="none" stroke="#ffffff" stroke-opacity="0.45" stroke-width="1"/>
-            <path d="M0 332 C 90 300 170 318 260 330 C 350 342 440 312 520 326 L520 400 L0 400 Z" fill="#ffffff" fill-opacity="0.66"/>
-            <path d="M0 356 C 110 332 220 356 330 352 C 420 348 470 340 520 346 L520 400 L0 400 Z" fill="#ffffff" fill-opacity="0.86"/>
-            <g fill="url(#pWing)" stroke="#ffffff" stroke-opacity="0.65" stroke-width="1">
-              <path d="M252 214 C 214 168 156 142 86 150 C 128 160 162 170 192 186 C 152 186 120 194 98 208 C 138 210 172 210 200 216 C 172 226 150 238 138 254 C 178 246 220 234 252 222 Z"/>
-            </g>
-            <g fill="url(#pWing)" stroke="#ffffff" stroke-opacity="0.65" stroke-width="1" transform="translate(520 0) scale(-1 1)">
-              <path d="M252 214 C 214 168 156 142 86 150 C 128 160 162 170 192 186 C 152 186 120 194 98 208 C 138 210 172 210 200 216 C 172 226 150 238 138 254 C 178 246 220 234 252 222 Z"/>
-            </g>
-            <g transform="translate(260 262)">
-              <path d="M-6 0 C -34 -22 -70 -20 -80 -2 C -68 16 -32 16 -6 6 Z" fill="#ffffff" fill-opacity="0.78" stroke="#f6b7cf" stroke-width="1"/>
-              <path d="M6 0 C 34 -22 70 -20 80 -2 C 68 16 32 16 6 6 Z" fill="#ffffff" fill-opacity="0.78" stroke="#f6b7cf" stroke-width="1"/>
-              <path d="M-8 5 C -18 22 -28 34 -40 44 C -26 40 -12 30 -4 14 Z" fill="#ffd7e6" fill-opacity="0.85"/>
-              <path d="M8 5 C 18 22 28 34 40 44 C 26 40 12 30 4 14 Z" fill="#ffd7e6" fill-opacity="0.85"/>
-              <rect x="-11" y="-6" width="22" height="18" rx="8" fill="#ffd3e4" stroke="#ffffff" stroke-width="1.5"/>
-            </g>
-            <text x="260" y="176" text-anchor="middle" fill="#2c3560" font-family="Georgia, 'Times New Roman', serif" font-size="58" letter-spacing="9" font-weight="700" opacity="0.92">RESCENE</text>
-            <text x="260" y="204" text-anchor="middle" fill="#5b6787" font-family="Georgia, 'Times New Roman', serif" font-size="12.5" letter-spacing="4.6">WINTER COLLECTION · 2027</text>
-            <use href="#snowflake" transform="translate(64 62) scale(1.15)" opacity="0.8"/>
-            <use href="#snowflake" transform="translate(462 52) scale(0.75)" opacity="0.75"/>
-            <use href="#snowflake" transform="translate(56 300) scale(0.65)" opacity="0.7"/>
-            <use href="#snowflake" transform="translate(468 320) scale(0.9)" opacity="0.7"/>
-            <use href="#snowflake" transform="translate(160 84) scale(0.45)" opacity="0.65"/>
-            <use href="#snowflake" transform="translate(352 330) scale(0.5)" opacity="0.65"/>
-          </svg>
-        </div>
+        <!-- PHOTO: Wikimedia Commons Category:Rescene · K-POPIT 케이팝잇 · CC BY 4.0 (크기 조정/자르기 적용) -->
+        <img class="poster-photo" src="assets/rescene-cc/group.jpg" width="960" height="540" alt="리센느 5인 단체 사진 — 2026년 8월 12일 인천국제공항 (사진: K-POPIT 케이팝잇 · CC BY 4.0)" decoding="async">
+        <svg class="poster-flake" viewBox="-20 -20 40 40" aria-hidden="true"><use href="#snowflake"/></svg>
+        <svg class="poster-flake small" viewBox="-20 -20 40 40" aria-hidden="true"><use href="#snowflake"/></svg>
       </div>
 
       <h1 class="poster-title" id="posterTitle">RESCENE — JANUARY 2027</h1>
 
       <div class="members" aria-label="리센느 멤버 5인">
-        <!-- MEMBER PHOTO SLOT: 각 .member-avatar 에 background-image:url('멤버사진.jpg') 를 넣으면 사진으로 바뀝니다 -->
+        <!-- MEMBER PHOTO: Wikimedia Commons CC BY 4.0 (K-POPIT 케이팝잇) 개인컷을 320×480로 줄여 원형 안에 자릅니다 -->
         <div class="member">
-          <div class="member-avatar av-woni"><span>원</span></div>
+          <div class="member-avatar av-woni"><img src="assets/rescene-cc/woni.jpg" width="320" height="480" alt="리센느 원이(WONI)" loading="lazy" decoding="async"></div>
           <div class="member-name">원이<b>WONI</b></div>
         </div>
         <div class="member">
-          <div class="member-avatar av-liv"><span>리</span></div>
+          <div class="member-avatar av-liv"><img src="assets/rescene-cc/liv.jpg" width="320" height="480" alt="리센느 리브(LIV)" loading="lazy" decoding="async"></div>
           <div class="member-name">리브<b>LIV</b></div>
         </div>
         <div class="member">
-          <div class="member-avatar av-minami"><span>미</span></div>
+          <div class="member-avatar av-minami"><img src="assets/rescene-cc/minami.jpg" width="320" height="480" alt="리센느 미나미(MINAMI)" loading="lazy" decoding="async"></div>
           <div class="member-name">미나미<b>MINAMI</b></div>
         </div>
         <div class="member">
-          <div class="member-avatar av-may"><span>메</span></div>
+          <div class="member-avatar av-may"><img src="assets/rescene-cc/may.jpg" width="320" height="480" alt="리센느 메이(MAY)" loading="lazy" decoding="async"></div>
           <div class="member-name">메이<b>MAY</b></div>
         </div>
         <div class="member">
-          <div class="member-avatar av-zena"><span>제</span></div>
+          <div class="member-avatar av-zena"><img src="assets/rescene-cc/zena.jpg" width="320" height="480" alt="리센느 제나(ZENA)" loading="lazy" decoding="async"></div>
           <div class="member-name">제나<b>ZENA</b></div>
         </div>
       </div>
@@ -707,6 +698,11 @@
         <div>한국시간 기준 · 2026.12.31 22:35 확인 · 변동 가능</div>
         <div class="poster-meta-en"><span id="posterDateEn">01 JAN 2027</span> / RESCENE / UNOFFICIAL FAN CALENDAR</div>
       </div>
+
+      <div class="photo-credit">
+        <span>Photo: <a href="https://commons.wikimedia.org/wiki/Category:Rescene" target="_blank" rel="noopener noreferrer">K-POPIT 케이팝잇</a> · <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener noreferrer">CC BY 4.0</a> · 크기 조정/자르기 적용 (Wikimedia Commons)</span>
+        <span class="pc-nonprofit">상업적 이용 없이 팬심으로 1인 운영 중인 비영리 팬 페이지입니다. 권리자 요청 시 즉시 삭제·조치합니다.</span>
+      </div>
     </aside>
 
     <!-- ══ 오른쪽: 달력 패널 ══ -->
@@ -718,13 +714,17 @@
         <div class="mb-kicker">RESCENE / WINTER COLLECTION · 01</div>
         <div class="mb-title" id="mobileTitle">RESCENE — JANUARY 2027</div>
         <div class="mb-members" aria-label="리센느 멤버 5인">
-          <div class="member"><div class="member-avatar av-woni"><span>원</span></div><div class="member-name">원이</div></div>
-          <div class="member"><div class="member-avatar av-liv"><span>리</span></div><div class="member-name">리브</div></div>
-          <div class="member"><div class="member-avatar av-minami"><span>미</span></div><div class="member-name">미나미</div></div>
-          <div class="member"><div class="member-avatar av-may"><span>메</span></div><div class="member-name">메이</div></div>
-          <div class="member"><div class="member-avatar av-zena"><span>제</span></div><div class="member-name">제나</div></div>
+          <div class="member"><div class="member-avatar av-woni"><img src="assets/rescene-cc/woni.jpg" width="320" height="480" alt="리센느 원이(WONI)" loading="lazy" decoding="async"></div><div class="member-name">원이</div></div>
+          <div class="member"><div class="member-avatar av-liv"><img src="assets/rescene-cc/liv.jpg" width="320" height="480" alt="리센느 리브(LIV)" loading="lazy" decoding="async"></div><div class="member-name">리브</div></div>
+          <div class="member"><div class="member-avatar av-minami"><img src="assets/rescene-cc/minami.jpg" width="320" height="480" alt="리센느 미나미(MINAMI)" loading="lazy" decoding="async"></div><div class="member-name">미나미</div></div>
+          <div class="member"><div class="member-avatar av-may"><img src="assets/rescene-cc/may.jpg" width="320" height="480" alt="리센느 메이(MAY)" loading="lazy" decoding="async"></div><div class="member-name">메이</div></div>
+          <div class="member"><div class="member-avatar av-zena"><img src="assets/rescene-cc/zena.jpg" width="320" height="480" alt="리센느 제나(ZENA)" loading="lazy" decoding="async"></div><div class="member-name">제나</div></div>
         </div>
         <div class="mb-legend"><span class="lg-chip"></span>실선 확정<span class="lg-chip dashed"></span>점선 예정 / CU는 상품 출시</div>
+        <div class="mb-credit">
+          <span>Photo: <a href="https://commons.wikimedia.org/wiki/Category:Rescene" target="_blank" rel="noopener noreferrer">K-POPIT 케이팝잇</a> · <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener noreferrer">CC BY 4.0</a> · 크기 조정/자르기 적용</span>
+          <span>상업적 이용 없이 팬심으로 1인 운영 중인 비영리 팬 페이지입니다. 권리자 요청 시 즉시 삭제·조치합니다.</span>
+        </div>
       </div>
 
       <div class="cal-toolbar">
@@ -780,7 +780,8 @@
   <div class="footer-note">
     1인 제작 · 운영: <strong>@yoon___remine</strong> (IG·Threads) / <strong>@윤승-z6i</strong> (YouTube)<br>
     한국시간(KST) 기준 · 2026.12.31 22:35 확인 · 모든 일정에 공식 공지/기사/판매처 출처를 함께 표기했습니다.<br>
-    이 페이지는 리마인이 만든 비공식 팬 페이지입니다. 일정은 변경될 수 있으니 공식 공지를 함께 확인해 주세요. · <a href="index.html">메인 보드</a> · <a href="archive.html">리센느 연대기</a>
+    이 페이지는 리마인이 만든 비공식 팬 페이지입니다. 일정은 변경될 수 있으니 공식 공지를 함께 확인해 주세요. · <a href="index.html">메인 보드</a> · <a href="archive.html">리센느 연대기</a><br>
+    본 캘린더는 상업적 이용 없이 팬심으로 1인 운영 중인 비영리 팬 페이지입니다. 권리자 요청 시 해당 자료는 즉시 삭제·조치하겠습니다.
   </div>
 </div>
 
