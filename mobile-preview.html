@@ -1,0 +1,20 @@
+<!DOCTYPE html>
+<html lang="ko"><head><meta charset="UTF-8"><title>임시 모바일 프리뷰 (390px)</title>
+<style>
+  html,body{margin:0;background:#333;font-family:sans-serif}
+  .bar{padding:6px 12px;color:#fff;font-size:12px}
+  .holder{display:flex;justify-content:center;padding:0 0 20px}
+  iframe{width:390px;height:900px;border:0;background:#e9eefb;box-shadow:0 0 24px #000;display:block}
+</style></head>
+<body>
+<div class="bar">TEMPORARY mobile preview — iframe 390px (will be removed after screenshot)</div>
+<div class="holder"><iframe id="fr" src="calendar.html" title="390px 모바일 미리보기"></iframe></div>
+<script>
+  document.getElementById('fr').addEventListener('load', function(){
+    try {
+      var d = this.contentDocument;
+      this.style.height = Math.max(900, d.documentElement.scrollHeight) + 'px';
+    } catch(e){}
+  });
+</script>
+</body></html>
