@@ -9,9 +9,9 @@
 <meta property="og:title" content="🗓️ 리센느 월간 캘린더 — RESCENE · JANUARY 2027">
 <meta property="og:description" content="리센느 월간 일정을 포스터형 캘린더로. 실선 확정 · 점선 예정 · 공식 출처 포함.">
 <meta property="og:url" content="https://yoon-remine.github.io/rescene-board/calendar.html">
-<meta property="og:image" content="https://yoon-remine.github.io/rescene-board/assets/og-calendar.png?v=2">
+<meta property="og:image" content="https://yoon-remine.github.io/rescene-board/assets/og-calendar.png?v=3">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:image" content="https://yoon-remine.github.io/rescene-board/assets/og-calendar.png?v=2">
+<meta name="twitter:image" content="https://yoon-remine.github.io/rescene-board/assets/og-calendar.png?v=3">
 <link rel="canonical" href="https://yoon-remine.github.io/rescene-board/calendar.html">
 <link rel="manifest" href="/rescene-board/manifest.json">
 <link rel="icon" href="favicon.ico" sizes="any">
@@ -24,6 +24,9 @@
 <meta name="apple-mobile-web-app-title" content="리센느 보드">
 <meta name="google-site-verification" content="SeDRwDw0tI77cTl6LwuiZWoVKeCraPP96RQKgOcH8JY" />
 <meta name="naver-site-verification" content="d8a547b217def6b81cc9de6d7966c6c1652a9109" />
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Hahmlet:wght@400;500;600;700&display=swap">
 <style>
   :root {
     --page1: #dbeafa;
@@ -52,6 +55,11 @@
     --pill-border: rgba(255, 255, 255, 0.85);
     --pill-ink: #3c2f6b;
     --tag-ink: #6d7ba6;
+    --hero:
+      radial-gradient(120% 100% at 100% 0%, rgba(255, 255, 255, 0.08) 0%, rgba(255, 255, 255, 0) 52%),
+      radial-gradient(85% 95% at 0% 100%, rgba(170, 210, 255, 0.16) 0%, rgba(170, 210, 255, 0) 60%),
+      radial-gradient(60% 70% at 88% 96%, rgba(247, 196, 226, 0.06) 0%, rgba(247, 196, 226, 0) 70%),
+      linear-gradient(135deg, #292f60 0%, #3c4280 52%, #4e4e86 100%);
   }
 
   @media (prefers-color-scheme: dark) {
@@ -82,6 +90,10 @@
       --pill-border: rgba(120, 110, 170, 0.35);
       --pill-ink: #e6defa;
       --tag-ink: #a79fd0;
+      --hero:
+        radial-gradient(120% 100% at 100% 0%, rgba(255, 255, 255, 0.08) 0%, rgba(255, 255, 255, 0) 52%),
+        radial-gradient(85% 95% at 0% 100%, rgba(150, 190, 255, 0.12) 0%, rgba(150, 190, 255, 0) 60%),
+        linear-gradient(135deg, #1e2247 0%, #2f3366 52%, #434274 100%);
     }
   }
 
@@ -137,55 +149,241 @@
     padding: 14px 20px calc(36px + env(safe-area-inset-bottom));
   }
 
-  /* ── 상단 바 ── */
-  .top-bar {
+  /* ══ v1.7.123 · 히어로 헤더 (index v1.7.121 히어로와 통일 — 겨울 인디고·라벤더 + 눈꽃 워터마크 + Hahmlet) ══ */
+  .hero {
+    position: relative;
+    background: var(--hero);
+    color: #fff;
+    border-radius: 22px;
+    padding: 15px 20px 14px;
+    box-shadow: 0 12px 30px rgba(45, 27, 78, 0.22);
+    overflow: hidden;
+    margin-bottom: 14px;
+    text-align: left;
+  }
+  .hero::after {
+    content: "";
+    position: absolute;
+    top: -40px;
+    right: -30px;
+    width: 150px;
+    height: 150px;
+    border-radius: 50%;
+    background: radial-gradient(circle, rgba(214, 206, 255, 0.24) 0%, rgba(255, 208, 232, 0.09) 45%, transparent 72%);
+    pointer-events: none;
+  }
+  .hero::before {
+    content: "";
+    position: absolute;
+    right: 8px;
+    bottom: -26px;
+    width: 140px;
+    height: 140px;
+    opacity: 0.055;
+    background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='-20 -20 40 40'%3E%3Cg fill='none' stroke='%23ffffff' stroke-width='1.5' stroke-linecap='round'%3E%3Cpath d='M0 -19V19M-16.5 -9.5L16.5 9.5M-16.5 9.5L16.5 -9.5'/%3E%3Cpath d='M0 -19l-3.6 3.6M0 -19l3.6 3.6M0 19l-3.6 -3.6M0 19l3.6 -3.6'/%3E%3Cpath d='M-16.5 -9.5l1.7 -4.8M-16.5 -9.5l-4.8 -1.7M16.5 9.5l-1.7 4.8M16.5 9.5l4.8 1.7'/%3E%3Cpath d='M-16.5 9.5l-4.8 1.7M-16.5 9.5l1.7 4.8M16.5 -9.5l4.8 -1.7M16.5 -9.5l-1.7 -4.8'/%3E%3C/g%3E%3C/svg%3E") center / contain no-repeat;
+    pointer-events: none;
+    z-index: 0;
+  }
+  .hero > * { position: relative; z-index: 1; }
+  .hero-eyebrow {
     display: flex;
     align-items: center;
     justify-content: space-between;
-    gap: 8px 12px;
+    gap: 2px 8px;
     flex-wrap: wrap;
-    margin-bottom: 12px;
+    margin-bottom: 4px;
   }
-  .back-link {
+  .hero-kicker {
+    font-size: 10.5px;
+    letter-spacing: 0.16em;
+    color: #f7f5ff;
+    font-weight: 700;
+    white-space: nowrap;
+  }
+  .hero-credit {
+    display: inline-flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 0 2px;
+    font-size: 10.5px;
+    font-weight: 500;
+    color: rgba(233, 228, 250, 0.66);
+    line-height: 1.35;
+    min-width: 0;
+  }
+  .credit-link {
+    color: rgba(236, 231, 252, 0.82);
+    text-decoration: underline;
+    text-decoration-color: rgba(236, 231, 252, 0.32);
+    text-underline-offset: 2px;
+    font-weight: 600;
+  }
+  .credit-link:hover { color: #fff; }
+  .credit-sep { margin: 0 3px; opacity: 0.75; }
+  .hero-top {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    gap: 10px;
+  }
+  .hero-heading {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 5px;
+    min-width: 0;
+  }
+  .hero-title {
+    font-family: 'Hahmlet', 'Pretendard', serif;
+    font-size: 23px;
+    font-weight: 700;
+    letter-spacing: -0.005em;
+    margin: 0;
+    line-height: 1.2;
+    color: #fff;
+  }
+  .hero-updated {
     display: inline-flex;
     align-items: center;
     gap: 5px;
-    text-decoration: none;
-    font-weight: 800;
-    font-size: 12.5px;
-    color: var(--pill-ink);
-    background: var(--pill-bg);
-    border: 1px solid var(--pill-border);
-    padding: 7px 13px;
+    font-size: 10.5px;
+    font-weight: 600;
+    line-height: 1.3;
+    color: rgba(255, 255, 255, 0.86);
+    background: rgba(15, 23, 42, 0.2);
+    border: 1px solid rgba(255, 255, 255, 0.16);
     border-radius: 999px;
-    backdrop-filter: blur(8px);
-    box-shadow: 0 4px 14px rgba(70, 80, 140, 0.12);
+    padding: 2px 8px;
+    white-space: nowrap;
   }
-  .top-right { display: flex; align-items: center; gap: 6px 8px; flex-wrap: wrap; justify-content: flex-end; }
-  .top-tag { font-size: 10.5px; letter-spacing: 0.22em; font-weight: 800; color: var(--tag-ink); }
-  .last-check {
-    font-size: 11px;
+  .pulse-dot {
+    width: 6px;
+    height: 6px;
+    border-radius: 50%;
+    background: #4ade80;
+    box-shadow: 0 0 0 2px rgba(74, 222, 128, 0.28);
+    flex-shrink: 0;
+  }
+  .hero-month-pill {
+    flex-shrink: 0;
+    background: rgba(255, 255, 255, 0.08);
+    border: 1px solid rgba(255, 255, 255, 0.24);
+    border-radius: 12px;
+    padding: 6px 11px;
+    text-align: center;
+  }
+  .hero-month-num {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 15px;
     font-weight: 700;
-    color: var(--tag-ink);
-    background: var(--pill-bg);
-    padding: 5px 10px;
-    border-radius: 999px;
-    border: 1px solid var(--pill-border);
+    line-height: 1.15;
+    color: #fff;
+    white-space: nowrap;
   }
-  .arch-link {
+  .hero-month-lbl {
+    font-size: 9.5px;
+    color: #f7f5ff;
+    margin-top: 1px;
+  }
+  .hero-nav-links {
+    display: flex;
+    flex-wrap: nowrap;
+    align-items: center;
+    gap: 5px;
+    margin-top: 9px;
+  }
+  .hero-link {
     display: inline-flex;
     align-items: center;
     gap: 4px;
-    text-decoration: none;
-    font-weight: 800;
-    font-size: 12px;
-    color: var(--pill-ink);
-    background: var(--pill-bg);
-    border: 1px solid var(--pill-border);
-    padding: 6px 12px;
+    padding: 4px 10px;
     border-radius: 999px;
+    border: 1px solid rgba(255, 255, 255, 0.32);
+    background: rgba(255, 255, 255, 0.14);
+    color: #fff;
+    font-family: inherit;
+    font-size: 11.5px;
+    font-weight: 700;
+    line-height: 1.35;
+    text-decoration: none;
+    white-space: nowrap;
+    cursor: pointer;
   }
-  .back-link:hover, .arch-link:hover { filter: brightness(1.04); }
+  .hero-link:hover { background: rgba(255, 255, 255, 0.24); }
+  .hero-today { margin-left: auto; }
+  .hero-today:active { transform: translateY(1px); }
+  .hero-members {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    flex-wrap: nowrap;
+    gap: 5px;
+    margin-top: 10px;
+    padding-top: 9px;
+    border-top: 1px dashed rgba(255, 255, 255, 0.22);
+  }
+  .hm-item {
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    background: rgba(255, 255, 255, 0.08);
+    border-radius: 999px;
+    padding: 2px 7px 2px 3px;
+    min-width: 0;
+  }
+  .hm-item .member-avatar {
+    width: 22px;
+    height: 22px;
+    font-size: 9px;
+    text-shadow: none;
+    box-shadow: 0 0 0 1.5px rgba(255, 255, 255, 0.85), 0 0 0 2.6px var(--av-ring);
+  }
+  .hm-name {
+    font-size: 10px;
+    font-weight: 700;
+    color: #f7f5ff;
+    white-space: nowrap;
+  }
+  .hero-legend {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 3px 10px;
+    margin-top: 8px;
+    font-size: 10px;
+    font-weight: 700;
+    color: #e4defa;
+  }
+  .hero-legend .lg-chip { width: 14px; height: 9px; border-radius: 3px; }
+  .hero-legend .lg-item { gap: 4px; }
+
+  @media (min-width: 641px) {
+    .hero-heading { flex-direction: row; align-items: center; flex-wrap: wrap; gap: 6px 10px; }
+  }
+  @media (min-width: 960px) {
+    .hero { margin-bottom: 16px; }
+    .hero-members, .hero-legend { display: none; }
+  }
+  @media (max-width: 640px) {
+    .hero { padding: 14px 16px 12px; border-radius: 18px; margin-bottom: 12px; }
+    .hero::before { width: 120px; height: 120px; bottom: -24px; }
+    .hero-title { font-size: clamp(19px, 5.6vw, 22px); }
+    .hero-month-pill { padding: 5px 9px; border-radius: 11px; }
+    .hero-month-num { font-size: 14px; }
+    .hero-month-lbl { font-size: 9px; }
+    .hero-credit { font-size: 9.5px; letter-spacing: -0.01em; line-height: 1.3; }
+    .hero-kicker { font-size: 10px; }
+    .hero-link { font-size: 11px; padding: 4px 9px; }
+  }
+  @media (max-width: 420px) {
+    .hero-credit .credit-label { display: none; }
+  }
+  @media (max-width: 360px) {
+    .hm-item { padding: 2px 5px 2px 2px; gap: 3px; }
+    .hm-item .member-avatar { width: 20px; height: 20px; }
+    .hm-name { font-size: 9px; }
+  }
 
   /* ── 레이아웃: 왼쪽 포스터 + 오른쪽 달력 ── */
   .layout {
@@ -333,9 +531,6 @@
   .photo-credit span { display: block; }
   .photo-credit .pc-nonprofit { margin-top: 2px; }
 
-  /* ── 모바일 컴팩트 배너 (데스크톱 숨김) ── */
-  .mobile-banner { display: none; }
-
   /* ── 오른쪽 달력 패널 ── */
   .calendar-panel { min-width: 0; }
   .cal-toolbar {
@@ -420,7 +615,7 @@
   .dow-6 .day-num { color: #3f72c8; }
   .is-past .day-num { opacity: 0.55; }
   .is-past .chip { opacity: 0.74; }
-  .today-tag { font-size: 8.5px; font-weight: 800; color: #ffffff; background: #ec7fab; padding: 1px 5px; border-radius: 999px; letter-spacing: 0.04em; }
+  .today-tag { font-size: 8.5px; font-weight: 800; color: #ffffff; background: #c93b70; padding: 1px 5px; border-radius: 999px; letter-spacing: 0.04em; }
   @media (prefers-color-scheme: dark) {
     .dow-0 .day-num { color: #ff8fa3; }
     .dow-6 .day-num { color: #8fb4ff; }
@@ -438,7 +633,7 @@
   .tone-mint { --tone-bg: #e1f4ef; --tone-bd: #8fd2c4; --tone-ink: #1d5a50; --tone-sub: #4b8278; --tone-tag: #c9ede6; }
 
   @media (prefers-color-scheme: dark) {
-    .tone-peach { --tone-bg: rgba(241, 170, 90, 0.16); --tone-bd: rgba(241, 185, 120, 0.55); --tone-ink: #ffd9b2; --tone-sub: #d6ab80; --tone-tag: rgba(241, 185, 120, 0.22); }
+    .tone-peach { --tone-bg: rgba(241, 170, 90, 0.16); --tone-bd: rgba(241, 185, 120, 0.55); --tone-ink: #ffd9b2; --tone-sub: #e3bf99; --tone-tag: rgba(241, 185, 120, 0.22); }
     .tone-butter { --tone-bg: rgba(233, 199, 90, 0.15); --tone-bd: rgba(235, 205, 110, 0.55); --tone-ink: #ffe8ab; --tone-sub: #d8c07c; --tone-tag: rgba(235, 205, 110, 0.22); }
     .tone-sky { --tone-bg: rgba(120, 180, 235, 0.15); --tone-bd: rgba(140, 195, 240, 0.55); --tone-ink: #cbe6ff; --tone-sub: #9bc0e0; --tone-tag: rgba(140, 195, 240, 0.22); }
     .tone-rose { --tone-bg: rgba(242, 140, 178, 0.16); --tone-bd: rgba(244, 165, 195, 0.55); --tone-ink: #ffd0e0; --tone-sub: #e0a3ba; --tone-tag: rgba(244, 165, 195, 0.22); }
@@ -548,45 +743,10 @@
   .footer-note a { color: var(--link); font-weight: 700; text-decoration: none; }
   .footer-note a:hover { text-decoration: underline; }
 
-  /* ── 모바일 (<960px): 컴팩트 배너 + 점 달력 + 날짜 탭 상세 ── */
+  /* ── 모바일 (<960px): 점 달력 + 날짜 탭 상세 ── */
   @media (max-width: 959px) {
     .layout { display: block; }
     .poster { display: none; }
-    .mobile-banner {
-      display: block;
-      position: relative;
-      overflow: hidden;
-      border-radius: 20px;
-      padding: 14px 14px 12px;
-      margin-bottom: 12px;
-      background: linear-gradient(140deg, #d4e5fb 0%, #e2daf7 46%, #f9deed 100%);
-      border: 1px solid rgba(255, 255, 255, 0.8);
-      box-shadow: 0 12px 28px rgba(70, 80, 140, 0.18);
-      text-align: center;
-    }
-    .mobile-banner .mb-flake { position: absolute; right: 8px; top: 0; font-size: 58px; line-height: 1; color: #ffffff; opacity: 0.6; }
-    .mb-kicker { font-size: 9.5px; letter-spacing: 0.26em; font-weight: 800; color: #62719e; margin-bottom: 5px; }
-    .mb-title { font-family: Georgia, 'Times New Roman', serif; font-weight: 700; font-size: 21px; letter-spacing: 0.02em; color: #2b3457; }
-    .mb-members { display: flex; justify-content: center; gap: 14px; margin: 10px 0 8px; }
-    .mb-members .member { gap: 4px; }
-    .mb-members .member-avatar { width: 30px; height: 30px; font-size: 12px; box-shadow: 0 0 0 1.6px #ffffff, 0 0 0 2.8px var(--av-ring); }
-    .mb-members .member-name { font-size: 9px; color: #3a4670; }
-    .mb-members .member-name b { display: none; }
-    .mb-legend { font-size: 10px; font-weight: 700; color: #5f6d92; }
-    .mb-legend .lg-chip { width: 14px; height: 9px; vertical-align: -1px; margin: 0 3px 0 6px; }
-    .mb-credit { margin-top: 7px; font-size: 8.5px; font-weight: 600; line-height: 1.5; color: #62719e; word-break: keep-all; }
-    .mb-credit a { color: #5b46c0; font-weight: 700; text-decoration: none; }
-    .mb-credit a:hover { text-decoration: underline; }
-    .mb-credit span { display: block; }
-    @media (prefers-color-scheme: dark) {
-      .mobile-banner { background: linear-gradient(140deg, #2a2c58 0%, #32295c 46%, #4a2f55 100%); border-color: rgba(120, 110, 170, 0.35); }
-      .mb-kicker { color: #a79fd0; }
-      .mb-title { color: #f1edfb; }
-      .mb-members .member-name { color: #d6cfee; }
-      .mb-legend { color: #b6aed4; }
-      .mb-credit { color: #b6aed4; }
-      .mb-credit a { color: #c4b5fd; }
-    }
     .cal-cell { min-height: 58px; padding: 4px 3px; border-radius: 9px; }
     .chip { display: none !important; }
     .dots { display: flex; flex-wrap: wrap; gap: 2px; margin-top: 1px; padding-left: 1px; }
@@ -604,14 +764,24 @@
 
   @media (max-width: 560px) {
     .wrap { padding: 10px 10px calc(30px + env(safe-area-inset-bottom)); }
-    .top-bar { margin-bottom: 10px; }
-    .top-tag { display: none; }
     .m-tab { padding: 7px 11px; font-size: 12px; }
     .cal-month-label { min-width: 74px; font-size: 12.5px; }
     .cal-nav-btn { width: 28px; height: 28px; }
     .cal-cell { min-height: 54px; }
     .detail-block, .range-block, .undated-block { padding: 10px 10px 12px; border-radius: 16px; }
     .dc-time { margin-left: 0; }
+  }
+
+  /* v1.7.123 · 다크 모드 대비 보정 (새해 셀 · 글자색) */
+  @media (prefers-color-scheme: dark) {
+    .cal-cell.is-newyear {
+      background: linear-gradient(155deg, rgba(255, 128, 168, 0.28), rgba(255, 120, 160, 0.14));
+      border-color: rgba(244, 150, 185, 0.45);
+    }
+    .cal-cell.is-newyear .day-num { color: #ffa3bb; }
+    .ny-top { color: #ffb7ca; }
+    .ny-flake { color: #ffe0ea; text-shadow: 0 2px 8px rgba(255, 120, 160, 0.35); }
+    .ny-bot { color: #ffb7ca; }
   }
 </style>
 </head>
@@ -641,13 +811,37 @@
 
 <div class="wrap">
 
-  <header class="top-bar">
-    <a class="back-link" href="index.html">← 보드로 돌아가기</a>
-    <div class="top-right">
-      <span class="last-check">마지막 확인 · 2026.12.31 22:35 KST</span>
-      <span class="top-tag">RESCENE · MONTHLY CALENDAR</span>
-      <a class="arch-link" href="archive.html">📖 리센느 연대기</a>
+  <!-- Hero Banner (v1.7.123 · index v1.7.121 히어로와 통일) -->
+  <header class="hero" aria-label="리센느 월간 달력 소개">
+    <div class="hero-eyebrow">
+      <span class="hero-kicker">RESCENE · MONTHLY CALENDAR</span>
+      <span class="hero-credit" aria-label="1인 제작 계정">
+        <span class="credit-label">1인 제작 · </span><a class="credit-link" href="https://www.instagram.com/yoon___remine" target="_blank" rel="noopener noreferrer">IG</a>·<a class="credit-link" href="https://www.threads.com/@yoon___remine" target="_blank" rel="noopener noreferrer">Threads @yoon___remine</a><span class="credit-sep">·</span><a class="credit-link" href="https://www.youtube.com/@%EC%9C%A4%EC%8A%B9-z6i" target="_blank" rel="noopener noreferrer">YouTube @윤승-z6i</a>
+      </span>
     </div>
+    <div class="hero-top">
+      <div class="hero-heading">
+        <h1 class="hero-title">🗓️ 리센느 월간 달력</h1>
+        <span class="hero-updated" title="마지막 확인 · 2026.12.31 22:35 KST"><span class="pulse-dot" aria-hidden="true"></span>12.31 22:35 확인</span>
+      </div>
+      <div class="hero-month-pill" aria-label="현재 보고 있는 달">
+        <div class="hero-month-num" id="heroMonthNum">2027.01</div>
+        <div class="hero-month-lbl">보고 있는 달</div>
+      </div>
+    </div>
+    <div class="hero-nav-links">
+      <a class="hero-link" href="index.html">← 보드로</a>
+      <a class="hero-link" href="archive.html">📖 연대기</a>
+      <button type="button" class="hero-link hero-today" id="calTodayBtn" title="오늘 날짜로 이동">📅 오늘</button>
+    </div>
+    <div class="hero-members" aria-label="리센느 멤버 5인">
+      <span class="hm-item"><span class="member-avatar av-woni"><img src="assets/rescene-cc/woni.jpg" width="320" height="480" alt="리센느 원이(WONI)" loading="lazy" decoding="async"></span><span class="hm-name">원이</span></span>
+      <span class="hm-item"><span class="member-avatar av-liv"><img src="assets/rescene-cc/liv.jpg" width="320" height="480" alt="리센느 리브(LIV)" loading="lazy" decoding="async"></span><span class="hm-name">리브</span></span>
+      <span class="hm-item"><span class="member-avatar av-minami"><img src="assets/rescene-cc/minami.jpg" width="320" height="480" alt="리센느 미나미(MINAMI)" loading="lazy" decoding="async"></span><span class="hm-name">미나미</span></span>
+      <span class="hm-item"><span class="member-avatar av-may"><img src="assets/rescene-cc/may.jpg" width="320" height="480" alt="리센느 메이(MAY)" loading="lazy" decoding="async"></span><span class="hm-name">메이</span></span>
+      <span class="hm-item"><span class="member-avatar av-zena"><img src="assets/rescene-cc/zena.jpg" width="320" height="480" alt="리센느 제나(ZENA)" loading="lazy" decoding="async"></span><span class="hm-name">제나</span></span>
+    </div>
+    <div class="hero-legend"><span class="lg-item"><span class="lg-chip"></span>실선 확정</span><span class="lg-item"><span class="lg-chip dashed"></span>점선 예정 / CU는 상품 출시</span></div>
   </header>
 
   <main class="layout">
@@ -716,25 +910,6 @@
     <!-- ══ 오른쪽: 달력 패널 ══ -->
     <section class="calendar-panel" aria-label="월간 달력">
 
-      <!-- 모바일 컴팩트 겨울 배너 -->
-      <div class="mobile-banner">
-        <span class="mb-flake" aria-hidden="true">❅</span>
-        <div class="mb-kicker">RESCENE / WINTER COLLECTION · 01</div>
-        <div class="mb-title" id="mobileTitle">RESCENE — JANUARY 2027</div>
-        <div class="mb-members" aria-label="리센느 멤버 5인">
-          <div class="member"><div class="member-avatar av-woni"><img src="assets/rescene-cc/woni.jpg" width="320" height="480" alt="리센느 원이(WONI)" loading="lazy" decoding="async"></div><div class="member-name">원이</div></div>
-          <div class="member"><div class="member-avatar av-liv"><img src="assets/rescene-cc/liv.jpg" width="320" height="480" alt="리센느 리브(LIV)" loading="lazy" decoding="async"></div><div class="member-name">리브</div></div>
-          <div class="member"><div class="member-avatar av-minami"><img src="assets/rescene-cc/minami.jpg" width="320" height="480" alt="리센느 미나미(MINAMI)" loading="lazy" decoding="async"></div><div class="member-name">미나미</div></div>
-          <div class="member"><div class="member-avatar av-may"><img src="assets/rescene-cc/may.jpg" width="320" height="480" alt="리센느 메이(MAY)" loading="lazy" decoding="async"></div><div class="member-name">메이</div></div>
-          <div class="member"><div class="member-avatar av-zena"><img src="assets/rescene-cc/zena.jpg" width="320" height="480" alt="리센느 제나(ZENA)" loading="lazy" decoding="async"></div><div class="member-name">제나</div></div>
-        </div>
-        <div class="mb-legend"><span class="lg-chip"></span>실선 확정<span class="lg-chip dashed"></span>점선 예정 / CU는 상품 출시</div>
-        <div class="mb-credit">
-          <span>Photo: <a href="https://commons.wikimedia.org/wiki/Category:Rescene" target="_blank" rel="noopener noreferrer">K-POPIT 케이팝잇</a> · <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener noreferrer">CC BY 4.0</a> · 크기 조정/자르기 적용</span>
-          <span>상업적 이용 없이 팬심으로 1인 운영 중인 비영리 팬 페이지입니다. 권리자 요청 시 즉시 삭제·조치합니다.</span>
-        </div>
-      </div>
-
       <div class="cal-toolbar">
         <div class="month-tabs" role="group" aria-label="월 전환">
           <button type="button" class="m-tab" data-month="2026-12" aria-pressed="false">2026.12</button>
@@ -786,7 +961,8 @@
   </main>
 
   <div class="footer-note">
-    1인 제작 · 운영: <strong>@yoon___remine</strong> (IG·Threads) / <strong>@윤승-z6i</strong> (YouTube)<br>
+    1인 제작 · 운영: <a href="https://www.instagram.com/yoon___remine" target="_blank" rel="noopener noreferrer">IG</a> · <a href="https://www.threads.com/@yoon___remine" target="_blank" rel="noopener noreferrer">Threads @yoon___remine</a> · <a href="https://www.youtube.com/@%EC%9C%A4%EC%8A%B9-z6i" target="_blank" rel="noopener noreferrer">YouTube @윤승-z6i</a><br>
+    Photo: <a href="https://commons.wikimedia.org/wiki/Category:Rescene" target="_blank" rel="noopener noreferrer">K-POPIT 케이팝잇</a> · <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener noreferrer">CC BY 4.0</a> · 크기 조정/자르기 적용 (Wikimedia Commons)<br>
     한국시간(KST) 기준 · 2026.12.31 22:35 확인 · 모든 일정에 공식 공지/기사/판매처 출처를 함께 표기했습니다.<br>
     이 페이지는 리마인이 만든 비공식 팬 페이지입니다. 일정은 변경될 수 있으니 공식 공지를 함께 확인해 주세요. · <a href="index.html">메인 보드</a> · <a href="archive.html">리센느 연대기</a><br>
     본 캘린더는 상업적 이용 없이 팬심으로 1인 운영 중인 비영리 팬 페이지입니다. 권리자 요청 시 해당 자료는 즉시 삭제·조치하겠습니다.
@@ -1116,7 +1292,8 @@
   var monthLabelEl = document.getElementById('calMonthLabel');
   var posterTitleEl = document.getElementById('posterTitle');
   var posterDateEnEl = document.getElementById('posterDateEn');
-  var mobileTitleEl = document.getElementById('mobileTitle');
+  var heroMonthNumEl = document.getElementById('heroMonthNum');
+  var todayBtn = document.getElementById('calTodayBtn');
   var prevBtn = document.getElementById('prevMonth');
   var nextBtn = document.getElementById('nextMonth');
   var tabs = Array.prototype.slice.call(document.querySelectorAll('.m-tab'));
@@ -1319,7 +1496,7 @@
     monthLabelEl.textContent = mo.label;
     posterTitleEl.textContent = 'RESCENE — ' + mo.en;
     posterDateEnEl.textContent = mo.dateEn;
-    mobileTitleEl.textContent = 'RESCENE — ' + mo.en;
+    if (heroMonthNumEl) heroMonthNumEl.textContent = mo.key.replace('-', '.');
     tabs.forEach(function(t) {
       var on = t.getAttribute('data-month') === state.monthKey;
       t.classList.toggle('active', on);
@@ -1397,6 +1574,17 @@
   nextBtn.addEventListener('click', function() {
     var i = MONTHS.indexOf(monthByKey(state.monthKey));
     if (i < MONTHS.length - 1) setMonth(MONTHS[i + 1].key);
+  });
+
+  /* ── 📅 오늘 버튼: 오늘이 속한 달 + 오늘 날짜 선택 (범위 밖이면 기본 달) ── */
+  if (todayBtn) todayBtn.addEventListener('click', function() {
+    var mk = TODAY_KEY.slice(0, 7);
+    if (!monthByKey(mk)) mk = DEFAULT_MONTH;
+    setMonth(mk);
+    state.selectedDate = TODAY_KEY;
+    state.selectedId = null;
+    state.rangeId = null;
+    renderAll();
   });
 
   /* ── 시작: 기본 2027년 1월 ── */
