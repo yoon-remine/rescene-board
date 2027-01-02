@@ -9,9 +9,9 @@
 <meta property="og:title" content="리센느(RESCENE) 일정·이벤트 모음">
 <meta property="og:description" content="오늘 챙길 것, 투표 마감, 다가오는 일정까지 한눈에 정리한 비영리 팬 보드">
 <meta property="og:url" content="https://yoon-remine.github.io/rescene-board/">
-<meta property="og:image" content="https://yoon-remine.github.io/rescene-board/assets/og-board.png?v=2">
+<meta property="og:image" content="https://yoon-remine.github.io/rescene-board/assets/og-board.png?v=3">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:image" content="https://yoon-remine.github.io/rescene-board/assets/og-board.png?v=2">
+<meta name="twitter:image" content="https://yoon-remine.github.io/rescene-board/assets/og-board.png?v=3">
 <link rel="canonical" href="https://yoon-remine.github.io/rescene-board/">
 <link rel="manifest" href="/rescene-board/manifest.json">
 <link rel="icon" href="favicon.ico" sizes="any">
@@ -114,13 +114,13 @@
     padding: 16px 16px calc(32px + env(safe-area-inset-bottom));
   }
 
-  /* Hero */
+  /* Hero (v1.7.121 · 모바일 슬림화) */
   .hero {
     position: relative;
     background: var(--hero);
     color: #fff;
     border-radius: 22px;
-    padding: 22px 20px 18px;
+    padding: 15px 20px 14px;
     box-shadow: 0 12px 30px rgba(45, 27, 78, 0.22);
     overflow: hidden;
     margin-bottom: 16px;
@@ -129,24 +129,24 @@
   .hero::after {
     content: "";
     position: absolute;
-    top: -45px;
-    right: -35px;
-    width: 190px;
-    height: 190px;
+    top: -40px;
+    right: -30px;
+    width: 150px;
+    height: 150px;
     border-radius: 50%;
-    background: radial-gradient(circle, rgba(214, 206, 255, 0.26) 0%, rgba(255, 208, 232, 0.10) 45%, transparent 72%);
+    background: radial-gradient(circle, rgba(214, 206, 255, 0.24) 0%, rgba(255, 208, 232, 0.09) 45%, transparent 72%);
     pointer-events: none;
   }
 
-  /* [PULSE] 겨울 파스텔 — 눈꽃 워터마크 (장식, 텍스트 가독성 영향 없음) */
+  /* [PULSE] 겨울 파스텔 — 눈꽃 워터마크 (장식, 텍스트 가독성 영향 없음) · v1.7.121 슬림화로 크기·농도 축소 */
   .hero::before {
     content: "";
     position: absolute;
-    right: 10px;
-    bottom: -34px;
-    width: 190px;
-    height: 190px;
-    opacity: 0.08;
+    right: 8px;
+    bottom: -26px;
+    width: 140px;
+    height: 140px;
+    opacity: 0.055;
     background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='-20 -20 40 40'%3E%3Cg fill='none' stroke='%23ffffff' stroke-width='1.5' stroke-linecap='round'%3E%3Cpath d='M0 -19V19M-16.5 -9.5L16.5 9.5M-16.5 9.5L16.5 -9.5'/%3E%3Cpath d='M0 -19l-3.6 3.6M0 -19l3.6 3.6M0 19l-3.6 -3.6M0 19l3.6 -3.6'/%3E%3Cpath d='M-16.5 -9.5l1.7 -4.8M-16.5 -9.5l-4.8 -1.7M16.5 9.5l-1.7 4.8M16.5 9.5l4.8 1.7'/%3E%3Cpath d='M-16.5 9.5l-4.8 1.7M-16.5 9.5l1.7 4.8M16.5 -9.5l4.8 -1.7M16.5 -9.5l-1.7 -4.8'/%3E%3C/g%3E%3C/svg%3E") center / contain no-repeat;
     pointer-events: none;
     z-index: 0;
@@ -154,19 +154,67 @@
 
   .hero > * { position: relative; z-index: 1; }
 
+  /* v1.7.121 · 상단 한 줄: RESCENE · REMINE GUIDE + 1인 제작 계정(PC, 은은한 회색) */
+  .hero-eyebrow {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    margin-bottom: 4px;
+  }
+
+  .hero-kicker {
+    font-size: 10.5px;
+    letter-spacing: 0.16em;
+    color: #f7f5ff;
+    font-weight: 700;
+    white-space: nowrap;
+  }
+
+  .hero-credit {
+    display: inline-flex;
+    align-items: center;
+    flex-wrap: wrap;
+    justify-content: flex-end;
+    gap: 0 2px;
+    font-size: 10.5px;
+    font-weight: 500;
+    color: rgba(233, 228, 250, 0.62);
+    line-height: 1.35;
+    min-width: 0;
+  }
+
+  .credit-link {
+    color: rgba(236, 231, 252, 0.8);
+    text-decoration: underline;
+    text-decoration-color: rgba(236, 231, 252, 0.32);
+    text-underline-offset: 2px;
+    font-weight: 600;
+  }
+
+  .credit-link:hover { color: #fff; }
+
+  .credit-label { margin-right: 2px; }
+  .credit-sep { margin: 0 3px; opacity: 0.75; }
+
+  /* 모바일·태블릿(<960px)에서는 상단 메뉴 옆(mobile-credit)에만 표기 */
+  @media (max-width: 959px) {
+    .hero-credit { display: none; }
+  }
+
   .hero-top {
     display: flex;
     justify-content: space-between;
     align-items: flex-start;
-    gap: 12px;
+    gap: 10px;
   }
 
-  .hero-kicker {
-    font-size: 11px;
-    letter-spacing: 0.16em;
-    color: #f7f5ff;
-    font-weight: 700;
-    margin-bottom: 5px;
+  .hero-heading {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 4px;
+    min-width: 0;
   }
 
   .hero-title {
@@ -175,53 +223,28 @@
     font-weight: 700;
     letter-spacing: -0.005em;
     margin: 0;
-    line-height: 1.25;
+    line-height: 1.2;
   }
 
-  .hero-sub {
-    font-size: 12px;
-    color: #f7f5ff;
-    margin-top: 6px;
-  }
-
-  /* 묶어서 줄바꿈할 구간 (날짜·공연명·지역 문구) */
-  .nb {
+  /* v1.7.121 · 마지막 확인 컴팩트 배지 (전체 시각은 title·푸터에 유지) */
+  .last-checked {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    font-size: 10.5px;
+    font-weight: 600;
+    line-height: 1.3;
+    color: rgba(255, 255, 255, 0.86);
+    background: rgba(15, 23, 42, 0.2);
+    border: 1px solid rgba(255, 255, 255, 0.16);
+    border-radius: 999px;
+    padding: 2px 8px;
     white-space: nowrap;
   }
 
-  .hero-src {
-    margin-top: 8px;
-    font-size: 11.5px;
-    color: #f7f5ff;
-    display: flex;
-    flex-wrap: wrap;
-    align-items: center;
-    gap: 6px;
-  }
-
-  .hero-src a {
-    color: #fff;
-    text-decoration: underline;
-    text-underline-offset: 2px;
-  }
-
-  .last-checked {
-    margin-top: 8px;
-    display: inline-flex;
-    align-items: center;
-    gap: 6px;
-    font-size: 11.5px;
-    font-weight: 600;
-    color: #ffffff;
-    background: rgba(15, 23, 42, 0.22);
-    border: 1px solid rgba(255, 255, 255, 0.22);
-    border-radius: 999px;
-    padding: 4px 10px;
-  }
-
   .pulse-dot {
-    width: 7px;
-    height: 7px;
+    width: 6px;
+    height: 6px;
     border-radius: 50%;
     background: #4ade80;
     box-shadow: 0 0 0 2px rgba(74, 222, 128, 0.28);
@@ -233,94 +256,41 @@
     box-shadow: 0 0 0 2px rgba(251, 191, 36, 0.32);
   }
 
-  .creator-bar {
-    margin-top: 10px;
-    display: flex;
-    flex-direction: column;
-    align-items: flex-start;
-    gap: 4px;
-    background: rgba(255, 255, 255, 0.12);
-    border: 1px solid rgba(255, 255, 255, 0.22);
-    border-radius: 10px;
-    padding: 7px 11px;
-    font-size: 11.5px;
-    color: #f7f5ff;
-    width: fit-content;
-    max-width: 100%;
-  }
-
-  .creator-label {
-    font-weight: 700;
-    font-size: 11px;
-    color: #ffffff;
-  }
-
-  .creator-accounts {
-    display: flex;
-    flex-wrap: wrap;
-    align-items: center;
-    gap: 4px 12px;
-  }
-
-  .creator-group {
-    display: inline-flex;
-    align-items: center;
-    gap: 5px;
-    white-space: nowrap;
-  }
-
-  .creator-link {
-    color: #fff;
-    text-decoration: underline;
-    text-underline-offset: 2px;
-    font-weight: 600;
-    overflow-wrap: anywhere;
-  }
-
-  .creator-link:hover {
-    opacity: 0.85;
-  }
-
   .dday-pill {
     flex-shrink: 0;
     background: rgba(255, 255, 255, 0.08);
     border: 1px solid rgba(255, 255, 255, 0.24);
-    border-radius: 14px;
-    padding: 8px 12px;
+    border-radius: 12px;
+    padding: 6px 11px;
     text-align: center;
   }
 
   .dday-num {
     font-family: 'JetBrains Mono', monospace;
-    font-size: 19px;
+    font-size: 18px;
     font-weight: 700;
     line-height: 1.1;
   }
 
   .dday-label {
-    font-size: 10px;
+    font-size: 9.5px;
     color: #f7f5ff;
-    margin-top: 2px;
+    margin-top: 1px;
   }
 
   .hero-stats {
     display: grid;
     grid-template-columns: repeat(4, minmax(0, 1fr));
-    gap: 8px;
-    margin-top: 14px;
-    padding-top: 14px;
-    border-top: 1px dashed rgba(255, 255, 255, 0.25);
-  }
-  @media (max-width: 560px) {
-    .hero-stats {
-      grid-template-columns: repeat(2, minmax(0, 1fr));
-    }
+    gap: 6px;
+    margin-top: 10px;
+    padding-top: 10px;
+    border-top: 1px dashed rgba(255, 255, 255, 0.22);
   }
 
   .stat-box {
     background: rgba(255, 255, 255, 0.06);
-    border-radius: 12px;
-    padding: 8px 10px;
+    border-radius: 10px;
+    padding: 6px 8px;
     text-align: center;
   }
 
@@ -328,11 +298,42 @@
     font-family: 'JetBrains Mono', monospace;
     font-size: 16px;
     font-weight: 700;
+    line-height: 1.2;
   }
 
   .stat-lbl {
-    font-size: 11px;
+    font-size: 10.5px;
+    line-height: 1.3;
     color: #f7f5ff;
+    white-space: nowrap;
+  }
+
+  .stat-lbl .lbl-short { display: none; }
+
+  /* v1.7.121 · 모바일(≤640px) 히어로 슬림화: 한 줄 필 3개 + 통계 4열 일렬 */
+  @media (max-width: 640px) {
+    .hero { padding: 14px 16px 12px; border-radius: 18px; }
+    .hero::before { width: 120px; height: 120px; bottom: -24px; }
+    .hero-top { gap: 8px; }
+    .hero-heading { gap: 5px; }
+    .hero-title { font-size: clamp(18px, 5.4vw, 21px); }
+    .dday-pill { padding: 5px 9px; border-radius: 11px; }
+    .dday-num { font-size: 17px; }
+    .dday-label { font-size: 9px; }
+    .hero-nav-links { margin-top: 9px; gap: 5px; flex-wrap: nowrap; }
+    .hero-nav-links .archive-link { font-size: 11px; padding: 4px 9px; gap: 4px; }
+    .hero-nav-links .archive-link.notify-hero-btn { padding: 5px 10px; font-size: 11px; }
+    .hero-stats { grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 5px; margin-top: 9px; padding-top: 9px; }
+    .stat-box { padding: 5px 3px; border-radius: 9px; }
+    .stat-val { font-size: 15px; }
+    .stat-lbl { font-size: 10px; }
+    .stat-lbl .lbl-full { display: none; }
+    .stat-lbl .lbl-short { display: inline; }
+  }
+
+  @media (max-width: 340px) {
+    .hero-nav-links { flex-wrap: wrap; }
+    .mobile-credit { font-size: 9px; }
   }
 
   /* 상단 배너 통계 카드 → 해당 탭으로 이동 (v1.6.40) */
@@ -1451,13 +1452,8 @@
     vertical-align: middle;
   }
 
-  /* 모바일(≤560px): 상단 배너·카드 제목이 한 글자만 떨어지지 않도록 조정 */
+  /* 모바일(≤560px): 카드 제목·출처 줄이 한 글자만 떨어지지 않도록 조정 (히어로 슬림화 규칙은 위 @media 640px 블록) */
   @media (max-width: 560px) {
-    .hero { padding: 20px 16px 16px; }
-    .hero-top { gap: 10px; }
-    .hero-title { font-size: clamp(17px, 5.2vw, 21px); }
-    .hero-sub { font-size: 11.8px; }
-    .dday-pill { padding: 7px 10px; }
     .ev-top { gap: 6px; }
     .ev-due { font-size: 10.5px; padding: 2px 6px; }
     .card-head { gap: 6px; }
@@ -1466,15 +1462,35 @@
     .src-row .src-link { white-space: nowrap; }
   }
 
-  @media (max-width: 380px) {
-    .creator-group { white-space: normal; }
-  }
-
   /* ===== v1.6.39 · 사이드바 메뉴 트리(PC) / 슬라이드 드로어(모바일) ===== */
   .mobile-bar {
     display: flex;
     align-items: center;
+    gap: 8px;
     margin-bottom: 10px;
+  }
+
+  /* v1.7.121 · 모바일 상단 메뉴 옆 1인 제작 계정 (은은한 회색, 살짝만) */
+  .mobile-credit {
+    margin-left: auto;
+    min-width: 0;
+    text-align: right;
+    font-size: 10px;
+    font-weight: 500;
+    line-height: 1.35;
+    color: var(--text-muted);
+  }
+  .mobile-credit .credit-link {
+    color: var(--text-sub);
+    text-decoration: none;
+    font-weight: 600;
+    overflow-wrap: anywhere;
+  }
+  .mobile-credit .credit-link:hover { text-decoration: underline; }
+  .mobile-credit .credit-sep { margin: 0 2px; opacity: 0.6; }
+  @media (max-width: 420px) {
+    .mobile-credit .credit-label,
+    .mobile-credit .credit-prefix { display: none; }
   }
 
   .menu-btn {
@@ -2076,50 +2092,32 @@
 <body>
 <div class="wrap">
 
-  <!-- 모바일 상단 헤더: ☰ 메뉴 (배너 제목·마지막 확인 배지와 겹치지 않는 별도 줄) -->
+  <!-- 모바일 상단 헤더: ☰ 메뉴 + 1인 제작 계정(은은한 회색으로 살짝, v1.7.121) -->
   <div class="mobile-bar">
     <button type="button" class="menu-btn" id="menuBtn" aria-controls="sideNav" aria-expanded="false" aria-haspopup="true">
       <span class="menu-ico" aria-hidden="true">☰</span>
       <span>메뉴</span>
     </button>
+    <div class="mobile-credit" aria-label="1인 제작 계정">
+      <span class="credit-label">1인 제작 · </span><a class="credit-link" href="https://www.instagram.com/yoon___remine" target="_blank" rel="noopener">IG</a>·<a class="credit-link" href="https://www.threads.com/@yoon___remine" target="_blank" rel="noopener">Threads @yoon___remine</a><span class="credit-sep">·</span><a class="credit-link" href="https://www.youtube.com/@%EC%9C%A4%EC%8A%B9-z6i" target="_blank" rel="noopener"><span class="credit-prefix">YouTube </span>@윤승-z6i</a>
+    </div>
   </div>
 
-  <!-- Hero Banner -->
+  <!-- Hero Banner (v1.7.121 · 모바일 슬림화: 부제·출처 줄 제거, 제작 계정은 상단 한 줄로) -->
   <section class="hero">
+    <div class="hero-eyebrow">
+      <div class="hero-kicker">RESCENE · REMINE GUIDE</div>
+      <div class="hero-credit" aria-label="1인 제작 계정">
+        <span class="credit-label">1인 제작 · </span><a class="credit-link" href="https://www.instagram.com/yoon___remine" target="_blank" rel="noopener">IG</a>·<a class="credit-link" href="https://www.threads.com/@yoon___remine" target="_blank" rel="noopener">Threads @yoon___remine</a><span class="credit-sep">·</span><a class="credit-link" href="https://www.youtube.com/@%EC%9C%A4%EC%8A%B9-z6i" target="_blank" rel="noopener">YouTube @윤승-z6i</a>
+      </div>
+    </div>
     <div class="hero-top">
-      <div>
-        <div class="hero-kicker">RESCENE · REMINE GUIDE</div>
+      <div class="hero-heading">
         <h1 class="hero-title">리센느 일정·이벤트 모음</h1>
-        <div class="hero-sub"><span class="nb">2027.02.19~21</span> 첫 단독 콘서트 <span class="nb">〈NOTES : BLOOMING〉</span> <span class="nb">· 서울 매진</span> <span class="nb">· 대전·광주·부산 확정</span></div>
-        <div class="hero-src">
-          <span>출처:</span>
-          <a href="https://www.topstarnews.net/news/articleView.html?idxno=16283549" target="_blank" rel="noopener">톱스타뉴스 (쿠팡플레이 안내) ↗</a>
-          <span>·</span>
-          <a href="https://x.com/CoupangPlay/status/2132267748692787380" target="_blank" rel="noopener">쿠팡플레이 추가 공연 공지 ↗</a>
-          <span>·</span>
-          <a href="https://x.com/RESCENEofficial" target="_blank" rel="noopener">리센느 공식 X ↗</a>
-        </div>
-        <div class="creator-bar">
-          <span class="creator-label">1인 제작 · 내 계정</span>
-          <div class="creator-accounts">
-            <span class="creator-group">
-              <a class="creator-link" href="https://www.instagram.com/yoon___remine" target="_blank" rel="noopener">IG</a>
-              <span>·</span>
-              <a class="creator-link" href="https://www.threads.com/@yoon___remine" target="_blank" rel="noopener">Threads @yoon___remine</a>
-            </span>
-            <span class="creator-group">
-              <a class="creator-link" href="https://www.youtube.com/@%EC%9C%A4%EC%8A%B9-z6i" target="_blank" rel="noopener">YouTube @윤승-z6i</a>
-            </span>
-          </div>
-        </div>
-        <div class="last-checked" id="lastChecked" data-updated="2027-01-02T17:50:00+09:00">
+        <!-- v1.7.121 · 마지막 확인(컴팩트 표기 · data-updated ISO·title/푸터에 전체 시각 유지) -->
+        <div class="last-checked" id="lastChecked" data-updated="2027-01-02T17:50:00+09:00" title="마지막 확인 · 2027.01.02 17:50 KST" aria-label="마지막 확인 2027.01.02 17:50 KST">
           <span class="pulse-dot" aria-hidden="true"></span>
-          <span>마지막 확인 · 2027.01.02 17:50 KST</span>
-        </div>
-        <div class="hero-nav-links">
-          <button type="button" class="archive-link notify-hero-btn js-notify-toggle" id="heroNotifyBtn" aria-pressed="false" hidden>🔔 알림 설정</button>
-          <a class="archive-link" href="archive.html">📖 지난 기록 · 리센느 연대기 →</a>
-          <a class="archive-link calendar-link" href="calendar.html">🗓️ 월간 캘린더 →</a>
+          <span>01.02 17:50</span>
         </div>
       </div>
       <div class="dday-pill">
@@ -2128,22 +2126,28 @@
       </div>
     </div>
 
+    <div class="hero-nav-links">
+      <button type="button" class="archive-link notify-hero-btn js-notify-toggle" id="heroNotifyBtn" aria-pressed="false" hidden>🔔 알림 설정</button>
+      <a class="archive-link" href="archive.html">📖 연대기</a>
+      <a class="archive-link calendar-link" href="calendar.html">🗓️ 달력</a>
+    </div>
+
     <div class="hero-stats">
-      <div class="stat-box" data-goto="events" role="button" tabindex="0">
+      <div class="stat-box" data-goto="events" role="button" tabindex="0" aria-label="진행 중 이벤트">
         <div class="stat-val" id="eventCount">11</div>
-        <div class="stat-lbl">진행 중 이벤트</div>
+        <div class="stat-lbl"><span class="lbl-full">진행 중 이벤트</span><span class="lbl-short">이벤트</span></div>
       </div>
-      <div class="stat-box" data-goto="schedule" role="button" tabindex="0">
+      <div class="stat-box" data-goto="schedule" role="button" tabindex="0" aria-label="다가오는 일정">
         <div class="stat-val" id="scheduleCount">18</div>
-        <div class="stat-lbl">다가오는 일정</div>
+        <div class="stat-lbl"><span class="lbl-full">다가오는 일정</span><span class="lbl-short">일정</span></div>
       </div>
-      <div class="stat-box" data-goto="goods" role="button" tabindex="0">
+      <div class="stat-box" data-goto="goods" role="button" tabindex="0" aria-label="굿즈·콜라보">
         <div class="stat-val" id="goodsCount">23</div>
-        <div class="stat-lbl">굿즈·콜라보</div>
+        <div class="stat-lbl"><span class="lbl-full">굿즈·콜라보</span><span class="lbl-short">굿즈</span></div>
       </div>
-      <div class="stat-box" data-goto="videos" role="button" tabindex="0">
+      <div class="stat-box" data-goto="videos" role="button" tabindex="0" aria-label="영상·무대">
         <div class="stat-val" id="videoCount">83</div>
-        <div class="stat-lbl">영상·무대</div>
+        <div class="stat-lbl"><span class="lbl-full">영상·무대</span><span class="lbl-short">영상</span></div>
       </div>
     </div>
   </section>
@@ -2670,6 +2674,8 @@
             <div class="src-row">
               <span class="src-badge press">언론</span>
               <a class="src-link" href="https://www.topstarnews.net/news/articleView.html?idxno=16283549" target="_blank" rel="noopener">톱스타뉴스 ↗</a>
+              <span>·</span>
+              <a class="src-link" href="https://x.com/RESCENEofficial" target="_blank" rel="noopener">리센느 공식 X ↗</a>
             </div>
           </div>
         </div>
@@ -5622,7 +5628,8 @@ if ('serviceWorker' in navigator) {
 <script>
 /* v1.7.117 · 🔔 웹 푸시 알림 (Cloudflare Worker rescene-push + VAPID, 앱을 닫아도 띵동)
    v1.7.119 · 상단 🔔 알림 설정 버튼 + 일정별 5분 전 알림 토글(기본 꺼짐 · 사용자가 켠 일정만)
-   v1.7.120 · 🔥 오늘 챙길 것에서도 알림 설정(같은 data-bell-id 는 어느 쪽을 눌러도 함께 켜짐) + 평일 반복 알림 라벨(data-label-on/off · data-toast-on) */
+   v1.7.120 · 🔥 오늘 챙길 것에서도 알림 설정(같은 data-bell-id 는 어느 쪽을 눌러도 함께 켜짐) + 평일 반복 알림 라벨(data-label-on/off · data-toast-on)
+   v1.7.121 · 히어로 슬림화(부제·출처 줄 제거, 제작 계정 상단 한 줄, 컴팩트 필·통계 — 알림 로직 변경 없음) */
 (function () {
   'use strict';
   var PUSH_WORKER = 'https://rescene-push.safy54910.workers.dev';
