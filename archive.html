@@ -686,6 +686,222 @@
     .entry-when { color: #a093b3; }
     .shown-count b { color: var(--accent-text); }
   }
+
+  /* v1.7.129 · 보기 전환 탭 (📖 월별 연대기 / 🏅 최초·주요 기록) */
+  .view-tabs {
+    display: flex;
+    gap: 6px;
+    margin-bottom: 8px;
+  }
+  .vtab {
+    flex: 1 1 0;
+    min-width: 0;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 1px 5px;
+    font-family: inherit;
+    font-size: 12.5px;
+    font-weight: 800;
+    line-height: 1.3;
+    color: var(--text-sub);
+    background: var(--bg-card);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 8px 8px;
+    cursor: pointer;
+    text-align: center;
+    transition: background .15s ease, color .15s ease, border-color .15s ease;
+  }
+  .vtab .vtab-n {
+    font-size: 11px;
+    font-weight: 700;
+    opacity: 0.82;
+    white-space: nowrap;
+  }
+  .vtab:hover { border-color: var(--accent); color: var(--accent-text); }
+  .vtab:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+  .vtab.active {
+    background: linear-gradient(135deg, #3c4280 0%, #5b52a8 100%);
+    border-color: transparent;
+    color: #fff;
+    box-shadow: 0 4px 14px rgba(45, 27, 78, 0.18);
+  }
+  .vtab.active .vtab-n { opacity: 0.94; }
+  .controls.records-mode .filter-bar,
+  .controls.records-mode .search-row,
+  .controls.records-mode .sort-row { display: none; }
+
+  /* v1.7.129 · 🏅 최초·주요 기록 뷰 */
+  .records { margin-top: 14px; }
+  .records[hidden] { display: none; }
+  .records-head {
+    background:
+      radial-gradient(90% 120% at 100% 0%, rgba(247, 196, 226, 0.20) 0%, rgba(247, 196, 226, 0) 60%),
+      linear-gradient(135deg, #f1ecff 0%, #fdf1f9 60%, #ffffff 100%);
+    border: 1px solid var(--border);
+    border-radius: 18px;
+    padding: 13px 15px 12px;
+    box-shadow: var(--shadow);
+  }
+  .records-head-top {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 4px 8px;
+    flex-wrap: wrap;
+  }
+  .records-title {
+    font-family: 'Hahmlet', 'Nanum Myeongjo', 'Pretendard', serif;
+    font-size: 19px;
+    font-weight: 700;
+    margin: 0;
+    line-height: 1.3;
+  }
+  .records-count {
+    font-size: 11.5px;
+    font-weight: 700;
+    color: var(--accent-text);
+    white-space: nowrap;
+    font-family: 'JetBrains Mono', monospace;
+  }
+  .records-sub {
+    margin: 5px 0 0;
+    font-size: 12px;
+    color: var(--text-sub);
+    line-height: 1.6;
+  }
+  .records-legend {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 4px 5px;
+    margin-top: 9px;
+  }
+  .rec-group { margin-top: 18px; }
+  .rec-group-head {
+    display: flex;
+    align-items: baseline;
+    gap: 8px;
+    padding: 0 2px 7px;
+    border-bottom: 1px solid var(--border);
+    margin-bottom: 10px;
+  }
+  .rec-group-title {
+    font-family: 'Hahmlet', 'Nanum Myeongjo', 'Pretendard', serif;
+    font-size: 16.5px;
+    font-weight: 700;
+    margin: 0;
+    line-height: 1.3;
+  }
+  .rec-group-count {
+    margin-left: auto;
+    font-size: 11px;
+    font-weight: 600;
+    color: var(--text-muted);
+    white-space: nowrap;
+  }
+  .rec-list {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+    gap: 9px;
+  }
+  .rec-item { min-width: 0; }
+  .rec-card {
+    height: 100%;
+    display: flex;
+    flex-direction: column;
+    background: var(--bg-card);
+    border: 1px solid var(--border);
+    border-left: 3px solid var(--accent);
+    border-radius: 14px;
+    padding: 10px 12px 11px;
+    box-shadow: var(--shadow);
+  }
+  .rec-item[data-rec-kind="first"] .rec-card { border-left-color: var(--amber); }
+  .rec-item[data-rec-kind="record"] .rec-card { border-left-color: var(--accent); }
+  .rec-item[data-rec-kind="award"] .rec-card { border-left-color: var(--green); }
+  .rec-item[data-rec-kind="buzz"] .rec-card { border-left-color: var(--pink); }
+  .rec-item[data-rec-kind="anniv"] .rec-card,
+  .rec-item[data-rec-kind="open"] .rec-card { border-left-color: var(--blue); }
+  .rec-top {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    flex-wrap: wrap;
+  }
+  .rec-badge {
+    display: inline-block;
+    font-size: 10.5px;
+    font-weight: 800;
+    padding: 2px 8px;
+    border-radius: 999px;
+    line-height: 1.5;
+    white-space: nowrap;
+  }
+  .rec-badge.first { background: var(--amber-soft); color: var(--amber); }
+  .rec-badge.record { background: var(--accent-soft); color: var(--accent-text); }
+  .rec-badge.award { background: var(--green-soft); color: var(--green); }
+  .rec-badge.buzz { background: var(--pink-soft); color: var(--pink); }
+  .rec-badge.anniv,
+  .rec-badge.open { background: var(--blue-soft); color: var(--blue); }
+  .rec-date {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 11px;
+    font-weight: 700;
+    color: var(--text-muted);
+    margin-left: auto;
+    white-space: nowrap;
+  }
+  .rec-title {
+    font-family: 'Hahmlet', 'Nanum Myeongjo', 'Pretendard', serif;
+    font-size: 14.4px;
+    font-weight: 700;
+    margin: 6px 0 3px;
+    line-height: 1.4;
+  }
+  .rec-desc {
+    font-size: 12.2px;
+    color: var(--text-sub);
+    margin: 0;
+    line-height: 1.58;
+  }
+  .rec-src-row {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 2px 10px;
+    margin-top: auto;
+    padding-top: 8px;
+  }
+  .rec-src-link {
+    font-size: 11px;
+    font-weight: 600;
+    color: var(--accent);
+    text-decoration: none;
+    overflow-wrap: anywhere;
+  }
+  .rec-src-link:hover { text-decoration: underline; }
+
+  @media (max-width: 560px) {
+    .rec-list { grid-template-columns: 1fr; }
+    .records-head { padding: 12px 13px 11px; border-radius: 16px; }
+    .records-title { font-size: 17.5px; }
+  }
+  @media (max-width: 380px) {
+    .vtab { font-size: 11.8px; padding: 7px 6px; }
+    .vtab .vtab-n { font-size: 10.3px; }
+  }
+  @media (prefers-color-scheme: dark) {
+    .vtab.active { background: linear-gradient(135deg, #7c3aed 0%, #8b5cf6 100%); box-shadow: 0 4px 14px rgba(0, 0, 0, 0.35); }
+    .records-head {
+      background:
+        radial-gradient(90% 120% at 100% 0%, rgba(244, 114, 182, 0.14) 0%, rgba(244, 114, 182, 0) 60%),
+        linear-gradient(135deg, #251b3d 0%, #1d152a 60%, #1d152a 100%);
+    }
+  }
 </style>
 </head>
 <body>
@@ -701,7 +917,7 @@
     <div class="hero-top">
       <div class="hero-heading">
         <h1 class="hero-title">📖 리센느 연대기</h1>
-        <span class="hero-updated" title="마지막 정리 · 2027.01.03 01:55 KST"><span class="pulse-dot" aria-hidden="true"></span>01.03 01:55 정리</span>
+        <span class="hero-updated" title="마지막 정리 · 2027.01.03 02:16 KST"><span class="pulse-dot" aria-hidden="true"></span>01.03 02:16 정리</span>
       </div>
       <div class="hero-range-pill" aria-label="수록 기간 2024년 3월~2027년 1월">
         <div class="hero-range-num">24.03–27.01</div>
@@ -711,15 +927,15 @@
     <nav class="hero-nav-links" aria-label="바로가기">
       <a class="hero-link" href="index.html">← 보드로</a>
       <a class="hero-link" href="calendar.html">🗓️ 달력</a>
-      <span class="hero-count">전체 165건</span>
+      <span class="hero-count">전체 172건</span>
     </nav>
     <div class="hero-stats">
       <div class="stat-box">
-        <div class="stat-val" id="archiveCount">165</div>
+        <div class="stat-val" id="archiveCount">172</div>
         <div class="stat-lbl"><span class="lbl-full">전체 기록</span><span class="lbl-short">전체</span></div>
       </div>
       <div class="stat-box">
-        <div class="stat-val" id="awardCount">70</div>
+        <div class="stat-val" id="awardCount">77</div>
         <div class="stat-lbl"><span class="lbl-full">수상·하이라이트</span><span class="lbl-short">수상</span></div>
       </div>
       <div class="stat-box">
@@ -733,17 +949,21 @@
     </div>
   </header>
 
-  <div class="controls" role="search" aria-label="연대기 필터와 검색">
+  <div class="controls" aria-label="연대기 보기 전환·필터와 검색">
+    <div class="view-tabs" role="tablist" aria-label="연대기 보기 방식">
+      <button type="button" class="vtab active" id="vtabMonthly" role="tab" aria-selected="true" aria-controls="chronicle" data-view="monthly">📖 월별 연대기 <span class="vtab-n">(전체 172건)</span></button>
+      <button type="button" class="vtab" id="vtabRecords" role="tab" aria-selected="false" aria-controls="recordsView" data-view="records">🏅 최초·주요 기록 <span class="vtab-n">(29건)</span></button>
+    </div>
     <div class="filter-bar" role="group" aria-label="분류 필터">
-      <button type="button" class="fbtn active" data-filter="all" aria-pressed="true">전체 (165)</button>
-      <button type="button" class="fbtn" data-filter="award" aria-pressed="false">🏆 수상·하이라이트 (70)</button>
+      <button type="button" class="fbtn active" data-filter="all" aria-pressed="true">전체 (172)</button>
+      <button type="button" class="fbtn" data-filter="award" aria-pressed="false">🏆 수상·하이라이트 (77)</button>
       <button type="button" class="fbtn" data-filter="event" aria-pressed="false">🎁 종료 이벤트·투표 (33)</button>
       <button type="button" class="fbtn" data-filter="schedule" aria-pressed="false">📅 지난 일정·방송·팬싸 (62)</button>
     </div>
     <div class="search-row">
       <label class="sr-only" for="archSearch">키워드 검색</label>
       <input id="archSearch" type="search" placeholder="🔍 제목·설명·키워드 검색 (예: 수상, 투표, 미나미)" autocomplete="off" inputmode="search">
-      <span class="shown-count" aria-live="polite">표시 <b id="archShown">165</b>건</span>
+      <span class="shown-count" aria-live="polite">표시 <b id="archShown">172</b>건</span>
     </div>
     <div class="sort-row">
       <span class="sort-label" id="archSortLabel">정렬</span>
@@ -803,7 +1023,7 @@
     <div class="chapter-head">
       <span class="chapter-no">CH.32</span>
       <h2 class="chapter-title">2026년 12월</h2>
-      <span class="chapter-count" data-chapter-count>68건</span>
+      <span class="chapter-count" data-chapter-count>69건</span>
     </div>
     <ol class="chron">
       <li class="entry" data-cat="event" data-date="2026-12-31" data-q="스타스테이션 pulse qr ver 크리스마스 럭키드로우 징글벨 요정 sskpop 포토카드 🎁 종료 이벤트·투표">
@@ -1870,6 +2090,22 @@
           </div>
         </article>
       </li>
+      <li class="entry" data-cat="award" data-date="2026-12-03" data-q="유튜브 &#x27;2026 최고 인기 크리에이터&#x27; 1위 — 신규 구독자 증가량 기준 유튜브가 신규 구독자 증가량을 기준으로 선정한 2026년 최고 인기 크리에이터 1위에 안원잘부가 올랐음 · 당시 구독자 247만 명. 🥇 유튜브 2026 최고 인기 크리에이터 1위 2026.12.03 (목) 08:27 · 유튜브 &#x27;2026 최고 인기 크리에이터&#x27; 선정 안원잘부 유튜브 크리에이터 1위 2026 최고 인기 247만 🏆 수상·하이라이트">
+        <span class="entry-marker" aria-hidden="true"></span>
+        <time class="entry-date" datetime="2026-12-03"><b>12.03</b><span>목</span></time>
+        <article class="entry-card">
+          <div class="entry-meta">
+            <span class="cat-badge award">🏆 수상·하이라이트</span>
+            <span class="entry-when">2026.12.03 (목) 08:27 · 유튜브 &#x27;2026 최고 인기 크리에이터&#x27; 선정</span>
+          </div>
+          <h3 class="entry-title">유튜브 &#x27;2026 최고 인기 크리에이터&#x27; 1위 — 신규 구독자 증가량 기준</h3>
+          <p class="entry-desc">유튜브가 신규 구독자 증가량을 기준으로 선정한 2026년 최고 인기 크리에이터 1위에 안원잘부가 올랐음 · 당시 구독자 247만 명.</p>
+          <div class="entry-result">🥇 유튜브 2026 최고 인기 크리에이터 1위</div>
+          <div class="src-row">
+              <span class="src-badge press">언론·보도</span><a class="src-link" href="https://news.sbs.co.kr/news/endPage.do?news_id=N1008875079" target="_blank" rel="noopener noreferrer">SBS 보도 ↗</a>
+          </div>
+        </article>
+      </li>
     </ol>
   </section>
 
@@ -2174,7 +2410,7 @@
     <div class="chapter-head">
       <span class="chapter-no">CH.29</span>
       <h2 class="chapter-title">2026년 9월</h2>
-      <span class="chapter-count" data-chapter-count>4건</span>
+      <span class="chapter-count" data-chapter-count>6건</span>
     </div>
     <ol class="chron">
       <li class="entry" data-cat="award" data-date="2026-09-19" data-q="2026 더팩트 뮤직 어워즈 2관왕 — 올해의 아티스트·투데이스 초이스 &#x27;2026 더팩트 뮤직 어워즈(tma)&#x27;에서 &#x27;올해의 아티스트&#x27;·&#x27;투데이스 초이스&#x27; 2관왕 · &#x27;runaway&#x27;·&#x27;love attack&#x27; 오케스트라 버전 무대. 🏆 2026 tma 2관왕 (올해의 아티스트·투데이스 초이스) 2026.09.19 (토) · 부산 아시아드 주경기장 더팩트 뮤직 어워즈 tma 2관왕 올해의 아티스트 투데이스 초이스 부산 🏆 수상·하이라이트">
@@ -2210,6 +2446,22 @@
           </div>
         </article>
       </li>
+      <li class="entry" data-cat="award" data-date="2026-09-05" data-q="안녕하세요원이입니다잘부탁드립니다 구독자 200만 돌파 — 개설 7개월 만 개설 7개월 만인 9월 5일 구독자 200만 명 돌파 · 이튿날 203만 명 · 100만 달성 q&amp;a 영상 공개 다음 날 기록. 🎉 안원잘부 구독자 200만 돌파 (개설 7개월) 2026.09.05 (토) · 안원잘부 구독자 200만 돌파 안원잘부 구독자 200만 안녕하세요원이입니다잘부탁드립니다 유튜브 🏆 수상·하이라이트">
+        <span class="entry-marker" aria-hidden="true"></span>
+        <time class="entry-date" datetime="2026-09-05"><b>09.05</b><span>토</span></time>
+        <article class="entry-card">
+          <div class="entry-meta">
+            <span class="cat-badge award">🏆 수상·하이라이트</span>
+            <span class="entry-when">2026.09.05 (토) · 안원잘부 구독자 200만 돌파</span>
+          </div>
+          <h3 class="entry-title">안녕하세요원이입니다잘부탁드립니다 구독자 200만 돌파 — 개설 7개월 만</h3>
+          <p class="entry-desc">개설 7개월 만인 9월 5일 구독자 200만 명 돌파 · 이튿날 203만 명 · 100만 달성 Q&amp;A 영상 공개 다음 날 기록.</p>
+          <div class="entry-result">🎉 안원잘부 구독자 200만 돌파 (개설 7개월)</div>
+          <div class="src-row">
+              <span class="src-badge press">언론·보도</span><a class="src-link" href="https://isplus.com/article/view/isp202609060064" target="_blank" rel="noopener noreferrer">일간스포츠 보도 ↗</a>
+          </div>
+        </article>
+      </li>
       <li class="entry" data-cat="schedule" data-date="2026-09-03" data-q="제53회 한국방송대상 축하공연 · 원이·미나미 시상자 제53회 한국방송대상 시상식 축하공연 &#x27;pretty girl&#x27; · 원이·미나미가 디지털 콘텐츠 부문 작품상 시상자로 데뷔 후 첫 시상. 2026.09.03 (목) 15:00 · 상암 mbc 공개홀 한국방송대상 축하공연 시상자 mbc 📅 지난 일정·방송·팬싸">
         <span class="entry-marker" aria-hidden="true"></span>
         <time class="entry-date" datetime="2026-09-03"><b>09.03</b><span>목</span></time>
@@ -2238,6 +2490,23 @@
           <p class="entry-desc">CU가 브랜드 필름 공개와 함께 전국 1만 8,800여 개 점포 홍보물·POS·점포 스피커에 리센느 목소리·이미지 적용 · 공개 하루 만에 누적 조회수 60만 회.</p>
           <div class="src-row">
               <span class="src-badge official">공식</span><a class="src-link" href="https://www.bgf.co.kr/bgflive/view/?categoryId=1&amp;id=2023" target="_blank" rel="noopener noreferrer">BGF리테일 보도자료 ↗</a>
+          </div>
+        </article>
+      </li>
+      <li class="entry" data-cat="award" data-date="2026-09-01" data-q="&#x27;원이 근황&#x27; 공개 4일 만에 1000만 뷰 — 안원잘부 최단기간 1000만 8월 28일 공개된 37분 롱폼 &#x27;원이 근황&#x27;이 9월 1일 1000만 뷰 돌파 · 공개 나흘 만으로 채널 내 최단기간 1000만 기록. ⚡ 공개 4일 만에 1000만 뷰 — 채널 최단기간 2026.09.01 (화) · &#x27;원이 근황&#x27; 공개 4일 만에 1000만 안원잘부 원이 근황 1000만 천만 최단기간 유튜브 🏆 수상·하이라이트">
+        <span class="entry-marker" aria-hidden="true"></span>
+        <time class="entry-date" datetime="2026-09-01"><b>09.01</b><span>화</span></time>
+        <article class="entry-card">
+          <div class="entry-meta">
+            <span class="cat-badge award">🏆 수상·하이라이트</span>
+            <span class="entry-when">2026.09.01 (화) · &#x27;원이 근황&#x27; 공개 4일 만에 1000만</span>
+          </div>
+          <h3 class="entry-title">&#x27;원이 근황&#x27; 공개 4일 만에 1000만 뷰 — 안원잘부 최단기간 1000만</h3>
+          <p class="entry-desc">8월 28일 공개된 37분 롱폼 &#x27;원이 근황&#x27;이 9월 1일 1000만 뷰 돌파 · 공개 나흘 만으로 채널 내 최단기간 1000만 기록.</p>
+          <div class="entry-result">⚡ 공개 4일 만에 1000만 뷰 — 채널 최단기간</div>
+          <div class="src-row">
+              <span class="src-badge press">언론·보도</span><a class="src-link" href="https://www.bntnews.co.kr/article/view/bnt202609020183" target="_blank" rel="noopener noreferrer">bnt뉴스 보도 ↗</a>
+              <span class="src-badge official">공식</span><a class="src-link" href="https://www.youtube.com/watch?v=EsKmhBMmqIM" target="_blank" rel="noopener noreferrer">유튜브 영상 ↗</a>
           </div>
         </article>
       </li>
@@ -2417,7 +2686,7 @@
     <div class="chapter-head">
       <span class="chapter-no">CH.27</span>
       <h2 class="chapter-title">2026년 7월</h2>
-      <span class="chapter-count" data-chapter-count>11건</span>
+      <span class="chapter-count" data-chapter-count>12건</span>
     </div>
     <ol class="chron">
       <li class="entry" data-cat="award" data-date="2026-07-30" data-q="〈서든어택〉 리센느 캐릭터 5종 출시 넥슨 온라인 fps 〈서든어택〉에 원이·미나미·리브·메이·제나 캐릭터 출시 · 멀티카운트로 획득, 9.3까지 영구제 이벤트. 🎮 서든어택 리센느 캐릭터 5종 출시 2026.07.30 (목) · 넥슨 〈서든어택〉 서든어택 리센느 캐릭터 넥슨 게임 🏆 수상·하이라이트">
@@ -2497,6 +2766,24 @@
           <div class="entry-result">🎭 공식 캐릭터 &#x27;레미니(REMINI)&#x27; 최초 공개</div>
           <div class="src-row">
               <span class="src-badge press">언론·보도</span><a class="src-link" href="https://www.ilovecharacter.com/news/newsview.php?ncode=1065579972986866" target="_blank" rel="noopener noreferrer">아이러브캐릭터 보도 ↗</a>
+          </div>
+        </article>
+      </li>
+      <li class="entry" data-cat="award" data-date="2026-07-15" data-q="&#x27;갸루와 거제에 왔습니다 (거제 1편)&#x27; 1000만 조회수 — 안원잘부 채널 최초 5월 22일 공개된 &#x27;갸루와 거제에 왔습니다 (거제 1편)&#x27;이 7월 15일 20시 27분 1000만 조회수 돌파 (54일 만) · 채널 최초 1000만 뷰 · &#x27;거제 야호&#x27; 밈의 진원지. 🏅 채널 최초 1000만 조회수 — &#x27;갸루와 거제에 왔습니다&#x27; 2026.07.15 (수) 20:27 · 안원잘부 채널 최초 1000만 안원잘부 1000만 천만 조회수 갸루와 거제에 왔습니다 거제 야호 안녕하세요원이입니다잘부탁드립니다 🏆 수상·하이라이트">
+        <span class="entry-marker" aria-hidden="true"></span>
+        <time class="entry-date" datetime="2026-07-15"><b>07.15</b><span>수</span></time>
+        <article class="entry-card">
+          <div class="entry-meta">
+            <span class="cat-badge award">🏆 수상·하이라이트</span>
+            <span class="entry-when">2026.07.15 (수) 20:27 · 안원잘부 채널 최초 1000만</span>
+          </div>
+          <h3 class="entry-title">&#x27;갸루와 거제에 왔습니다 (거제 1편)&#x27; 1000만 조회수 — 안원잘부 채널 최초</h3>
+          <p class="entry-desc">5월 22일 공개된 &#x27;갸루와 거제에 왔습니다 (거제 1편)&#x27;이 7월 15일 20시 27분 1000만 조회수 돌파 (54일 만) · 채널 최초 1000만 뷰 · &#x27;거제 야호&#x27; 밈의 진원지.</p>
+          <div class="entry-result">🏅 채널 최초 1000만 조회수 — &#x27;갸루와 거제에 왔습니다&#x27;</div>
+          <div class="src-row">
+              <span class="src-badge press">언론·보도</span><a class="src-link" href="https://isplus.com/article/view/isp202607150182" target="_blank" rel="noopener noreferrer">일간스포츠 보도 ↗</a>
+              <span class="src-badge press">언론·보도</span><a class="src-link" href="https://www.sportsseoul.com/news/read/1622768" target="_blank" rel="noopener noreferrer">스포츠서울 보도 ↗</a>
+              <span class="src-badge official">공식</span><a class="src-link" href="https://www.youtube.com/watch?v=OrCOflk2QmQ" target="_blank" rel="noopener noreferrer">유튜브 영상 ↗</a>
           </div>
         </article>
       </li>
@@ -2605,7 +2892,7 @@
     <div class="chapter-head">
       <span class="chapter-no">CH.26</span>
       <h2 class="chapter-title">2026년 6월</h2>
-      <span class="chapter-count" data-chapter-count>6건</span>
+      <span class="chapter-count" data-chapter-count>7건</span>
     </div>
     <ol class="chron">
       <li class="entry" data-cat="schedule" data-date="2026-06-29" data-q="경주시 관광 홍보대사 위촉 경주 출신 제나의 &#x27;신라공주&#x27; 캐릭터 인기를 바탕으로 경주시 관광 홍보대사 위촉. 🤝 경주시 관광 홍보대사 위촉 2026.06.29 (월) · 경주시 경주시 관광 홍보대사 위촉 제나 신라공주 📅 지난 일정·방송·팬싸">
@@ -2654,6 +2941,23 @@
           <div class="src-row">
               <span class="src-badge official">공식</span><a class="src-link" href="https://www.suwon.go.kr/web/board/BD_board.view.do?bbsCd=1043&amp;seq=20260624100424916" target="_blank" rel="noopener noreferrer">수원시 보도자료 ↗</a>
               <span class="src-badge press">언론·보도</span><a class="src-link" href="https://enews.imbc.com/News/ViewAmp/509281" target="_blank" rel="noopener noreferrer">iMBC 연예 보도 ↗</a>
+          </div>
+        </article>
+      </li>
+      <li class="entry" data-cat="award" data-date="2026-06-20" data-q="안녕하세요원이입니다잘부탁드립니다 구독자 100만 돌파 — 개설 4개월 만 개설 4개월 만인 6월 20일 오후 3시 15분경 구독자 100만 명 돌파 · 5월 4일 10만 돌파 후 한 달 반 만 · 6월 23일 기준 105만. 🎉 안원잘부 구독자 100만 돌파 (개설 4개월) 2026.06.20 (토) 15:15 · 안원잘부 구독자 100만 돌파 안원잘부 구독자 100만 안녕하세요원이입니다잘부탁드립니다 유튜브 🏆 수상·하이라이트">
+        <span class="entry-marker" aria-hidden="true"></span>
+        <time class="entry-date" datetime="2026-06-20"><b>06.20</b><span>토</span></time>
+        <article class="entry-card">
+          <div class="entry-meta">
+            <span class="cat-badge award">🏆 수상·하이라이트</span>
+            <span class="entry-when">2026.06.20 (토) 15:15 · 안원잘부 구독자 100만 돌파</span>
+          </div>
+          <h3 class="entry-title">안녕하세요원이입니다잘부탁드립니다 구독자 100만 돌파 — 개설 4개월 만</h3>
+          <p class="entry-desc">개설 4개월 만인 6월 20일 오후 3시 15분경 구독자 100만 명 돌파 · 5월 4일 10만 돌파 후 한 달 반 만 · 6월 23일 기준 105만.</p>
+          <div class="entry-result">🎉 안원잘부 구독자 100만 돌파 (개설 4개월)</div>
+          <div class="src-row">
+              <span class="src-badge press">언론·보도</span><a class="src-link" href="https://biz.chosun.com/entertainment/enter_general/2026/06/20/GE2DKYJYMUYTCOLFMQYWKOLDME/" target="_blank" rel="noopener noreferrer">조선비즈(OSEN) 보도 ↗</a>
+              <span class="src-badge press">언론·보도</span><a class="src-link" href="https://www.mydaily.co.kr/page/view/2026062019240199886" target="_blank" rel="noopener noreferrer">마이데일리 보도 ↗</a>
           </div>
         </article>
       </li>
@@ -2712,7 +3016,7 @@
     <div class="chapter-head">
       <span class="chapter-no">CH.25</span>
       <h2 class="chapter-title">2026년 5월</h2>
-      <span class="chapter-count" data-chapter-count>2건</span>
+      <span class="chapter-count" data-chapter-count>3건</span>
     </div>
     <ol class="chron">
       <li class="entry" data-cat="schedule" data-date="2026-05-22" data-q="거제시 홍보대사 위촉 (첫 지자체 홍보대사) &#x27;거제 야호&#x27; 밈의 진원지 거제시가 리센느를 시 홍보대사로 위촉 (5.23 발표) · 숏폼 중심 &#x27;디지털 콘텐츠형&#x27; 위촉식. 🤝 거제시 홍보대사 위촉 2026.05.22 (금) · 경남 거제시 거제시 홍보대사 위촉 원이 거제 야호 📅 지난 일정·방송·팬싸">
@@ -2744,6 +3048,23 @@
           <div class="src-row">
               <span class="src-badge press">언론·보도</span><a class="src-link" href="https://www.etnews.com/20260511000163" target="_blank" rel="noopener noreferrer">전자신문 보도 ↗</a>
               <span class="src-badge press">언론·보도</span><a class="src-link" href="https://www.topstarnews.net/news/articleView.html?idxno=16056978" target="_blank" rel="noopener noreferrer">톱스타뉴스 보도 ↗</a>
+          </div>
+        </article>
+      </li>
+      <li class="entry" data-cat="award" data-date="2026-05-04" data-q="안녕하세요원이입니다잘부탁드립니다 구독자 10만 돌파 — 개설 약 3개월 만 채널 개설 약 3개월 만인 5월 4일 구독자 10만 명 돌파 · 16일 20만·24일 30만·26일 40만으로 가파르게 증가. 📈 안원잘부 구독자 10만 돌파 (2026.05.04) 2026.05.04 (월) · 안원잘부 구독자 10만 돌파 안원잘부 구독자 10만 안녕하세요원이입니다잘부탁드립니다 유튜브 🏆 수상·하이라이트">
+        <span class="entry-marker" aria-hidden="true"></span>
+        <time class="entry-date" datetime="2026-05-04"><b>05.04</b><span>월</span></time>
+        <article class="entry-card">
+          <div class="entry-meta">
+            <span class="cat-badge award">🏆 수상·하이라이트</span>
+            <span class="entry-when">2026.05.04 (월) · 안원잘부 구독자 10만 돌파</span>
+          </div>
+          <h3 class="entry-title">안녕하세요원이입니다잘부탁드립니다 구독자 10만 돌파 — 개설 약 3개월 만</h3>
+          <p class="entry-desc">채널 개설 약 3개월 만인 5월 4일 구독자 10만 명 돌파 · 16일 20만·24일 30만·26일 40만으로 가파르게 증가.</p>
+          <div class="entry-result">📈 안원잘부 구독자 10만 돌파 (2026.05.04)</div>
+          <div class="src-row">
+              <span class="src-badge press">언론·보도</span><a class="src-link" href="https://www.etoday.co.kr/news/view/2587998" target="_blank" rel="noopener noreferrer">이투데이 보도 ↗</a>
+              <span class="src-badge press">언론·보도</span><a class="src-link" href="https://isplus.com/article/view/isp202609060064" target="_blank" rel="noopener noreferrer">일간스포츠 보도 ↗</a>
           </div>
         </article>
       </li>
@@ -2871,7 +3192,7 @@
     <div class="chapter-head">
       <span class="chapter-no">CH.22</span>
       <h2 class="chapter-title">2026년 2월</h2>
-      <span class="chapter-count" data-chapter-count>2건</span>
+      <span class="chapter-count" data-chapter-count>3건</span>
     </div>
     <ol class="chron">
       <li class="entry" data-cat="award" data-date="2026-02-27" data-q="컬래버 싱글 &#x27;busy boy&#x27; 발매 (aa project 첫 주자) 글로벌 컬래버 프로젝트 [rescene x ???] 첫 주자로 &#x27;busy boy&#x27; 발매 · 2.28 〈쇼! 음악중심〉 스페셜 무대. 🎵 컬래버 싱글 &#x27;busy boy&#x27; 2026.02.27 (금) 18:00 · 컬래버 싱글 busy boy aa project 컬래버 스페셜 무대 🏆 수상·하이라이트">
@@ -2904,6 +3225,24 @@
           <div class="entry-result">📈 한·일 유튜브 쇼츠 인기곡 차트 동시 진입</div>
           <div class="src-row">
               <span class="src-badge press">언론·보도</span><a class="src-link" href="https://www.etnews.com/20260219000012" target="_blank" rel="noopener noreferrer">전자신문 보도 ↗</a>
+          </div>
+        </article>
+      </li>
+      <li class="entry" data-cat="award" data-date="2026-02-04" data-q="안녕하세요원이입니다잘부탁드립니다(안원잘부) — 원이 개인 유튜브 채널 개설 원이의 개인 웹예능 채널 &#x27;안녕하세요원이입니다잘부탁드립니다&#x27;(약칭 안원잘부) 개설 · 솔파스튜디오(윤성원 pd) 제작 · 리센느 공식 채널과 별도 운영. 📺 2026.02.04 안원잘부 개설 — 원이 개인 웹예능 채널 2026.02.04 (수) · 유튜브 채널 개설 안녕하세요원이입니다잘부탁드립니다 안원잘부 원이 유튜브 채널 개설 솔파스튜디오 윤성원 🏆 수상·하이라이트">
+        <span class="entry-marker" aria-hidden="true"></span>
+        <time class="entry-date" datetime="2026-02-04"><b>02.04</b><span>수</span></time>
+        <article class="entry-card">
+          <div class="entry-meta">
+            <span class="cat-badge award">🏆 수상·하이라이트</span>
+            <span class="entry-when">2026.02.04 (수) · 유튜브 채널 개설</span>
+          </div>
+          <h3 class="entry-title">안녕하세요원이입니다잘부탁드립니다(안원잘부) — 원이 개인 유튜브 채널 개설</h3>
+          <p class="entry-desc">원이의 개인 웹예능 채널 &#x27;안녕하세요원이입니다잘부탁드립니다&#x27;(약칭 안원잘부) 개설 · 솔파스튜디오(윤성원 PD) 제작 · 리센느 공식 채널과 별도 운영.</p>
+          <div class="entry-result">📺 2026.02.04 안원잘부 개설 — 원이 개인 웹예능 채널</div>
+          <div class="src-row">
+              <span class="src-badge official">공식</span><a class="src-link" href="https://www.youtube.com/@helloiamwoninicetomeetyou" target="_blank" rel="noopener noreferrer">공식 유튜브 채널 ↗</a>
+              <span class="src-badge press">언론·보도</span><a class="src-link" href="https://www.joongang.co.kr/article/25444032" target="_blank" rel="noopener noreferrer">중앙일보 보도 ↗</a>
+              <span class="src-badge press">언론·보도</span><a class="src-link" href="https://news-s.kr/articles/L26101311082821b8" target="_blank" rel="noopener noreferrer">뉴스S 보도 ↗</a>
           </div>
         </article>
       </li>
@@ -3716,6 +4055,446 @@
   </section>
   </main>
 
+  <!-- v1.7.129 · 🏅 최초·주요 기록 (add_records_v1_7_129.py 생성) start -->
+  <section id="recordsView" class="records" role="tabpanel" aria-labelledby="vtabRecords" hidden>
+    <div class="records-head">
+      <div class="records-head-top">
+        <h2 class="records-title">🏅 리센느 최초·주요 기록</h2>
+        <span class="records-count">총 <b id="recordsCount">29</b>건</span>
+      </div>
+      <p class="records-sub">리센느의 ‘최초’ 기록과 대표적인 기록 경신·수상·화제를 주제별로 모았어요. 날짜와 수치는 공식 영상·공지와 언론 보도로 확인된 것만 담았습니다.</p>
+      <div class="records-legend" aria-label="배지 종류">
+        <span class="rec-badge first">최초</span>
+        <span class="rec-badge record">기록 경신</span>
+        <span class="rec-badge award">수상</span>
+        <span class="rec-badge buzz">화제</span>
+        <span class="rec-badge anniv">기념</span>
+        <span class="rec-badge open">개설</span>
+      </div>
+    </div>
+
+    <section class="rec-group" data-rec-group="debut" aria-labelledby="recGroup1">
+      <div class="rec-group-head">
+        <h3 class="rec-group-title" id="recGroup1">🌱 데뷔 &amp; 기념</h3>
+        <span class="rec-group-count">6건</span>
+      </div>
+      <ol class="rec-list">
+        <li class="rec-item" data-rec-kind="first" data-rec-date="2024-03-26">
+          <article class="rec-card">
+            <div class="rec-top">
+              <span class="rec-badge first">최초</span>
+              <time class="rec-date" datetime="2024-03-26">2024.03.26</time>
+            </div>
+            <h4 class="rec-title">데뷔 — 싱글 1집 [Re:Scene] 발매 (타이틀곡 UhUh)</h4>
+            <p class="rec-desc">예스24 라이브홀 데뷔 쇼케이스 · 데뷔 싱글 [Re:Scene]과 타이틀곡 UhUh 공개.</p>
+            <div class="rec-src-row">
+              <a class="rec-src-link" href="https://www.newsis.com/view/NISX20240326_0002675777" target="_blank" rel="noopener noreferrer">뉴시스 보도 ↗</a>
+            </div>
+          </article>
+        </li>
+        <li class="rec-item" data-rec-kind="first" data-rec-date="2024-07-10">
+          <article class="rec-card">
+            <div class="rec-top">
+              <span class="rec-badge first">최초</span>
+              <time class="rec-date" datetime="2024-07-10">2024.07.10</time>
+            </div>
+            <h4 class="rec-title">데뷔 100일 기념 라이브 — 공식 팬덤명 &#x27;REMINE(리마인)&#x27; 공개</h4>
+            <p class="rec-desc">데뷔 100일(7.3)을 맞아 기념 라이브에서 공식 팬덤명 &#x27;리마인&#x27; 첫 공개.</p>
+            <div class="rec-src-row">
+              <a class="rec-src-link" href="https://sports.khan.co.kr/article/202407112030003" target="_blank" rel="noopener noreferrer">스포츠경향 보도 ↗</a>
+            </div>
+          </article>
+        </li>
+        <li class="rec-item" data-rec-kind="first" data-rec-date="2024-12-07">
+          <article class="rec-card">
+            <div class="rec-top">
+              <span class="rec-badge first">최초</span>
+              <time class="rec-date" datetime="2024-12-07">2024.12.07</time>
+            </div>
+            <h4 class="rec-title">도쿄타워 주최 단독 공연 — K팝 아이돌 최초</h4>
+            <p class="rec-desc">RED° TOKYO TOWER SKY STUDIO 단독 공연 · K팝 아이돌 최초의 도쿄타워 주최 공연.</p>
+            <div class="rec-src-row">
+              <a class="rec-src-link" href="https://www.edaily.co.kr/News/Read?newsId=01151286639116880&amp;mediaCodeNo=257" target="_blank" rel="noopener noreferrer">이데일리 보도 ↗</a>
+            </div>
+          </article>
+        </li>
+        <li class="rec-item" data-rec-kind="first" data-rec-date="2025-08-09">
+          <article class="rec-card">
+            <div class="rec-top">
+              <span class="rec-badge first">최초</span>
+              <time class="rec-date" datetime="2025-08-09">2025.08.09</time>
+            </div>
+            <h4 class="rec-title">2025 RESCENE 1st FAN-CON [Project 326]</h4>
+            <p class="rec-desc">데뷔 1년 5개월 만에 연 첫 팬콘서트 [Project 326] 개최.</p>
+            <div class="rec-src-row">
+              <a class="rec-src-link" href="https://www.newsis.com/view/NISX20250811_0003286542" target="_blank" rel="noopener noreferrer">뉴시스 보도 ↗</a>
+            </div>
+          </article>
+        </li>
+        <li class="rec-item" data-rec-kind="anniv" data-rec-date="2026-12-20">
+          <article class="rec-card">
+            <div class="rec-top">
+              <span class="rec-badge anniv">기념</span>
+              <time class="rec-date" datetime="2026-12-20">2026.12.20</time>
+            </div>
+            <h4 class="rec-title">데뷔 1000일 — X 실트 1·2위 · 신사역 축하 광고</h4>
+            <p class="rec-desc">데뷔 1000일 기념 라이브와 함께 대한민국 실시간 트렌드 1·2위, 신사역 축하 광고 2곳.</p>
+            <div class="rec-src-row">
+              <a class="rec-src-link" href="https://artist.mnetplus.world/main/stg/rescene-official" target="_blank" rel="noopener noreferrer">리센느 공식 Mnet Plus ↗</a>
+              <a class="rec-src-link" href="https://x.com/ResceneStream/status/2134624880251502600" target="_blank" rel="noopener noreferrer">음총팀 X(실트 달성) ↗</a>
+            </div>
+          </article>
+        </li>
+        <li class="rec-item" data-rec-kind="first" data-rec-date="2027-02-19">
+          <article class="rec-card">
+            <div class="rec-top">
+              <span class="rec-badge first">최초</span>
+              <time class="rec-date" datetime="2027-02-19">2027.02.19</time>
+            </div>
+            <h4 class="rec-title">첫 단독 콘서트 〈NOTES : BLOOMING〉 — 서울 전석 매진</h4>
+            <p class="rec-desc">올림픽공원 올림픽홀 3일 공연(2.19~21) · 서울 매진 후 대전·광주·부산 추가 공연 확정.</p>
+            <div class="rec-src-row">
+              <a class="rec-src-link" href="https://www.topstarnews.net/news/articleView.html?idxno=16283549" target="_blank" rel="noopener noreferrer">톱스타뉴스 보도 ↗</a>
+              <a class="rec-src-link" href="https://x.com/CoupangPlay/status/2132267748692787380" target="_blank" rel="noopener noreferrer">쿠팡플레이 공식 X(추가 공연) ↗</a>
+            </div>
+          </article>
+        </li>
+      </ol>
+    </section>
+
+    <section class="rec-group" data-rec-group="music" aria-labelledby="recGroup2">
+      <div class="rec-group-head">
+        <h3 class="rec-group-title" id="recGroup2">🎵 음원·차트·초동</h3>
+        <span class="rec-group-count">5건</span>
+      </div>
+      <ol class="rec-list">
+        <li class="rec-item" data-rec-kind="record" data-rec-date="2024-06-07">
+          <article class="rec-card">
+            <div class="rec-top">
+              <span class="rec-badge record">기록 경신</span>
+              <time class="rec-date" datetime="2024-06-07">2024.06.07</time>
+            </div>
+            <h4 class="rec-title">데뷔 앨범 [Re:Scene] — 역대 걸그룹 데뷔 음반 초동 10위</h4>
+            <p class="rec-desc">데뷔 싱글 초동이 역대 K팝 걸그룹 데뷔 음반 초동 10위 · &#x27;UhUh&#x27; MV 1,353만 뷰.</p>
+            <div class="rec-src-row">
+              <a class="rec-src-link" href="https://www.news1.kr/entertain/music/5440092" target="_blank" rel="noopener noreferrer">뉴스1 보도 ↗</a>
+            </div>
+          </article>
+        </li>
+        <li class="rec-item" data-rec-kind="record" data-rec-date="2025-03-06">
+          <article class="rec-card">
+            <div class="rec-top">
+              <span class="rec-badge record">기록 경신</span>
+              <time class="rec-date" datetime="2025-03-06">2025.03.06</time>
+            </div>
+            <h4 class="rec-title">[Glow Up] 초동 41,314장 — 자체 최고 기록</h4>
+            <p class="rec-desc">미니 2집 [Glow Up] 초동 41,314장으로 자체 최고 기록 · 멜론 HOT100 31위.</p>
+            <div class="rec-src-row">
+              <a class="rec-src-link" href="https://www.etnews.com/20250306000284" target="_blank" rel="noopener noreferrer">전자신문 보도 ↗</a>
+            </div>
+          </article>
+        </li>
+        <li class="rec-item" data-rec-kind="record" data-rec-date="2025-12-02">
+          <article class="rec-card">
+            <div class="rec-top">
+              <span class="rec-badge record">기록 경신</span>
+              <time class="rec-date" datetime="2025-12-02">2025.12.02</time>
+            </div>
+            <h4 class="rec-title">[lip bomb] 초동 104,406장 — 자체 최고 기록</h4>
+            <p class="rec-desc">미니 3집 [lip bomb] 초동 104,406장으로 자체 최고 기록 경신.</p>
+            <div class="rec-src-row">
+              <a class="rec-src-link" href="https://sports.khan.co.kr/article/202512022056003" target="_blank" rel="noopener noreferrer">스포츠경향 보도 ↗</a>
+            </div>
+          </article>
+        </li>
+        <li class="rec-item" data-rec-kind="first" data-rec-date="2026-07-09">
+          <article class="rec-card">
+            <div class="rec-top">
+              <span class="rec-badge first">최초</span>
+              <time class="rec-date" datetime="2026-07-09">2026.07.09</time>
+            </div>
+            <h4 class="rec-title">&#x27;LOVE ATTACK&#x27; 멜론 TOP100 1위 — 데뷔 이래 첫 차트 정상</h4>
+            <p class="rec-desc">발매 1년 11개월 만의 역주행 1위 · 데뷔 후 첫 멜론 TOP100 정상.</p>
+            <div class="rec-src-row">
+              <a class="rec-src-link" href="https://www.yna.co.kr/view/AKR20260709031100005" target="_blank" rel="noopener noreferrer">연합뉴스 보도 ↗</a>
+            </div>
+          </article>
+        </li>
+        <li class="rec-item" data-rec-kind="record" data-rec-date="2026-11-03">
+          <article class="rec-card">
+            <div class="rec-top">
+              <span class="rec-badge record">기록 경신</span>
+              <time class="rec-date" datetime="2026-11-03">2026.11.03</time>
+            </div>
+            <h4 class="rec-title">&#x27;With&#x27; 멜론 TOP100 1위 — 발매 2시간 만</h4>
+            <p class="rec-desc">미니 4집 [PULSE] 타이틀곡 &#x27;With&#x27;가 발매 2시간 만에 멜론 TOP100 1위.</p>
+            <div class="rec-src-row">
+              <a class="rec-src-link" href="https://www.yna.co.kr/view/AKR20261103181100005" target="_blank" rel="noopener noreferrer">연합뉴스 보도 ↗</a>
+            </div>
+          </article>
+        </li>
+      </ol>
+    </section>
+
+    <section class="rec-group" data-rec-group="stage" aria-labelledby="recGroup3">
+      <div class="rec-group-head">
+        <h3 class="rec-group-title" id="recGroup3">🏆 음방·시상식</h3>
+        <span class="rec-group-count">9건</span>
+      </div>
+      <ol class="rec-list">
+        <li class="rec-item" data-rec-kind="award" data-rec-date="2024-11-02">
+          <article class="rec-card">
+            <div class="rec-top">
+              <span class="rec-badge award">수상</span>
+              <time class="rec-date" datetime="2024-11-02">2024.11.02</time>
+            </div>
+            <h4 class="rec-title">2024 아시아모델어워즈 &#x27;라이징스타상&#x27; (가수 부문)</h4>
+            <p class="rec-desc">2024 아시아모델어워즈에서 가수 부문 &#x27;라이징스타상&#x27; 수상 · &#x27;Pinball&#x27;·&#x27;LOVE ATTACK&#x27; 무대.</p>
+            <div class="rec-src-row">
+              <a class="rec-src-link" href="https://www.mediapen.com/news/view/965328" target="_blank" rel="noopener noreferrer">미디어펜 보도 ↗</a>
+            </div>
+          </article>
+        </li>
+        <li class="rec-item" data-rec-kind="award" data-rec-date="2026-01-06">
+          <article class="rec-card">
+            <div class="rec-top">
+              <span class="rec-badge award">수상</span>
+              <time class="rec-date" datetime="2026-01-06">2026.01.06</time>
+            </div>
+            <h4 class="rec-title">2026 대한민국 퍼스트브랜드 대상 — 여자아이돌(라이징스타)</h4>
+            <p class="rec-desc">2026 대한민국 퍼스트브랜드 대상 여자아이돌(라이징스타) 부문 수상.</p>
+            <div class="rec-src-row">
+              <a class="rec-src-link" href="https://www.hankyung.com/article/202601065503H" target="_blank" rel="noopener noreferrer">한국경제 보도 ↗</a>
+            </div>
+          </article>
+        </li>
+        <li class="rec-item" data-rec-kind="first" data-rec-date="2026-07-14">
+          <article class="rec-card">
+            <div class="rec-top">
+              <span class="rec-badge first">최초</span>
+              <time class="rec-date" datetime="2026-07-14">2026.07.14</time>
+            </div>
+            <h4 class="rec-title">데뷔 첫 음악방송 1위 — 〈더쇼〉 &#x27;Pretty Girl&#x27;</h4>
+            <p class="rec-desc">SBS Life 〈더쇼〉에서 &#x27;Pretty Girl&#x27;으로 데뷔 후 첫 음악방송 1위.</p>
+            <div class="rec-src-row">
+              <a class="rec-src-link" href="https://www.nocutnews.co.kr/news/6548259" target="_blank" rel="noopener noreferrer">노컷뉴스 보도 ↗</a>
+            </div>
+          </article>
+        </li>
+        <li class="rec-item" data-rec-kind="first" data-rec-date="2026-07-25">
+          <article class="rec-card">
+            <div class="rec-top">
+              <span class="rec-badge first">최초</span>
+              <time class="rec-date" datetime="2026-07-25">2026.07.25</time>
+            </div>
+            <h4 class="rec-title">MBC 〈쇼! 음악중심〉 1위 — &#x27;Pretty Girl&#x27; 첫 지상파 1위</h4>
+            <p class="rec-desc">〈쇼! 음악중심〉에서 &#x27;Pretty Girl&#x27;으로 첫 지상파 음악방송 1위.</p>
+            <div class="rec-src-row">
+              <a class="rec-src-link" href="https://www.mk.co.kr/news/entertain/12107797" target="_blank" rel="noopener noreferrer">매일경제 보도 ↗</a>
+            </div>
+          </article>
+        </li>
+        <li class="rec-item" data-rec-kind="first" data-rec-date="2026-08-15">
+          <article class="rec-card">
+            <div class="rec-top">
+              <span class="rec-badge first">최초</span>
+              <time class="rec-date" datetime="2026-08-15">2026.08.15</time>
+            </div>
+            <h4 class="rec-title">데뷔 첫 트리플 크라운 — 〈쇼! 음악중심〉 &#x27;Pretty Girl&#x27; 1위</h4>
+            <p class="rec-desc">〈쇼! 음악중심〉 1위로 데뷔 첫 트리플 크라운 · &#x27;Pretty Girl&#x27; 음방 4관왕.</p>
+            <div class="rec-src-row">
+              <a class="rec-src-link" href="https://enews.imbc.com/News/RetrieveNewsInfo/514920" target="_blank" rel="noopener noreferrer">iMBC 연예 보도 ↗</a>
+            </div>
+          </article>
+        </li>
+        <li class="rec-item" data-rec-kind="award" data-rec-date="2026-11-07">
+          <article class="rec-card">
+            <div class="rec-top">
+              <span class="rec-badge award">수상</span>
+              <time class="rec-date" datetime="2026-11-07">2026.11.07</time>
+            </div>
+            <h4 class="rec-title">2026 KGMA 4관왕 — 그랜드 아너스 초이스 등</h4>
+            <p class="rec-desc">그랜드 아너스 초이스·베스트 아티스트·베리즈 글로벌 팬 초이스·베스트 메모리 4관왕.</p>
+            <div class="rec-src-row">
+              <a class="rec-src-link" href="https://enews.imbc.com/News/RetrieveNewsInfo/524026" target="_blank" rel="noopener noreferrer">iMBC 연예 보도 ↗</a>
+            </div>
+          </article>
+        </li>
+        <li class="rec-item" data-rec-kind="award" data-rec-date="2026-11-14">
+          <article class="rec-card">
+            <div class="rec-top">
+              <span class="rec-badge award">수상</span>
+              <time class="rec-date" datetime="2026-11-14">2026.11.14</time>
+            </div>
+            <h4 class="rec-title">2026 멜론뮤직어워드(MMA) 3관왕</h4>
+            <p class="rec-desc">글로벌 TOP10·카카오뱅크 모두의 스타·핫트렌드 3관왕.</p>
+            <div class="rec-src-row">
+              <a class="rec-src-link" href="https://www.tenasia.co.kr/article/2026111570724" target="_blank" rel="noopener noreferrer">텐아시아 보도 ↗</a>
+            </div>
+          </article>
+        </li>
+        <li class="rec-item" data-rec-kind="award" data-rec-date="2026-11-20">
+          <article class="rec-card">
+            <div class="rec-top">
+              <span class="rec-badge award">수상</span>
+              <time class="rec-date" datetime="2026-11-20">2026.11.20</time>
+            </div>
+            <h4 class="rec-title">2026 MAMA AWARDS CHAPTER 1 — 베스트 오브 넥스트 수상</h4>
+            <p class="rec-desc">오사카 교세라 돔에서 &#x27;베스트 오브 넥스트&#x27; 수상 · &#x27;With&#x27;·&#x27;LOVE ATTACK&#x27; 무대.</p>
+            <div class="rec-src-row">
+              <a class="rec-src-link" href="https://www.osen.co.kr/article/G1112913137" target="_blank" rel="noopener noreferrer">OSEN 보도 ↗</a>
+            </div>
+          </article>
+        </li>
+        <li class="rec-item" data-rec-kind="award" data-rec-date="2026-12-29">
+          <article class="rec-card">
+            <div class="rec-top">
+              <span class="rec-badge award">수상</span>
+              <time class="rec-date" datetime="2026-12-29">2026.12.29</time>
+            </div>
+            <h4 class="rec-title">2026 MBC 방송연예대상 — 여자 신인상·베스트 커플상 2관왕</h4>
+            <p class="rec-desc">리센느 여자 신인상 · 원이(이선민·유영우와 공동) 베스트 커플상.</p>
+            <div class="rec-src-row">
+              <a class="rec-src-link" href="https://www.starnewskorea.com/broadcast-show/2026/12/29/2026122919262328687" target="_blank" rel="noopener noreferrer">스타뉴스(베스트 커플상) ↗</a>
+              <a class="rec-src-link" href="https://www.mydaily.co.kr/page/view/2026122921282085935" target="_blank" rel="noopener noreferrer">마이데일리(여자 신인상) ↗</a>
+            </div>
+          </article>
+        </li>
+      </ol>
+    </section>
+
+    <section class="rec-group" data-rec-group="woni" aria-labelledby="recGroup4">
+      <div class="rec-group-head">
+        <h3 class="rec-group-title" id="recGroup4">📺 안원잘부·유튜브·대중 화제</h3>
+        <span class="rec-group-count">9건</span>
+      </div>
+      <ol class="rec-list">
+        <li class="rec-item" data-rec-kind="open" data-rec-date="2026-02-04">
+          <article class="rec-card">
+            <div class="rec-top">
+              <span class="rec-badge open">개설</span>
+              <time class="rec-date" datetime="2026-02-04">2026.02.04</time>
+            </div>
+            <h4 class="rec-title">안녕하세요원이입니다잘부탁드립니다(안원잘부) 채널 개설</h4>
+            <p class="rec-desc">원이의 개인 웹예능 채널 · 솔파스튜디오(윤성원 PD) 제작 · 리센느 공식 채널과 별도 운영.</p>
+            <div class="rec-src-row">
+              <a class="rec-src-link" href="https://www.youtube.com/@helloiamwoninicetomeetyou" target="_blank" rel="noopener noreferrer">공식 유튜브 채널 ↗</a>
+              <a class="rec-src-link" href="https://www.joongang.co.kr/article/25444032" target="_blank" rel="noopener noreferrer">중앙일보 보도 ↗</a>
+            </div>
+          </article>
+        </li>
+        <li class="rec-item" data-rec-kind="buzz" data-rec-date="2026-03-20">
+          <article class="rec-card">
+            <div class="rec-top">
+              <span class="rec-badge buzz">화제</span>
+              <time class="rec-date" datetime="2026-03-20">2026.03.20</time>
+            </div>
+            <h4 class="rec-title">&#x27;거제 야호&#x27; 밈 탄생 — 차트 역주행의 기폭제</h4>
+            <p class="rec-desc">미나미의 &#x27;거제 야호!&#x27;가 밈으로 확산 → &#x27;LOVE ATTACK&#x27; 멜론 2차 역주행의 신호탄.</p>
+            <div class="rec-src-row">
+              <a class="rec-src-link" href="https://www.segye.com/newsView/20260605512012" target="_blank" rel="noopener noreferrer">세계일보 보도 ↗</a>
+            </div>
+          </article>
+        </li>
+        <li class="rec-item" data-rec-kind="first" data-rec-date="2026-05-22">
+          <article class="rec-card">
+            <div class="rec-top">
+              <span class="rec-badge first">최초</span>
+              <time class="rec-date" datetime="2026-05-22">2026.05.22</time>
+            </div>
+            <h4 class="rec-title">거제시 홍보대사 위촉 — 첫 지자체 홍보대사</h4>
+            <p class="rec-desc">&#x27;거제 야호&#x27; 밈의 진원지 거제시가 리센느를 시 홍보대사로 위촉.</p>
+            <div class="rec-src-row">
+              <a class="rec-src-link" href="https://www.yna.co.kr/view/AKR20260523034800052" target="_blank" rel="noopener noreferrer">연합뉴스 보도 ↗</a>
+            </div>
+          </article>
+        </li>
+        <li class="rec-item" data-rec-kind="record" data-rec-date="2026-06-20">
+          <article class="rec-card">
+            <div class="rec-top">
+              <span class="rec-badge record">기록 경신</span>
+              <time class="rec-date" datetime="2026-06-20">2026.06.20</time>
+            </div>
+            <h4 class="rec-title">안원잘부 구독자 100만 돌파 — 개설 4개월 만</h4>
+            <p class="rec-desc">5월 4일 10만 돌파 후 한 달 반 만에 100만(6.20 15:15경) · 6월 23일 기준 105만.</p>
+            <div class="rec-src-row">
+              <a class="rec-src-link" href="https://biz.chosun.com/entertainment/enter_general/2026/06/20/GE2DKYJYMUYTCOLFMQYWKOLDME/" target="_blank" rel="noopener noreferrer">조선비즈(OSEN) 보도 ↗</a>
+              <a class="rec-src-link" href="https://www.mydaily.co.kr/page/view/2026062019240199886" target="_blank" rel="noopener noreferrer">마이데일리 보도 ↗</a>
+            </div>
+          </article>
+        </li>
+        <li class="rec-item" data-rec-kind="first" data-rec-date="2026-07-15">
+          <article class="rec-card">
+            <div class="rec-top">
+              <span class="rec-badge first">최초</span>
+              <time class="rec-date" datetime="2026-07-15">2026.07.15</time>
+            </div>
+            <h4 class="rec-title">채널 최초 1000만 조회수 — &#x27;갸루와 거제에 왔습니다 (거제 1편)&#x27;</h4>
+            <p class="rec-desc">5월 22일 공개 → 7월 15일 1000만 돌파(54일 만) · 안원잘부 첫 1000만 영상.</p>
+            <div class="rec-src-row">
+              <a class="rec-src-link" href="https://isplus.com/article/view/isp202607150182" target="_blank" rel="noopener noreferrer">일간스포츠 보도 ↗</a>
+              <a class="rec-src-link" href="https://www.youtube.com/watch?v=OrCOflk2QmQ" target="_blank" rel="noopener noreferrer">유튜브 영상 ↗</a>
+            </div>
+          </article>
+        </li>
+        <li class="rec-item" data-rec-kind="record" data-rec-date="2026-09-01">
+          <article class="rec-card">
+            <div class="rec-top">
+              <span class="rec-badge record">기록 경신</span>
+              <time class="rec-date" datetime="2026-09-01">2026.09.01</time>
+            </div>
+            <h4 class="rec-title">&#x27;원이 근황&#x27; 공개 4일 만에 1000만 뷰 — 채널 최단기간</h4>
+            <p class="rec-desc">8월 28일 공개된 37분 롱폼이 나흘 만에 1000만 돌파 · 채널 내 최단기간 1000만.</p>
+            <div class="rec-src-row">
+              <a class="rec-src-link" href="https://www.bntnews.co.kr/article/view/bnt202609020183" target="_blank" rel="noopener noreferrer">bnt뉴스 보도 ↗</a>
+              <a class="rec-src-link" href="https://www.youtube.com/watch?v=EsKmhBMmqIM" target="_blank" rel="noopener noreferrer">유튜브 영상 ↗</a>
+            </div>
+          </article>
+        </li>
+        <li class="rec-item" data-rec-kind="record" data-rec-date="2026-09-05">
+          <article class="rec-card">
+            <div class="rec-top">
+              <span class="rec-badge record">기록 경신</span>
+              <time class="rec-date" datetime="2026-09-05">2026.09.05</time>
+            </div>
+            <h4 class="rec-title">안원잘부 구독자 200만 돌파 — 개설 7개월 만</h4>
+            <p class="rec-desc">9월 5일 200만 돌파 · 이튿날 203만 · 개설 7개월 만의 기록.</p>
+            <div class="rec-src-row">
+              <a class="rec-src-link" href="https://isplus.com/article/view/isp202609060064" target="_blank" rel="noopener noreferrer">일간스포츠 보도 ↗</a>
+            </div>
+          </article>
+        </li>
+        <li class="rec-item" data-rec-kind="first" data-rec-date="2026-10-11">
+          <article class="rec-card">
+            <div class="rec-top">
+              <span class="rec-badge first">최초</span>
+              <time class="rec-date" datetime="2026-10-11">2026.10.11</time>
+            </div>
+            <h4 class="rec-title">데뷔 후 첫 지상파 메인뉴스 인터뷰 — SBS 〈8뉴스〉</h4>
+            <p class="rec-desc">SBS 〈8뉴스〉에 출연해 데뷔 후 첫 지상파 메인뉴스 인터뷰.</p>
+            <div class="rec-src-row">
+              <a class="rec-src-link" href="https://www.mk.co.kr/news/entertain/12173365" target="_blank" rel="noopener noreferrer">매일경제 보도 ↗</a>
+            </div>
+          </article>
+        </li>
+        <li class="rec-item" data-rec-kind="buzz" data-rec-date="2026-12-03">
+          <article class="rec-card">
+            <div class="rec-top">
+              <span class="rec-badge buzz">화제</span>
+              <time class="rec-date" datetime="2026-12-03">2026.12.03</time>
+            </div>
+            <h4 class="rec-title">유튜브 &#x27;2026 최고 인기 크리에이터&#x27; 1위</h4>
+            <p class="rec-desc">신규 구독자 증가량 기준 1위 · 당시 구독자 247만 명.</p>
+            <div class="rec-src-row">
+              <a class="rec-src-link" href="https://news.sbs.co.kr/news/endPage.do?news_id=N1008875079" target="_blank" rel="noopener noreferrer">SBS 보도 ↗</a>
+            </div>
+          </article>
+        </li>
+      </ol>
+    </section>
+  </section>
+  <!-- v1.7.129 · 최초·주요 기록 end -->
+
   <div class="empty" id="archEmpty" hidden>🔍 조건에 맞는 기록이 없어요. 검색어나 분류를 바꿔 보세요.</div>
 
   <div class="footer-note">
@@ -3835,6 +4614,55 @@
   } catch (e) {}
 
   apply();
+})();
+</script>
+<script>
+/* v1.7.129 · 보기 전환 (📖 월별 연대기 ↔ 🏅 최초·주요 기록) */
+(function () {
+  var tabs = Array.prototype.slice.call(document.querySelectorAll('.vtab'));
+  var controls = document.querySelector('.controls');
+  var chronicle = document.getElementById('chronicle');
+  var records = document.getElementById('recordsView');
+  var empty = document.getElementById('archEmpty');
+  var searchInput = document.getElementById('archSearch');
+  if (!tabs.length || !controls || !chronicle || !records) return;
+
+  function applyView(view, updateUrl) {
+    var isRec = (view === 'records');
+    tabs.forEach(function (t) {
+      var on = (t.getAttribute('data-view') === (isRec ? 'records' : 'monthly'));
+      t.classList.toggle('active', on);
+      t.setAttribute('aria-selected', on ? 'true' : 'false');
+    });
+    controls.classList.toggle('records-mode', isRec);
+    chronicle.hidden = isRec;
+    records.hidden = !isRec;
+    if (isRec) {
+      if (empty) empty.hidden = true;
+    } else if (searchInput) {
+      // 월별 연대기로 돌아오면 지금의 검색어·필터·정렬 상태를 다시 반영한다.
+      searchInput.dispatchEvent(new Event('input'));
+    }
+    if (updateUrl) {
+      try {
+        var u = new URL(location.href);
+        if (isRec) u.searchParams.set('view', 'records');
+        else u.searchParams.delete('view');
+        history.replaceState(null, '', u.pathname + u.search + u.hash);
+      } catch (e) {}
+    }
+  }
+
+  tabs.forEach(function (t) {
+    t.addEventListener('click', function () {
+      applyView(t.getAttribute('data-view'), true);
+    });
+  });
+
+  try {
+    var vm = /[?&]view=(records)/.exec(location.search);
+    if (vm) applyView('records', false);
+  } catch (e) {}
 })();
 </script>
 <script>
