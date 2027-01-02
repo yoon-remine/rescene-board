@@ -54,6 +54,8 @@
     --blue-soft: #dbeafe;
     --gray: #64748b;
     --gray-soft: #f1f5f9;
+    --rose: #be123c;
+    --rose-soft: #ffe4e6;
     --shadow: 0 4px 18px rgba(45, 27, 78, 0.06);
     --radius: 18px;
   }
@@ -84,6 +86,8 @@
       --blue-soft: rgba(96, 165, 250, 0.15);
       --gray: #94a3b8;
       --gray-soft: rgba(148, 163, 184, 0.15);
+      --rose: #fb7185;
+      --rose-soft: rgba(251, 113, 133, 0.16);
       --shadow: 0 6px 22px rgba(0, 0, 0, 0.35);
     }
   }
@@ -822,6 +826,7 @@
     box-shadow: var(--shadow);
   }
   .rec-item[data-rec-kind="first"] .rec-card { border-left-color: var(--amber); }
+  .rec-item[data-rec-kind="gf"] .rec-card { border-left-color: var(--rose); }
   .rec-item[data-rec-kind="record"] .rec-card { border-left-color: var(--accent); }
   .rec-item[data-rec-kind="award"] .rec-card { border-left-color: var(--green); }
   .rec-item[data-rec-kind="buzz"] .rec-card { border-left-color: var(--pink); }
@@ -843,6 +848,7 @@
     white-space: nowrap;
   }
   .rec-badge.first { background: var(--amber-soft); color: var(--amber); }
+  .rec-badge.gf { background: var(--rose-soft); color: var(--rose); }
   .rec-badge.record { background: var(--accent-soft); color: var(--accent-text); }
   .rec-badge.award { background: var(--green-soft); color: var(--green); }
   .rec-badge.buzz { background: var(--pink-soft); color: var(--pink); }
@@ -917,7 +923,7 @@
     <div class="hero-top">
       <div class="hero-heading">
         <h1 class="hero-title">📖 리센느 연대기</h1>
-        <span class="hero-updated" title="마지막 정리 · 2027.01.03 02:16 KST"><span class="pulse-dot" aria-hidden="true"></span>01.03 02:16 정리</span>
+        <span class="hero-updated" title="마지막 정리 · 2027.01.03 02:32 KST"><span class="pulse-dot" aria-hidden="true"></span>01.03 02:32 정리</span>
       </div>
       <div class="hero-range-pill" aria-label="수록 기간 2024년 3월~2027년 1월">
         <div class="hero-range-num">24.03–27.01</div>
@@ -927,15 +933,15 @@
     <nav class="hero-nav-links" aria-label="바로가기">
       <a class="hero-link" href="index.html">← 보드로</a>
       <a class="hero-link" href="calendar.html">🗓️ 달력</a>
-      <span class="hero-count">전체 172건</span>
+      <span class="hero-count">전체 175건</span>
     </nav>
     <div class="hero-stats">
       <div class="stat-box">
-        <div class="stat-val" id="archiveCount">172</div>
+        <div class="stat-val" id="archiveCount">175</div>
         <div class="stat-lbl"><span class="lbl-full">전체 기록</span><span class="lbl-short">전체</span></div>
       </div>
       <div class="stat-box">
-        <div class="stat-val" id="awardCount">77</div>
+        <div class="stat-val" id="awardCount">80</div>
         <div class="stat-lbl"><span class="lbl-full">수상·하이라이트</span><span class="lbl-short">수상</span></div>
       </div>
       <div class="stat-box">
@@ -951,19 +957,19 @@
 
   <div class="controls" aria-label="연대기 보기 전환·필터와 검색">
     <div class="view-tabs" role="tablist" aria-label="연대기 보기 방식">
-      <button type="button" class="vtab active" id="vtabMonthly" role="tab" aria-selected="true" aria-controls="chronicle" data-view="monthly">📖 월별 연대기 <span class="vtab-n">(전체 172건)</span></button>
-      <button type="button" class="vtab" id="vtabRecords" role="tab" aria-selected="false" aria-controls="recordsView" data-view="records">🏅 최초·주요 기록 <span class="vtab-n">(29건)</span></button>
+      <button type="button" class="vtab active" id="vtabMonthly" role="tab" aria-selected="true" aria-controls="chronicle" data-view="monthly">📖 월별 연대기 <span class="vtab-n">(전체 175건)</span></button>
+      <button type="button" class="vtab" id="vtabRecords" role="tab" aria-selected="false" aria-controls="recordsView" data-view="records">🏅 최초·주요 기록 <span class="vtab-n">(41건)</span></button>
     </div>
     <div class="filter-bar" role="group" aria-label="분류 필터">
-      <button type="button" class="fbtn active" data-filter="all" aria-pressed="true">전체 (172)</button>
-      <button type="button" class="fbtn" data-filter="award" aria-pressed="false">🏆 수상·하이라이트 (77)</button>
+      <button type="button" class="fbtn active" data-filter="all" aria-pressed="true">전체 (175)</button>
+      <button type="button" class="fbtn" data-filter="award" aria-pressed="false">🏆 수상·하이라이트 (80)</button>
       <button type="button" class="fbtn" data-filter="event" aria-pressed="false">🎁 종료 이벤트·투표 (33)</button>
       <button type="button" class="fbtn" data-filter="schedule" aria-pressed="false">📅 지난 일정·방송·팬싸 (62)</button>
     </div>
     <div class="search-row">
       <label class="sr-only" for="archSearch">키워드 검색</label>
       <input id="archSearch" type="search" placeholder="🔍 제목·설명·키워드 검색 (예: 수상, 투표, 미나미)" autocomplete="off" inputmode="search">
-      <span class="shown-count" aria-live="polite">표시 <b id="archShown">172</b>건</span>
+      <span class="shown-count" aria-live="polite">표시 <b id="archShown">175</b>건</span>
     </div>
     <div class="sort-row">
       <span class="sort-label" id="archSortLabel">정렬</span>
@@ -1023,7 +1029,7 @@
     <div class="chapter-head">
       <span class="chapter-no">CH.32</span>
       <h2 class="chapter-title">2026년 12월</h2>
-      <span class="chapter-count" data-chapter-count>69건</span>
+      <span class="chapter-count" data-chapter-count>70건</span>
     </div>
     <ol class="chron">
       <li class="entry" data-cat="event" data-date="2026-12-31" data-q="스타스테이션 pulse qr ver 크리스마스 럭키드로우 징글벨 요정 sskpop 포토카드 🎁 종료 이벤트·투표">
@@ -1274,7 +1280,7 @@
           </div>
         </article>
       </li>
-      <li class="entry" data-cat="award" data-date="2026-12-29" data-q="2026 mbc 방송연예대상 — 여자 신인상·베스트 커플상 2관왕 〈전지적 참견 시점〉으로 리센느 여자 신인상 수상(시상 유재석·홍진경) · 시청자 투표로 뽑은 베스트 커플상은 원이·이선민·유영우 수상 · 미나미 공동 mc, 원이 시상자로 출연. 🏆 리센느 여자 신인상 · 원이(이선민·유영우와 공동) 베스트 커플상 — 2관왕 2026.12.29 (화) 20:50 · mbc 생방송 mbc 방송연예대상 신인상 베스트 커플상 원이 이선민 유영우 미나미 전지적 참견 시점 mc 시상자 🏆 수상·하이라이트">
+      <li class="entry" data-cat="award" data-date="2026-12-29" data-q="2026 mbc 방송연예대상 — 여자 신인상·베스트 커플상 2관왕 〈전지적 참견 시점〉으로 리센느 여자 신인상 수상(시상 유재석·홍진경) · 시청자 투표로 뽑은 베스트 커플상은 원이·이선민·유영우 수상 · 미나미 공동 mc, 원이 시상자로 출연. 🏆 리센느 여자 신인상 · 원이(이선민·유영우와 공동) 베스트 커플상 — 2관왕 2026.12.29 (화) 20:50 · mbc 생방송 mbc 방송연예대상 신인상 베스트 커플상 원이 이선민 유영우 미나미 전지적 참견 시점 mc 시상자 🏆 수상·하이라이트 첫 외국인 MC 최초 외국인 진행자">
         <span class="entry-marker" aria-hidden="true"></span>
         <time class="entry-date" datetime="2026-12-29"><b>12.29</b><span>화</span></time>
         <article class="entry-card">
@@ -1283,7 +1289,7 @@
             <span class="entry-when">2026.12.29 (화) 20:50 · MBC 생방송</span>
           </div>
           <h3 class="entry-title">2026 MBC 방송연예대상 — 여자 신인상·베스트 커플상 2관왕</h3>
-          <p class="entry-desc">〈전지적 참견 시점〉으로 리센느 여자 신인상 수상(시상 유재석·홍진경) · 시청자 투표로 뽑은 베스트 커플상은 원이·이선민·유영우 수상 · 미나미 공동 MC, 원이 시상자로 출연.</p>
+          <p class="entry-desc">〈전지적 참견 시점〉으로 리센느 여자 신인상 수상(시상 유재석·홍진경) · 시청자 투표로 뽑은 베스트 커플상은 원이·이선민·유영우 수상 · 미나미는 MBC 방송연예대상 사상 첫 외국인 MC(방송 3사 연기·연예대상 최초 외국인 진행자), 원이 시상자로 출연.</p>
           <div class="entry-result">🏆 리센느 여자 신인상 · 원이(이선민·유영우와 공동) 베스트 커플상 — 2관왕</div>
           <div class="src-row">
               <span class="src-badge press">언론·보도</span><a class="src-link" href="https://www.starnewskorea.com/broadcast-show/2026/12/29/2026122919262328687" target="_blank" rel="noopener noreferrer">스타뉴스(베스트 커플상) ↗</a>
@@ -1794,6 +1800,24 @@
           </div>
         </article>
       </li>
+      <li class="entry" data-cat="award" data-date="2026-12-20" data-q="cu &#x27;리센느 빵&#x27; 680만 개 — cu 빵 최단 기간 최다 판매 9월 출시한 bake405 리센느 빵 5종 누적 680만 개 · &#x27;원이 도시락&#x27; 2종 120만 개 · 빵·도시락 합산 800만 개 돌파 · cu 빵 가운데 최단 기간 최다 판매 기록. 🍞 리센느 빵 680만 개 — cu 빵 최단 기간 최다 판매 2026.12.20 (일) · cu 리센느 cu 리센느빵 680만 800만 최단기간 최다 판매 베이커리 🏆 수상·하이라이트">
+        <span class="entry-marker" aria-hidden="true"></span>
+        <time class="entry-date" datetime="2026-12-20"><b>12.20</b><span>일</span></time>
+        <article class="entry-card">
+          <div class="entry-meta">
+            <span class="cat-badge award">🏆 수상·하이라이트</span>
+            <span class="entry-when">2026.12.20 (일) · CU</span>
+          </div>
+          <h3 class="entry-title">CU &#x27;리센느 빵&#x27; 680만 개 — CU 빵 최단 기간 최다 판매</h3>
+          <p class="entry-desc">9월 출시한 BAKE405 리센느 빵 5종 누적 680만 개 · &#x27;원이 도시락&#x27; 2종 120만 개 · 빵·도시락 합산 800만 개 돌파 · CU 빵 가운데 최단 기간 최다 판매 기록.</p>
+          <div class="entry-result">🍞 리센느 빵 680만 개 — CU 빵 최단 기간 최다 판매</div>
+          <div class="src-row">
+              <span class="src-badge press">언론·보도</span><a class="src-link" href="https://news.nate.com/view/20261220n11789" target="_blank" rel="noopener noreferrer">서울경제 보도 ↗</a>
+              <span class="src-badge press">언론·보도</span><a class="src-link" href="https://www.newsis.com/view/NISX20261220_0003916188" target="_blank" rel="noopener noreferrer">뉴시스 보도 ↗</a>
+              <span class="src-badge press">언론·보도</span><a class="src-link" href="https://www.hankyung.com/article/202611061041H" target="_blank" rel="noopener noreferrer">한국경제 보도 ↗</a>
+          </div>
+        </article>
+      </li>
       <li class="entry" data-cat="award" data-date="2026-12-19" data-q="미나미 mbc 〈놀면 뭐하니?〉 &#x27;95 서울가요제 최고 인기스타상 미나미가 김혜림 〈날 위한 이별〉 솔로 무대로 본선 2부에 출연, 온라인 투표로 선정된 &#x27;최고 인기스타상&#x27; 수상 · 경연곡 음원 18:00 공개(수익금 전액 기부). 🏆 최고 인기스타상 수상 2026.12.19 (토) 18:30 · mbc 놀면 뭐하니 서울가요제 미나미 최고 인기스타상 날 위한 이별 🏆 수상·하이라이트">
         <span class="entry-marker" aria-hidden="true"></span>
         <time class="entry-date" datetime="2026-12-19"><b>12.19</b><span>토</span></time>
@@ -2113,7 +2137,7 @@
     <div class="chapter-head">
       <span class="chapter-no">CH.31</span>
       <h2 class="chapter-title">2026년 11월</h2>
-      <span class="chapter-count" data-chapter-count>14건</span>
+      <span class="chapter-count" data-chapter-count>16건</span>
     </div>
     <ol class="chron">
       <li class="entry" data-cat="award" data-date="2026-11-30" data-q="할리스 x 리센느 한정판 md 3종 출시 (사쉐 세트·필름 키링·머그) 할리스가 리센느 협업 한정판 md 3종(우드세이지 향 사쉐 세트, 전래동화 광고 필름 키링, 멤버별 머그 5종) 출시 · 11.25 할리스 매장 미니 팬미팅 성료 · 8,000원 이상 구매 시 5,000원 할인. 🎁 할리스 x 리센느 한정판 md 3종 2026.11.30 (월) · 할리스 할리스 md 사쉐 세트 필름 키링 머그 팬미팅 굿즈 🏆 수상·하이라이트">
@@ -2213,7 +2237,7 @@
           </div>
         </article>
       </li>
-      <li class="entry" data-cat="award" data-date="2026-11-22" data-q="sbs 〈인기가요〉 2주 연속 1위 — &#x27;with&#x27; 음방 5관왕 〈인기가요〉에서 &#x27;with&#x27;로 2주 연속 1위 (총점 5,221점, 아일릿 5,102점) · &#x27;with&#x27; 음악방송 5관왕·통산 11회 1위. 🏆 인기가요 2주 연속 1위 · &#x27;with&#x27; 음방 5관왕 2026.11.22 (일) · sbs 〈인기가요〉 인기가요 2주 연속 1위 with 5관왕 🏆 수상·하이라이트">
+      <li class="entry" data-cat="award" data-date="2026-11-22" data-q="sbs 〈인기가요〉 2주 연속 1위 — &#x27;with&#x27; 음방 5관왕 〈인기가요〉에서 &#x27;with&#x27;로 2주 연속 1위 (총점 5,221점, 아일릿 5,102점) · &#x27;with&#x27; 음악방송 5관왕·통산 11회 1위. 🏆 인기가요 2주 연속 1위 · &#x27;with&#x27; 음방 5관왕 2026.11.22 (일) · sbs 〈인기가요〉 인기가요 2주 연속 1위 with 5관왕 🏆 수상·하이라이트 데뷔 첫 5관왕 인기가요 4번째 통산 11관왕">
         <span class="entry-marker" aria-hidden="true"></span>
         <time class="entry-date" datetime="2026-11-22"><b>11.22</b><span>일</span></time>
         <article class="entry-card">
@@ -2222,8 +2246,8 @@
             <span class="entry-when">2026.11.22 (일) · SBS 〈인기가요〉</span>
           </div>
           <h3 class="entry-title">SBS 〈인기가요〉 2주 연속 1위 — &#x27;With&#x27; 음방 5관왕</h3>
-          <p class="entry-desc">〈인기가요〉에서 &#x27;With&#x27;로 2주 연속 1위 (총점 5,221점, 아일릿 5,102점) · &#x27;With&#x27; 음악방송 5관왕·통산 11회 1위.</p>
-          <div class="entry-result">🏆 인기가요 2주 연속 1위 · &#x27;With&#x27; 음방 5관왕</div>
+          <p class="entry-desc">〈인기가요〉에서 &#x27;With&#x27;로 2주 연속 1위 (총점 5,221점, 아일릿 5,102점) · &#x27;With&#x27; 음악방송 5관왕·통산 11회 1위 · 데뷔 첫 5관왕 · 〈인기가요〉 통산 4번째 1위.</p>
+          <div class="entry-result">🏆 인기가요 2주 연속 1위 · &#x27;With&#x27; 음방 5관왕 · 통산 11관왕</div>
           <div class="src-row">
               <span class="src-badge press">언론·보도</span><a class="src-link" href="https://www.news1.kr/entertain/music/6362228" target="_blank" rel="noopener noreferrer">뉴스1 보도 ↗</a>
           </div>
@@ -2294,6 +2318,24 @@
           </div>
         </article>
       </li>
+      <li class="entry" data-cat="award" data-date="2026-11-10" data-q="미니 4집 [pulse] 초동 602,688장 — 데뷔 첫 하프 밀리언셀러 발매 첫 주(11.3~11.9) 602,688장(한터차트) · 데뷔 후 첫 하프 밀리언셀러 · 전작 [lip bomb](104,406장) 대비 약 5.8배 · 역대 k팝 걸그룹 초동 11위 · 2026 하반기 걸그룹 초동 1위. 📀 초동 602,688장 — 데뷔 첫 하프 밀리언셀러 · 자체 최고 기록 2026.11.10 (화) · 한터차트 리센느 pulse 펄스 초동 60만 하프 밀리언셀러 한터차트 602688 🏆 수상·하이라이트">
+        <span class="entry-marker" aria-hidden="true"></span>
+        <time class="entry-date" datetime="2026-11-10"><b>11.10</b><span>화</span></time>
+        <article class="entry-card">
+          <div class="entry-meta">
+            <span class="cat-badge award">🏆 수상·하이라이트</span>
+            <span class="entry-when">2026.11.10 (화) · 한터차트</span>
+          </div>
+          <h3 class="entry-title">미니 4집 [PULSE] 초동 602,688장 — 데뷔 첫 하프 밀리언셀러</h3>
+          <p class="entry-desc">발매 첫 주(11.3~11.9) 602,688장(한터차트) · 데뷔 후 첫 하프 밀리언셀러 · 전작 [lip bomb](104,406장) 대비 약 5.8배 · 역대 K팝 걸그룹 초동 11위 · 2026 하반기 걸그룹 초동 1위.</p>
+          <div class="entry-result">📀 초동 602,688장 — 데뷔 첫 하프 밀리언셀러 · 자체 최고 기록</div>
+          <div class="src-row">
+              <span class="src-badge press">언론·보도</span><a class="src-link" href="https://www.yna.co.kr/view/AKR20261110068400005" target="_blank" rel="noopener noreferrer">연합뉴스 보도 ↗</a>
+              <span class="src-badge press">언론·보도</span><a class="src-link" href="https://www.osen.co.kr/article/G1112907557" target="_blank" rel="noopener noreferrer">OSEN 보도 ↗</a>
+              <span class="src-badge press">언론·보도</span><a class="src-link" href="https://www.hanteonews.com/ko/article/94018" target="_blank" rel="noopener noreferrer">한터뉴스 ↗</a>
+          </div>
+        </article>
+      </li>
       <li class="entry" data-cat="award" data-date="2026-11-07" data-q="2026 kgma 4관왕 — 그랜드 아너스 초이스 등 &#x27;2026 kgma(코리아 그랜드 뮤직 어워즈)&#x27;에서 그랜드 아너스 초이스·베스트 아티스트·베리즈 글로벌 팬 초이스·베스트 메모리 4관왕 · 원이 mc 데뷔·보아 &#x27;아틀란티스 소녀&#x27; 솔로, 이주헌 대표 베스트 프로듀서 수상. 🏆 2026 kgma 4관왕 2026.11.07 (토) · 고척 스카이돔 kgma 코리아 그랜드 뮤직 어워즈 4관왕 그랜드 아너스 초이스 베리즈 🏆 수상·하이라이트">
         <span class="entry-marker" aria-hidden="true"></span>
         <time class="entry-date" datetime="2026-11-07"><b>11.07</b><span>토</span></time>
@@ -2308,6 +2350,24 @@
           <div class="src-row">
               <span class="src-badge press">언론·보도</span><a class="src-link" href="https://enews.imbc.com/News/RetrieveNewsInfo/524026" target="_blank" rel="noopener noreferrer">iMBC 연예 보도 ↗</a>
               <span class="src-badge press">언론·보도</span><a class="src-link" href="https://www.edaily.co.kr/News/Read?newsId=03781846645643424&amp;mediaCodeNo=257" target="_blank" rel="noopener noreferrer">이데일리 보도 ↗</a>
+          </div>
+        </article>
+      </li>
+      <li class="entry" data-cat="award" data-date="2026-11-04" data-q="&#x27;with&#x27; 디즈니 〈헥스: 마녀왕국〉 엔딩크레딧 곡 — 국내 걸그룹 최초 디즈니 애니메이션 〈헥스: 마녀왕국〉(11.25 국내 개봉) 자막판·더빙판 엔딩크레딧에 &#x27;with&#x27; 삽입 · 국내 걸그룹 노래의 디즈니 영화 엔딩크레딧 삽입 최초 · 스페셜 뮤직 콜라보 아티스트 선정. 🎬 국내 걸그룹 최초 — 디즈니 영화 엔딩크레딧 &#x27;with&#x27; 2026.11.04 (수) · 월트디즈니 컴퍼니 코리아 리센느 with 위드 디즈니 헥스 마녀왕국 엔딩크레딧 국내 걸그룹 최초 🏆 수상·하이라이트">
+        <span class="entry-marker" aria-hidden="true"></span>
+        <time class="entry-date" datetime="2026-11-04"><b>11.04</b><span>수</span></time>
+        <article class="entry-card">
+          <div class="entry-meta">
+            <span class="cat-badge award">🏆 수상·하이라이트</span>
+            <span class="entry-when">2026.11.04 (수) · 월트디즈니 컴퍼니 코리아</span>
+          </div>
+          <h3 class="entry-title">&#x27;With&#x27; 디즈니 〈헥스: 마녀왕국〉 엔딩크레딧 곡 — 국내 걸그룹 최초</h3>
+          <p class="entry-desc">디즈니 애니메이션 〈헥스: 마녀왕국〉(11.25 국내 개봉) 자막판·더빙판 엔딩크레딧에 &#x27;With&#x27; 삽입 · 국내 걸그룹 노래의 디즈니 영화 엔딩크레딧 삽입 최초 · 스페셜 뮤직 콜라보 아티스트 선정.</p>
+          <div class="entry-result">🎬 국내 걸그룹 최초 — 디즈니 영화 엔딩크레딧 &#x27;With&#x27;</div>
+          <div class="src-row">
+              <span class="src-badge press">언론·보도</span><a class="src-link" href="https://www.ytn.co.kr/_ln/0117_202611041045181296" target="_blank" rel="noopener noreferrer">YTN 보도 ↗</a>
+              <span class="src-badge press">언론·보도</span><a class="src-link" href="https://www.fnnews.com/news/202611041546271025" target="_blank" rel="noopener noreferrer">파이낸셜뉴스(뉴스1) 보도 ↗</a>
+              <span class="src-badge press">언론·보도</span><a class="src-link" href="https://www.bntnews.co.kr/article/view/bnt202611040181" target="_blank" rel="noopener noreferrer">bnt뉴스 보도 ↗</a>
           </div>
         </article>
       </li>
@@ -2585,7 +2645,7 @@
           </div>
         </article>
       </li>
-      <li class="entry" data-cat="award" data-date="2026-08-16" data-q="sbs 〈인기가요〉 1위 — &#x27;love attack&#x27; 〈인기가요〉에서 &#x27;love attack&#x27;으로 1위 · 음악방송 통산 5번째 트로피. 🏆 인기가요 1위 — &#x27;love attack&#x27; 2026.08.16 (일) · sbs 〈인기가요〉 인기가요 1위 love attack 🏆 수상·하이라이트">
+      <li class="entry" data-cat="award" data-date="2026-08-16" data-q="sbs 〈인기가요〉 1위 — &#x27;love attack&#x27; 〈인기가요〉에서 &#x27;love attack&#x27;으로 1위 · 음악방송 통산 6번째 트로피. 🏆 인기가요 1위 — &#x27;love attack&#x27; 2026.08.16 (일) · sbs 〈인기가요〉 인기가요 1위 love attack 🏆 수상·하이라이트 통산 6번째 6관왕">
         <span class="entry-marker" aria-hidden="true"></span>
         <time class="entry-date" datetime="2026-08-16"><b>08.16</b><span>일</span></time>
         <article class="entry-card">
@@ -2594,7 +2654,7 @@
             <span class="entry-when">2026.08.16 (일) · SBS 〈인기가요〉</span>
           </div>
           <h3 class="entry-title">SBS 〈인기가요〉 1위 — &#x27;LOVE ATTACK&#x27;</h3>
-          <p class="entry-desc">〈인기가요〉에서 &#x27;LOVE ATTACK&#x27;으로 1위 · 음악방송 통산 5번째 트로피.</p>
+          <p class="entry-desc">〈인기가요〉에서 &#x27;LOVE ATTACK&#x27;으로 1위 · 음악방송 통산 6번째 트로피(두 곡 합산 음방 6관왕).</p>
           <div class="entry-result">🏆 인기가요 1위 — &#x27;LOVE ATTACK&#x27;</div>
           <div class="src-row">
               <span class="src-badge press">언론·보도</span><a class="src-link" href="https://www.starnewskorea.com/music/2026/08/16/2026081616195548868" target="_blank" rel="noopener noreferrer">스타뉴스 보도 ↗</a>
@@ -2648,7 +2708,7 @@
           </div>
         </article>
       </li>
-      <li class="entry" data-cat="schedule" data-date="2026-08-08" data-q="mbc 〈전지적 참견 시점〉 완전체 첫 단독 게스트 출연 mbc 〈전지적 참견 시점〉 410회에 리센느 완전체 첫 단독 게스트로 출연. 2026.08.08 (토) 23:10 · mbc 〈전지적 참견 시점〉 410회 전지적 참견 시점 전참시 410회 완전체 출연 📅 지난 일정·방송·팬싸">
+      <li class="entry" data-cat="schedule" data-date="2026-08-08" data-q="mbc 〈전지적 참견 시점〉 역대 최초 단독 게스트 특집 mbc 〈전지적 참견 시점〉 410회에 리센느 역대 최초 단독 게스트 특집으로 출연. 2026.08.08 (토) 23:10 · mbc 〈전지적 참견 시점〉 410회 전지적 참견 시점 전참시 410회 완전체 출연 📅 지난 일정·방송·팬싸 역대 최초 단독 게스트 특집">
         <span class="entry-marker" aria-hidden="true"></span>
         <time class="entry-date" datetime="2026-08-08"><b>08.08</b><span>토</span></time>
         <article class="entry-card">
@@ -2656,8 +2716,8 @@
             <span class="cat-badge schedule">📅 지난 일정·방송·팬싸</span>
             <span class="entry-when">2026.08.08 (토) 23:10 · MBC 〈전지적 참견 시점〉 410회</span>
           </div>
-          <h3 class="entry-title">MBC 〈전지적 참견 시점〉 완전체 첫 단독 게스트 출연</h3>
-          <p class="entry-desc">MBC 〈전지적 참견 시점〉 410회에 리센느 완전체 첫 단독 게스트로 출연.</p>
+          <h3 class="entry-title">MBC 〈전지적 참견 시점〉 410회 — 역대 최초 단독 게스트 특집</h3>
+          <p class="entry-desc">MBC 〈전지적 참견 시점〉 410회 · 프로그램 8년 역사상 최초 단독 게스트 특집으로 리센느 완전체가 스튜디오에 출연.</p>
           <div class="src-row">
               <span class="src-badge press">언론·보도</span><a class="src-link" href="https://enews.imbc.com/News/RetrieveNewsInfo/514136" target="_blank" rel="noopener noreferrer">iMBC 연예 보도 ↗</a>
           </div>
@@ -2705,7 +2765,7 @@
           </div>
         </article>
       </li>
-      <li class="entry" data-cat="award" data-date="2026-07-26" data-q="sbs 〈인기가요〉 1위 — &#x27;love attack&#x27; 〈인기가요〉에서 &#x27;love attack&#x27;으로 1위 · &#x27;pretty girl&#x27; 2관왕과 합쳐 음악방송 3관왕. 🏆 인기가요 1위 — &#x27;love attack&#x27; 2026.07.26 (일) · sbs 〈인기가요〉 인기가요 1위 love attack 🏆 수상·하이라이트">
+      <li class="entry" data-cat="award" data-date="2026-07-26" data-q="sbs 〈인기가요〉 1위 — &#x27;love attack&#x27; 〈인기가요〉에서 &#x27;love attack&#x27;으로 1위 · &#x27;pretty girl&#x27; 2관왕과 합쳐 음악방송 3관왕. 🏆 인기가요 1위 — &#x27;love attack&#x27; 2026.07.26 (일) · sbs 〈인기가요〉 인기가요 1위 love attack 🏆 수상·하이라이트 첫 인기가요 1위">
         <span class="entry-marker" aria-hidden="true"></span>
         <time class="entry-date" datetime="2026-07-26"><b>07.26</b><span>일</span></time>
         <article class="entry-card">
@@ -2714,7 +2774,7 @@
             <span class="entry-when">2026.07.26 (일) · SBS 〈인기가요〉</span>
           </div>
           <h3 class="entry-title">SBS 〈인기가요〉 1위 — &#x27;LOVE ATTACK&#x27;</h3>
-          <p class="entry-desc">〈인기가요〉에서 &#x27;LOVE ATTACK&#x27;으로 1위 · &#x27;Pretty Girl&#x27; 2관왕과 합쳐 음악방송 3관왕.</p>
+          <p class="entry-desc">〈인기가요〉에서 &#x27;LOVE ATTACK&#x27;으로 1위 · &#x27;Pretty Girl&#x27; 2관왕과 합쳐 음악방송 3관왕 · 데뷔 첫 〈인기가요〉 1위.</p>
           <div class="entry-result">🏆 인기가요 1위 — &#x27;LOVE ATTACK&#x27;</div>
           <div class="src-row">
               <span class="src-badge press">언론·보도</span><a class="src-link" href="https://www.mk.co.kr/news/entertain/12107797" target="_blank" rel="noopener noreferrer">매일경제 보도 ↗</a>
@@ -2787,7 +2847,7 @@
           </div>
         </article>
       </li>
-      <li class="entry" data-cat="award" data-date="2026-07-14" data-q="데뷔 첫 음악방송 1위 — 〈더쇼〉 &#x27;pretty girl&#x27; sbs life 〈더쇼〉에서 &#x27;pretty girl&#x27;으로 데뷔 후 첫 음악방송 1위 · 아홉·베이온과 1위 후보 경쟁 끝에 수상. 🏆 데뷔 첫 음악방송 1위 — sbs life 〈더쇼〉 2026.07.14 (화) · sbs life 〈더쇼〉 더쇼 1위 데뷔 첫 음악방송 1위 pretty girl 🏆 수상·하이라이트">
+      <li class="entry" data-cat="award" data-date="2026-07-14" data-q="데뷔 첫 음악방송 1위 — 〈더쇼〉 &#x27;pretty girl&#x27; sbs life 〈더쇼〉에서 &#x27;pretty girl&#x27;으로 데뷔 후 첫 음악방송 1위 · 아홉·베이온과 1위 후보 경쟁 끝에 수상. 🏆 데뷔 첫 음악방송 1위 — sbs life 〈더쇼〉 2026.07.14 (화) · sbs life 〈더쇼〉 더쇼 1위 데뷔 첫 음악방송 1위 pretty girl 🏆 수상·하이라이트 만점 10000 10000점 걸그룹 최초">
         <span class="entry-marker" aria-hidden="true"></span>
         <time class="entry-date" datetime="2026-07-14"><b>07.14</b><span>화</span></time>
         <article class="entry-card">
@@ -2796,8 +2856,8 @@
             <span class="entry-when">2026.07.14 (화) · SBS Life 〈더쇼〉</span>
           </div>
           <h3 class="entry-title">데뷔 첫 음악방송 1위 — 〈더쇼〉 &#x27;Pretty Girl&#x27;</h3>
-          <p class="entry-desc">SBS Life 〈더쇼〉에서 &#x27;Pretty Girl&#x27;으로 데뷔 후 첫 음악방송 1위 · 아홉·베이온과 1위 후보 경쟁 끝에 수상.</p>
-          <div class="entry-result">🏆 데뷔 첫 음악방송 1위 — SBS Life 〈더쇼〉</div>
+          <p class="entry-desc">SBS Life 〈더쇼〉에서 &#x27;Pretty Girl&#x27;으로 데뷔 후 첫 음악방송 1위 · 아홉·베이온과 1위 후보 경쟁 끝에 수상 · 총점 10,000점 만점(〈더쇼〉 걸그룹 최초 만점 1위).</p>
+          <div class="entry-result">🏆 데뷔 첫 음악방송 1위 · 걸그룹 최초 만점 — SBS Life 〈더쇼〉</div>
           <div class="src-row">
               <span class="src-badge press">언론·보도</span><a class="src-link" href="https://www.nocutnews.co.kr/news/6548259" target="_blank" rel="noopener noreferrer">노컷뉴스 보도 ↗</a>
               <span class="src-badge press">언론·보도</span><a class="src-link" href="https://enews.imbc.com/News/RetrieveNewsInfo/511593" target="_blank" rel="noopener noreferrer">iMBC 연예 보도 ↗</a>
@@ -4055,16 +4115,17 @@
   </section>
   </main>
 
-  <!-- v1.7.129 · 🏅 최초·주요 기록 (add_records_v1_7_129.py 생성) start -->
+  <!-- v1.7.130 · 🏅 최초·주요 기록 (add_records_v1_7_130.py 생성) start -->
   <section id="recordsView" class="records" role="tabpanel" aria-labelledby="vtabRecords" hidden>
     <div class="records-head">
       <div class="records-head-top">
         <h2 class="records-title">🏅 리센느 최초·주요 기록</h2>
-        <span class="records-count">총 <b id="recordsCount">29</b>건</span>
+        <span class="records-count">총 <b id="recordsCount">41</b>건</span>
       </div>
       <p class="records-sub">리센느의 ‘최초’ 기록과 대표적인 기록 경신·수상·화제를 주제별로 모았어요. 날짜와 수치는 공식 영상·공지와 언론 보도로 확인된 것만 담았습니다.</p>
       <div class="records-legend" aria-label="배지 종류">
         <span class="rec-badge first">최초</span>
+        <span class="rec-badge gf">걸그룹 최초</span>
         <span class="rec-badge record">기록 경신</span>
         <span class="rec-badge award">수상</span>
         <span class="rec-badge buzz">화제</span>
@@ -4165,7 +4226,7 @@
     <section class="rec-group" data-rec-group="music" aria-labelledby="recGroup2">
       <div class="rec-group-head">
         <h3 class="rec-group-title" id="recGroup2">🎵 음원·차트·초동</h3>
-        <span class="rec-group-count">5건</span>
+        <span class="rec-group-count">6건</span>
       </div>
       <ol class="rec-list">
         <li class="rec-item" data-rec-kind="record" data-rec-date="2024-06-07">
@@ -4233,13 +4294,28 @@
             </div>
           </article>
         </li>
+        <li class="rec-item" data-rec-kind="record" data-rec-date="2026-11-10">
+          <article class="rec-card">
+            <div class="rec-top">
+              <span class="rec-badge record">기록 경신</span>
+              <time class="rec-date" datetime="2026-11-10">2026.11.10</time>
+            </div>
+            <h4 class="rec-title">[PULSE] 초동 602,688장 — 데뷔 첫 하프 밀리언셀러 · 자체 최고</h4>
+            <p class="rec-desc">발매 첫 주(11.3~11.9) 602,688장(한터차트) · 데뷔 후 첫 하프 밀리언셀러 · 전작 대비 약 5.8배 · 역대 K팝 걸그룹 초동 11위 · 2026 하반기 걸그룹 초동 1위.</p>
+            <div class="rec-src-row">
+              <a class="rec-src-link" href="https://www.yna.co.kr/view/AKR20261110068400005" target="_blank" rel="noopener noreferrer">연합뉴스 보도 ↗</a>
+              <a class="rec-src-link" href="https://www.hanteonews.com/ko/article/94018" target="_blank" rel="noopener noreferrer">한터뉴스 ↗</a>
+              <a class="rec-src-link" href="https://www.osen.co.kr/article/G1112907557" target="_blank" rel="noopener noreferrer">OSEN 보도 ↗</a>
+            </div>
+          </article>
+        </li>
       </ol>
     </section>
 
     <section class="rec-group" data-rec-group="stage" aria-labelledby="recGroup3">
       <div class="rec-group-head">
         <h3 class="rec-group-title" id="recGroup3">🏆 음방·시상식</h3>
-        <span class="rec-group-count">9건</span>
+        <span class="rec-group-count">11건</span>
       </div>
       <ol class="rec-list">
         <li class="rec-item" data-rec-kind="award" data-rec-date="2024-11-02">
@@ -4291,6 +4367,21 @@
             <p class="rec-desc">〈쇼! 음악중심〉에서 &#x27;Pretty Girl&#x27;으로 첫 지상파 음악방송 1위.</p>
             <div class="rec-src-row">
               <a class="rec-src-link" href="https://www.mk.co.kr/news/entertain/12107797" target="_blank" rel="noopener noreferrer">매일경제 보도 ↗</a>
+            </div>
+          </article>
+        </li>
+        <li class="rec-item" data-rec-kind="first" data-rec-date="2026-07-26">
+          <article class="rec-card">
+            <div class="rec-top">
+              <span class="rec-badge first">최초</span>
+              <time class="rec-date" datetime="2026-07-26">2026.07.26</time>
+            </div>
+            <h4 class="rec-title">SBS 〈인기가요〉 첫 1위 — &#x27;LOVE ATTACK&#x27;</h4>
+            <p class="rec-desc">〈인기가요〉에서 &#x27;LOVE ATTACK&#x27;으로 1위 · 데뷔 첫 〈인기가요〉 1위 · 전날 〈쇼! 음악중심〉에 이어 하루 만에 지상파 2관왕.</p>
+            <div class="rec-src-row">
+              <a class="rec-src-link" href="https://www.newsis.com/view/NISX20260726_0003723797" target="_blank" rel="noopener noreferrer">뉴시스 보도 ↗</a>
+              <a class="rec-src-link" href="https://news.sbs.co.kr/news/endPage.do?news_id=N1008676058" target="_blank" rel="noopener noreferrer">SBS 보도 ↗</a>
+              <a class="rec-src-link" href="https://enews.imbc.com/News/RetrieveNewsInfo/512723" target="_blank" rel="noopener noreferrer">iMBC 연예 보도 ↗</a>
             </div>
           </article>
         </li>
@@ -4346,6 +4437,21 @@
             </div>
           </article>
         </li>
+        <li class="rec-item" data-rec-kind="record" data-rec-date="2026-11-22">
+          <article class="rec-card">
+            <div class="rec-top">
+              <span class="rec-badge record">기록 경신</span>
+              <time class="rec-date" datetime="2026-11-22">2026.11.22</time>
+            </div>
+            <h4 class="rec-title">SBS 〈인기가요〉 2주 연속 1위 — &#x27;With&#x27; 데뷔 첫 5관왕 · 통산 11관왕</h4>
+            <p class="rec-desc">〈인기가요〉 2주 연속 1위(총점 5,221점, 2위 아일릿 5,102점) · &#x27;With&#x27; 음악방송 5관왕(더쇼·쇼챔피언·쇼! 음악중심·인기가요 2회) — 데뷔 첫 5관왕 · 통산 11번째 음악방송 1위(Pretty Girl 4·LOVE ATTACK 2·With 5) · 〈인기가요〉 통산 4번째 1위.</p>
+            <div class="rec-src-row">
+              <a class="rec-src-link" href="https://www.news1.kr/entertain/music/6362228" target="_blank" rel="noopener noreferrer">뉴스1 보도 ↗</a>
+              <a class="rec-src-link" href="https://www.starnewskorea.com/music/2026/11/23/2026112307022280077" target="_blank" rel="noopener noreferrer">스타뉴스 보도 ↗</a>
+              <a class="rec-src-link" href="https://www.topstarnews.net/news/articleView.html?idxno=16283283" target="_blank" rel="noopener noreferrer">톱스타뉴스 보도 ↗</a>
+            </div>
+          </article>
+        </li>
         <li class="rec-item" data-rec-kind="award" data-rec-date="2026-12-29">
           <article class="rec-card">
             <div class="rec-top">
@@ -4363,9 +4469,168 @@
       </ol>
     </section>
 
-    <section class="rec-group" data-rec-group="woni" aria-labelledby="recGroup4">
+    <section class="rec-group" data-rec-group="firsts" aria-labelledby="recGroup4">
       <div class="rec-group-head">
-        <h3 class="rec-group-title" id="recGroup4">📺 안원잘부·유튜브·대중 화제</h3>
+        <h3 class="rec-group-title" id="recGroup4">🌟 걸그룹·K팝 최초</h3>
+        <span class="rec-group-count">3건</span>
+      </div>
+      <ol class="rec-list">
+        <li class="rec-item" data-rec-kind="gf" data-rec-date="2024-04-11">
+          <article class="rec-card">
+            <div class="rec-top">
+              <span class="rec-badge gf">걸그룹 최초</span>
+              <time class="rec-date" datetime="2024-04-11">2024.04.11</time>
+            </div>
+            <h4 class="rec-title">미국 비건 향수 &#x27;클린(CLEAN)&#x27; 공식 모델 — 걸그룹 최초</h4>
+            <p class="rec-desc">BTS·워너원·세븐틴 등 보이그룹이 이어온 &#x27;클린&#x27; 공식 모델에 걸그룹 최초로 발탁.</p>
+            <div class="rec-src-row">
+              <a class="rec-src-link" href="https://sports.khan.co.kr/article/202404110811003" target="_blank" rel="noopener noreferrer">스포츠경향 보도 ↗</a>
+              <a class="rec-src-link" href="https://www.osen.co.kr/article/G1112314370" target="_blank" rel="noopener noreferrer">OSEN 보도 ↗</a>
+              <a class="rec-src-link" href="https://www.edaily.co.kr/News/Read?mediaCodeNo=258&amp;newsId=01193926638855136" target="_blank" rel="noopener noreferrer">이데일리 보도 ↗</a>
+            </div>
+          </article>
+        </li>
+        <li class="rec-item" data-rec-kind="gf" data-rec-date="2026-07-14">
+          <article class="rec-card">
+            <div class="rec-top">
+              <span class="rec-badge gf">걸그룹 최초</span>
+              <time class="rec-date" datetime="2026-07-14">2026.07.14</time>
+            </div>
+            <h4 class="rec-title">〈더쇼〉 1위 총점 10,000점 만점 — 걸그룹 최초</h4>
+            <p class="rec-desc">&#x27;Pretty Girl&#x27;로 데뷔 첫 음악방송 1위 · 공통 1만 점 상한 기준 BTS·워너원에 이어 만점을 채운 세 번째 팀이자 걸그룹 최초.</p>
+            <div class="rec-src-row">
+              <a class="rec-src-link" href="https://www.ajunews.com/view/20260714213421156" target="_blank" rel="noopener noreferrer">아주경제 보도 ↗</a>
+              <a class="rec-src-link" href="https://www.xportsnews.com/article/2172434" target="_blank" rel="noopener noreferrer">엑스포츠뉴스 보도 ↗</a>
+              <a class="rec-src-link" href="https://isplus.com/article/view/isp202607140176" target="_blank" rel="noopener noreferrer">일간스포츠 보도 ↗</a>
+            </div>
+          </article>
+        </li>
+        <li class="rec-item" data-rec-kind="gf" data-rec-date="2026-11-04">
+          <article class="rec-card">
+            <div class="rec-top">
+              <span class="rec-badge gf">걸그룹 최초</span>
+              <time class="rec-date" datetime="2026-11-04">2026.11.04</time>
+            </div>
+            <h4 class="rec-title">&#x27;With&#x27; 디즈니 〈헥스: 마녀왕국〉 엔딩크레딧 — 국내 걸그룹 최초</h4>
+            <p class="rec-desc">디즈니 애니메이션 〈헥스: 마녀왕국〉(11.25 국내 개봉) 자막판·더빙판 엔딩크레딧에 &#x27;With&#x27; 삽입 · 국내 걸그룹 노래의 디즈니 영화 엔딩크레딧 삽입 최초 · 스페셜 뮤직 콜라보 아티스트 선정.</p>
+            <div class="rec-src-row">
+              <a class="rec-src-link" href="https://www.ytn.co.kr/_ln/0117_202611041045181296" target="_blank" rel="noopener noreferrer">YTN 보도 ↗</a>
+              <a class="rec-src-link" href="https://www.fnnews.com/news/202611041546271025" target="_blank" rel="noopener noreferrer">파이낸셜뉴스(뉴스1) 보도 ↗</a>
+              <a class="rec-src-link" href="https://www.bntnews.co.kr/article/view/bnt202611040181" target="_blank" rel="noopener noreferrer">bnt뉴스 보도 ↗</a>
+            </div>
+          </article>
+        </li>
+      </ol>
+    </section>
+
+    <section class="rec-group" data-rec-group="broadcast" aria-labelledby="recGroup5">
+      <div class="rec-group-head">
+        <h3 class="rec-group-title" id="recGroup5">🎬 방송·프로그램 최초</h3>
+        <span class="rec-group-count">2건</span>
+      </div>
+      <ol class="rec-list">
+        <li class="rec-item" data-rec-kind="first" data-rec-date="2026-08-08">
+          <article class="rec-card">
+            <div class="rec-top">
+              <span class="rec-badge first">최초</span>
+              <time class="rec-date" datetime="2026-08-08">2026.08.08</time>
+            </div>
+            <h4 class="rec-title">MBC 〈전지적 참견 시점〉 역대 최초 단독 게스트 특집 (410회)</h4>
+            <p class="rec-desc">〈전지적 참견 시점〉 8년 역사상 최초 단독 게스트 특집 · 리센느 완전체 스튜디오 출연 · 방송 후 2주 연속 화제성 1위.</p>
+            <div class="rec-src-row">
+              <a class="rec-src-link" href="https://enews.imbc.com/News/RetrieveNewsInfo/513835" target="_blank" rel="noopener noreferrer">iMBC 연예 보도 ↗</a>
+              <a class="rec-src-link" href="https://www.newsis.com/view/NISX20260806_0003738384" target="_blank" rel="noopener noreferrer">뉴시스 보도 ↗</a>
+              <a class="rec-src-link" href="https://www.xportsnews.com/article/2179209" target="_blank" rel="noopener noreferrer">엑스포츠뉴스 보도 ↗</a>
+            </div>
+          </article>
+        </li>
+        <li class="rec-item" data-rec-kind="first" data-rec-date="2026-12-29">
+          <article class="rec-card">
+            <div class="rec-top">
+              <span class="rec-badge first">최초</span>
+              <time class="rec-date" datetime="2026-12-29">2026.12.29</time>
+            </div>
+            <h4 class="rec-title">미나미, MBC 방송연예대상 사상 첫 외국인 MC — 방송 3사 연기·연예대상 최초</h4>
+            <p class="rec-desc">2026 MBC 방송연예대상 3인 MC(전현무·장도연·미나미) · 방송 3사 연기·연예대상 통틀어 최초의 외국인 진행자 · 역대 MBC 방송연예대상 최연소 진행자.</p>
+            <div class="rec-src-row">
+              <a class="rec-src-link" href="https://www.starnewskorea.com/broadcast-show/2026/12/30/2026123011441286522" target="_blank" rel="noopener noreferrer">스타뉴스 보도 ↗</a>
+              <a class="rec-src-link" href="https://www.xportsnews.com/article/2233304" target="_blank" rel="noopener noreferrer">엑스포츠뉴스 보도 ↗</a>
+              <a class="rec-src-link" href="https://www.mydaily.co.kr/page/view/2026122921252946564" target="_blank" rel="noopener noreferrer">마이데일리 보도 ↗</a>
+            </div>
+          </article>
+        </li>
+      </ol>
+    </section>
+
+    <section class="rec-group" data-rec-group="brand" aria-labelledby="recGroup6">
+      <div class="rec-group-head">
+        <h3 class="rec-group-title" id="recGroup6">🤝 브랜드·지역 최초</h3>
+        <span class="rec-group-count">4건</span>
+      </div>
+      <ol class="rec-list">
+        <li class="rec-item" data-rec-kind="first" data-rec-date="2026-07-01">
+          <article class="rec-card">
+            <div class="rec-top">
+              <span class="rec-badge first">최초</span>
+              <time class="rec-date" datetime="2026-07-01">2026.07.01</time>
+            </div>
+            <h4 class="rec-title">CU 브랜드 전속 모델 — 편의점 업계 최초 K팝 아이돌</h4>
+            <p class="rec-desc">BGF리테일 CU가 리센느를 브랜드 전속 모델로 선정 · 편의점 업계가 K팝 아이돌 그룹을 전속 브랜드 모델로 기용한 첫 사례.</p>
+            <div class="rec-src-row">
+              <a class="rec-src-link" href="https://www.yna.co.kr/view/AKR20260701027500030" target="_blank" rel="noopener noreferrer">연합뉴스 보도 ↗</a>
+              <a class="rec-src-link" href="https://www.hankyung.com/article/202607018400g" target="_blank" rel="noopener noreferrer">한국경제 보도 ↗</a>
+              <a class="rec-src-link" href="https://www.edaily.co.kr/News/Read?mediaCodeNo=257&amp;newsId=02817526645510256" target="_blank" rel="noopener noreferrer">이데일리 보도 ↗</a>
+            </div>
+          </article>
+        </li>
+        <li class="rec-item" data-rec-kind="record" data-rec-date="2026-07-02">
+          <article class="rec-card">
+            <div class="rec-top">
+              <span class="rec-badge record">기록 경신</span>
+              <time class="rec-date" datetime="2026-07-02">2026.07.02</time>
+            </div>
+            <h4 class="rec-title">한국인 멤버 4명 고향 홍보대사 석권 — 거제·수원·경주·고양</h4>
+            <p class="rec-desc">거제(원이)·수원(리브)·경주(제나)·고양(메이) 홍보대사 연달아 위촉 · 한국인 멤버 전원의 출생지 지자체 홍보대사를 모두 석권한 &#x27;고향 홍보대사 그랜드슬램&#x27;.</p>
+            <div class="rec-src-row">
+              <a class="rec-src-link" href="https://www.hankyung.com/article/2026070335037" target="_blank" rel="noopener noreferrer">한국경제 보도 ↗</a>
+              <a class="rec-src-link" href="https://www.yna.co.kr/view/AKR20260523034800052" target="_blank" rel="noopener noreferrer">연합뉴스(거제시) ↗</a>
+            </div>
+          </article>
+        </li>
+        <li class="rec-item" data-rec-kind="first" data-rec-date="2026-08-18">
+          <article class="rec-card">
+            <div class="rec-top">
+              <span class="rec-badge first">최초</span>
+              <time class="rec-date" datetime="2026-08-18">2026.08.18</time>
+            </div>
+            <h4 class="rec-title">할리스 창립 28년 만의 첫 브랜드 모델</h4>
+            <p class="rec-desc">1998년 창립 이래 첫 브랜드 광고 모델로 리센느 발탁 · 8월 말부터 전래동화 콘셉트 캠페인 공개.</p>
+            <div class="rec-src-row">
+              <a class="rec-src-link" href="https://www.newsis.com/view/NISX20260818_0003751971" target="_blank" rel="noopener noreferrer">뉴시스 보도 ↗</a>
+            </div>
+          </article>
+        </li>
+        <li class="rec-item" data-rec-kind="record" data-rec-date="2026-12-20">
+          <article class="rec-card">
+            <div class="rec-top">
+              <span class="rec-badge record">기록 경신</span>
+              <time class="rec-date" datetime="2026-12-20">2026.12.20</time>
+            </div>
+            <h4 class="rec-title">CU &#x27;리센느 빵&#x27; 680만 개 — CU 빵 최단 기간 최다 판매</h4>
+            <p class="rec-desc">9월 출시한 BAKE405 리센느 빵 5종 누적 680만 개 · &#x27;원이 도시락&#x27; 2종 120만 개 · 빵·도시락 합산 800만 개 돌파 · CU 빵 가운데 최단 기간 최다 판매 기록.</p>
+            <div class="rec-src-row">
+              <a class="rec-src-link" href="https://news.nate.com/view/20261220n11789" target="_blank" rel="noopener noreferrer">서울경제 보도 ↗</a>
+              <a class="rec-src-link" href="https://www.newsis.com/view/NISX20261220_0003916188" target="_blank" rel="noopener noreferrer">뉴시스 보도 ↗</a>
+              <a class="rec-src-link" href="https://www.hankyung.com/article/202611061041H" target="_blank" rel="noopener noreferrer">한국경제 보도 ↗</a>
+            </div>
+          </article>
+        </li>
+      </ol>
+    </section>
+
+    <section class="rec-group" data-rec-group="woni" aria-labelledby="recGroup7">
+      <div class="rec-group-head">
+        <h3 class="rec-group-title" id="recGroup7">📺 안원잘부·유튜브·대중 화제</h3>
         <span class="rec-group-count">9건</span>
       </div>
       <ol class="rec-list">
@@ -4493,7 +4758,7 @@
       </ol>
     </section>
   </section>
-  <!-- v1.7.129 · 최초·주요 기록 end -->
+  <!-- v1.7.130 · 최초·주요 기록 end -->
 
   <div class="empty" id="archEmpty" hidden>🔍 조건에 맞는 기록이 없어요. 검색어나 분류를 바꿔 보세요.</div>
 
