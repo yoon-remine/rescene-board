@@ -1,4 +1,4 @@
-/* 리센느 보드 서비스워커 (v1.7.117 · PWA + 🔔 웹 푸시)
+/* 리센느 보드 서비스워커 (v1.7.117 · v1.7.119 PWA + 🔔 웹 푸시)
    - HTML 문서(내비게이션·*.html): Network-First → 배포 즉시 최신본, 오프라인일 때만 캐시 폴백
    - 정적 자산(manifest·아이콘·assets/*): Stale-While-Revalidate(캐시 우선 + 백그라운드 갱신)
    - 외부 도메인(YouTube, 폰트 CDN, 이미지 CDN 등) 요청은 가로채지 않고 그대로 통과
@@ -6,7 +6,7 @@
    - notificationclick: 이미 열린 /rescene-board/ 창을 포커스하거나 새 창으로 이동
 */
 const CACHE_PREFIX = 'rescene-board-';
-const CACHE_NAME = 'rescene-board-v2';
+const CACHE_NAME = 'rescene-board-v3';
 const SCOPE = '/rescene-board/';
 
 /* 첫 설치 시 미리 받아 둘 핵심 자산 (오프라인에서도 바로 열리도록) */
@@ -135,7 +135,7 @@ self.addEventListener('fetch', (event) => {
   }
 });
 
-/* ---------- Web Push 수신 (v1.7.117 · 🔔 알림) ---------- */
+/* ---------- Web Push 수신 (v1.7.117 · 🔔 알림 / v1.7.119 · renotify·vibrate 보강) ---------- */
 self.addEventListener('push', (event) => {
   let data = {};
   try {
@@ -154,7 +154,10 @@ self.addEventListener('push', (event) => {
       icon: '/rescene-board/assets/icon-192.png',
       badge: '/rescene-board/assets/icon-192.png',
       tag: tag,
-      data: { url: url }
+      data: { url: url },
+      silent: false,
+      renotify: true,
+      vibrate: [200, 100, 200]
     })
   );
 });

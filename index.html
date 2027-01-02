@@ -1939,6 +1939,79 @@
     background: var(--accent-soft);
     border-color: var(--accent-text);
   }
+  /* v1.7.119 · 🔔 상단 알림 설정 버튼 (히어로 영역, 라벤더 강조 필) */
+  .archive-link.notify-hero-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    margin-top: 0;
+    padding: 5px 12px;
+    border-radius: 999px;
+    border: 1px solid rgba(221, 214, 254, 0.95);
+    background: linear-gradient(135deg, #ede9fe 0%, #d8ccfb 100%);
+    color: #4c1d95;
+    font-family: inherit;
+    font-size: 11.5px;
+    font-weight: 800;
+    line-height: 1.35;
+    cursor: pointer;
+    box-shadow: 0 2px 10px rgba(124, 58, 237, 0.3);
+  }
+  .archive-link.notify-hero-btn:hover { background: #ede9fe; }
+  .archive-link.notify-hero-btn:active { transform: translateY(1px); }
+  .archive-link.notify-hero-btn.is-on {
+    background: #7c3aed;
+    border-color: #c4b5fd;
+    color: #fff;
+    box-shadow: 0 2px 12px rgba(124, 58, 237, 0.45);
+  }
+  .archive-link.notify-hero-btn[hidden] { display: none; }
+  /* v1.7.119 · 일정별 5분 전 알림 토글 (기본 꺼짐 · 켠 일정만) */
+  .bell-row {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 6px;
+    margin-top: 8px;
+  }
+  .bell-toggle {
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    padding: 5px 12px;
+    border-radius: 999px;
+    border: 1px dashed #c9b6e8;
+    background: #f6f0fc;
+    color: #75638c;
+    font-family: inherit;
+    font-size: 12px;
+    font-weight: 700;
+    line-height: 1.35;
+    cursor: pointer;
+    white-space: nowrap;
+  }
+  .bell-toggle:hover { background: #efe5fa; }
+  .bell-toggle:active { transform: translateY(1px); }
+  .bell-toggle.is-on {
+    border: 1px solid #7c3aed;
+    background: #7c3aed;
+    color: #fff;
+    box-shadow: 0 2px 10px rgba(124, 58, 237, 0.32);
+  }
+  .bell-toggle[disabled] { opacity: 0.6; cursor: progress; }
+  @media (prefers-color-scheme: dark) {
+    .bell-toggle {
+      border-color: rgba(196, 181, 253, 0.5);
+      background: rgba(167, 139, 250, 0.16);
+      color: #ddd6fe;
+    }
+    .bell-toggle:hover { background: rgba(167, 139, 250, 0.26); }
+    .bell-toggle.is-on {
+      border-color: #c4b5fd;
+      background: #8b5cf6;
+      color: #fff;
+    }
+  }
   .install-guide.push-toast {
     padding: 10px 14px;
     text-align: center;
@@ -2027,6 +2100,7 @@
           <span>마지막 확인 · 2027.01.02 17:50 KST</span>
         </div>
         <div class="hero-nav-links">
+          <button type="button" class="archive-link notify-hero-btn js-notify-toggle" id="heroNotifyBtn" aria-pressed="false" hidden>🔔 알림 설정</button>
           <a class="archive-link" href="archive.html">📖 지난 기록 · 리센느 연대기 →</a>
           <a class="archive-link calendar-link" href="calendar.html">🗓️ 월간 캘린더 →</a>
         </div>
@@ -2450,6 +2524,9 @@
           <div class="tl-info">
             <div class="tl-title">MBC 〈전지적 참견 시점〉 431회 리센느 출연 (꿈을 향한 리센느의 여정)</div>
             <div class="tl-desc">MBC 방송 (토 23:10 정규 편성) · MBC 공식 유튜브 431회 예고 및 가오슝 야시장 선공개 영상 공개</div>
+            <div class="bell-row">
+              <button type="button" class="bell-toggle js-bell-toggle" data-bell-id="20270102-junchamshi-431" aria-pressed="false">🔕 5분 전 알림</button>
+            </div>
             <div class="src-row">
               <span class="src-badge official">공식</span>
               <a class="src-link" href="https://www.youtube.com/watch?v=xvwckL3vx10" target="_blank" rel="noopener">가오슝 야시장 선공개 ↗</a>
@@ -2466,6 +2543,9 @@
           <div class="tl-info">
             <div class="tl-title">제41회 골든디스크어워즈 (DAY 2)</div>
             <div class="tl-desc">베트남 하노이 VEC 야외 특설무대 · 20:00 KST 시작 (현지 18:00 · 레드카펫 18:00 KST) · JTBC2·PRIZM·ABEMA·TVBS 생중계</div>
+            <div class="bell-row">
+              <button type="button" class="bell-toggle js-bell-toggle" data-bell-id="20270110-goldendisc-day2" aria-pressed="false">🔕 5분 전 알림</button>
+            </div>
             <div class="src-row">
               <span class="src-badge official">공식</span>
               <a class="src-link" href="https://www.myloveidol.com/goldendisc/ko/" target="_blank" rel="noopener">골든디스크 투표 안내 ↗</a>
@@ -2481,6 +2561,9 @@
           <div class="tl-info">
             <div class="tl-title">디 어워즈 2027 (D AWARDS)</div>
             <div class="tl-desc">인천 남동체육관 (레드카펫 16:00 / 본식 17:30) · 12/23(수) 20:00 매진 전 구역 추가 티켓 소량 오픈(Trip.com 단독 · R Seat·VIP Standing 레드카펫 포함 현재 구매 가능)</div>
+            <div class="bell-row">
+              <button type="button" class="bell-toggle js-bell-toggle" data-bell-id="20270116-dawards-2027" aria-pressed="false">🔕 5분 전 알림</button>
+            </div>
             <div class="src-row">
               <span class="src-badge official">공식</span>
               <a class="src-link" href="https://d-awards.world/" target="_blank" rel="noopener">디 어워즈 공식 홈페이지 ↗</a>
@@ -2517,6 +2600,9 @@
           <div class="tl-info">
             <div class="tl-title">뮤직앤드라마 [PULSE] 대면·영통 팬사인회</div>
             <div class="tl-desc">1부 대면(40명, 18:00) · 종료 후 2부 1:1 영상통화(50명) · 응모 ~12/16</div>
+            <div class="bell-row">
+              <button type="button" class="bell-toggle js-bell-toggle" data-bell-id="20270131-musicndrama-fansign" aria-pressed="false">🔕 5분 전 알림</button>
+            </div>
             <div class="src-row">
               <span class="src-badge official">공식</span>
               <a class="src-link" href="https://bit.ly/3XVzdLP" target="_blank" rel="noopener">뮤직앤드라마 공식 공지 ↗</a>
@@ -2552,6 +2638,9 @@
           <div class="tl-info">
             <div class="tl-title">첫 단독 콘서트 〈NOTES : BLOOMING〉 (서울 매진)</div>
             <div class="tl-desc">올림픽공원 올림픽홀 (금 20:00 / 토 18:00 / 일 17:00)</div>
+            <div class="bell-row">
+              <button type="button" class="bell-toggle js-bell-toggle" data-bell-id="20270219-concert-seoul-d1" aria-pressed="false">🔕 5분 전 알림</button>
+            </div>
             <div class="src-row">
               <span class="src-badge press">언론</span>
               <a class="src-link" href="https://www.topstarnews.net/news/articleView.html?idxno=16283549" target="_blank" rel="noopener">톱스타뉴스 ↗</a>
@@ -4505,7 +4594,7 @@
   <!-- v1.7.105 · PWA: 홈 화면에 앱처럼 설치 (standalone이면 숨김) · v1.7.117 · 🔔 웹 푸시 알림 -->
   <div class="install-row" id="installRow" hidden>
     <button type="button" class="install-btn" id="installAppBtn">📲 앱으로 설치</button>
-    <button type="button" class="install-btn push-btn" id="notifyBtn" aria-pressed="false" hidden>🔔 알림 켜기</button>
+    <button type="button" class="install-btn push-btn js-notify-toggle" id="notifyBtn" aria-pressed="false" hidden>🔔 알림 켜기</button>
   </div>
   <div class="install-guide push-toast" id="pushToast" role="status" aria-live="polite" hidden></div>
   <div class="install-guide" id="installGuide" role="status" aria-live="polite" hidden>
@@ -5505,16 +5594,21 @@ if ('serviceWorker' in navigator) {
 }
 </script>
 <script>
-/* v1.7.117 · 🔔 웹 푸시 알림 (Cloudflare Worker rescene-push + VAPID, 앱을 닫아도 띵동) */
+/* v1.7.117 · 🔔 웹 푸시 알림 (Cloudflare Worker rescene-push + VAPID, 앱을 닫아도 띵동)
+   v1.7.119 · 상단 🔔 알림 설정 버튼 + 일정별 5분 전 알림 토글(기본 꺼짐 · 사용자가 켠 일정만) */
 (function () {
   'use strict';
   var PUSH_WORKER = 'https://rescene-push.safy54910.workers.dev';
+  var LS_KEY = 'rescene_push_prefs_v1';
   var btn = document.getElementById('notifyBtn');
+  var heroBtn = document.getElementById('heroNotifyBtn');
   var toastEl = document.getElementById('pushToast');
-  if (!btn) return;
+  var bellEls = Array.prototype.slice.call(document.querySelectorAll('.js-bell-toggle[data-bell-id]'));
+  if (!btn && !heroBtn && !bellEls.length) return;
+
   var supported = ('serviceWorker' in navigator) && ('PushManager' in window) && ('Notification' in window) && window.isSecureContext;
-  if (!supported) { btn.hidden = true; return; }
   var toastTimer = null;
+  var state = { subscribed: false, endpoint: null, selected: [], busy: false };
 
   function isStandalone() {
     return (window.matchMedia && window.matchMedia('(display-mode: standalone)').matches) || window.navigator.standalone === true;
@@ -5529,11 +5623,6 @@ if ('serviceWorker' in navigator) {
     if (toastTimer) clearTimeout(toastTimer);
     toastTimer = setTimeout(function () { toastEl.hidden = true; }, 6500);
   }
-  function setOn(on) {
-    btn.textContent = on ? '🔔 알림 켜짐' : '🔔 알림 켜기';
-    btn.classList.toggle('is-on', !!on);
-    btn.setAttribute('aria-pressed', on ? 'true' : 'false');
-  }
   function urlBase64ToUint8Array(base64String) {
     var padding = '='.repeat((4 - (base64String.length % 4)) % 4);
     var base64 = (base64String + padding).replace(/-/g, '+').replace(/_/g, '/');
@@ -5542,25 +5631,119 @@ if ('serviceWorker' in navigator) {
     for (var i = 0; i < raw.length; i++) out[i] = raw.charCodeAt(i);
     return out;
   }
-  function refreshLabel() {
-    if (Notification.permission !== 'granted') { setOn(false); return Promise.resolve(); }
+  function cleanIds(list) {
+    var out = [];
+    if (!Array.isArray(list)) return out;
+    for (var i = 0; i < list.length; i++) {
+      var x = list[i];
+      if (typeof x === 'string' && /^[a-zA-Z0-9_-]{1,80}$/.test(x) && out.indexOf(x) === -1) out.push(x);
+    }
+    return out;
+  }
+  function loadLocal() {
+    try {
+      var raw = window.localStorage.getItem(LS_KEY);
+      if (!raw) return [];
+      var obj = JSON.parse(raw);
+      return cleanIds(obj && obj.selectedIds);
+    } catch (e) { return []; }
+  }
+  function saveLocal() {
+    try {
+      window.localStorage.setItem(LS_KEY, JSON.stringify({ selectedIds: state.selected, updatedAt: new Date().toISOString() }));
+    } catch (e) {}
+  }
+  function hasSelected(id) { return state.selected.indexOf(id) !== -1; }
+
+  function render() {
+    var n = state.selected.length;
+    var onLabel = state.subscribed ? ('🔔 알림 켜짐 (' + n + '개)') : null;
+    if (heroBtn) {
+      heroBtn.textContent = onLabel || '🔔 알림 설정';
+      heroBtn.classList.toggle('is-on', !!state.subscribed);
+      heroBtn.setAttribute('aria-pressed', state.subscribed ? 'true' : 'false');
+    }
+    if (btn) {
+      btn.textContent = onLabel || '🔔 알림 켜기';
+      btn.classList.toggle('is-on', !!state.subscribed);
+      btn.setAttribute('aria-pressed', state.subscribed ? 'true' : 'false');
+    }
+    for (var i = 0; i < bellEls.length; i++) {
+      var el = bellEls[i];
+      var on = !!state.subscribed && hasSelected(el.getAttribute('data-bell-id'));
+      el.classList.toggle('is-on', on);
+      el.setAttribute('aria-pressed', on ? 'true' : 'false');
+      el.textContent = on ? '🔔 5분 전 알림 ON' : '🔕 5분 전 알림';
+    }
+  }
+  function setBusy(b) {
+    state.busy = !!b;
+    for (var i = 0; i < bellEls.length; i++) bellEls[i].disabled = state.busy;
+    if (heroBtn) heroBtn.disabled = state.busy;
+    if (btn) btn.disabled = state.busy;
+  }
+  function api(path, body) {
+    return fetch(PUSH_WORKER + path, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify(body)
+    }).then(function (r) {
+      return r.text().then(function (t) {
+        var data = null;
+        try { data = t ? JSON.parse(t) : null; } catch (e) { data = null; }
+        return { status: r.status, ok: r.ok, data: data || {} };
+      });
+    });
+  }
+  function getPushSub() {
+    if (!supported || Notification.permission !== 'granted') return Promise.resolve(null);
     return navigator.serviceWorker.ready
       .then(function (reg) { return reg.pushManager.getSubscription(); })
-      .then(function (sub) { setOn(!!sub); })['catch'](function () {});
+      .catch(function () { return null; });
   }
-
-  btn.hidden = false;
-  if (window.__resceneRefreshInstallRow) window.__resceneRefreshInstallRow();
-  refreshLabel();
-
-  btn.addEventListener('click', function () {
+  function registerSubscription(sub, selectedIds) {
+    var json = sub.toJSON ? sub.toJSON() : { endpoint: sub.endpoint, keys: {} };
+    return api('/subscribe', {
+      endpoint: sub.endpoint,
+      keys: { p256dh: json.keys && json.keys.p256dh, auth: json.keys && json.keys.auth },
+      selectedIds: selectedIds
+    }).then(function (res) {
+      if (!res.ok || !res.data || !res.data.ok) throw new Error('subscribe failed');
+      state.subscribed = true;
+      state.endpoint = sub.endpoint;
+      state.selected = cleanIds(res.data.selectedIds);
+      saveLocal();
+      return res.data;
+    });
+  }
+  function subscribeNew(selectedIds) {
+    return navigator.serviceWorker.ready.then(function (reg) {
+      return reg.pushManager.getSubscription().then(function (existing) {
+        if (existing) return existing;
+        return fetch(PUSH_WORKER + '/vapid-public-key')
+          .then(function (r) { return r.json(); })
+          .then(function (data) {
+            if (!data || !data.publicKey) throw new Error('vapid key missing');
+            return reg.pushManager.subscribe({
+              userVisibleOnly: true,
+              applicationServerKey: urlBase64ToUint8Array(data.publicKey)
+            });
+          });
+      }).then(function (sub) { return registerSubscription(sub, selectedIds); });
+    });
+  }
+  function ensurePermission() {
     if (isIOS() && !isStandalone()) {
       toast('아이폰은 홈 화면에 추가한 앱에서 열어야 알림을 켤 수 있어요.');
-      return;
+      return Promise.reject('notice-shown-ios');
+    }
+    if (!supported) {
+      toast('이 브라우저에서는 앱 알림을 켤 수 없어요. 크롬·갤럭시 기본 브라우저나 홈 화면에 추가한 앱에서 열어 주세요.');
+      return Promise.reject('notice-shown-unsupported');
     }
     if (Notification.permission === 'denied') {
       toast('알림이 차단되어 있어요. 브라우저·앱 사이트 설정에서 알림을 허용으로 바꿔 주세요.');
-      return;
+      return Promise.reject('notice-shown-denied');
     }
     var permissionRequest;
     if (Notification.permission === 'granted') {
@@ -5569,59 +5752,168 @@ if ('serviceWorker' in navigator) {
       try { permissionRequest = Notification.requestPermission(); } catch (e) { permissionRequest = null; }
       if (!permissionRequest || !permissionRequest.then) permissionRequest = Promise.resolve(Notification.permission);
     }
-    permissionRequest.then(function (perm) {
+    return permissionRequest.then(function (perm) {
       if (perm !== 'granted') {
         toast('알림 권한이 허용되지 않았어요. 사이트 설정에서 알림을 허용으로 바꿔 주세요.');
+        throw 'notice-shown-not-granted';
+      }
+      return 'granted';
+    });
+  }
+  function noticeShown(err) {
+    return typeof err === 'string' && err.indexOf('notice-shown-') === 0;
+  }
+  function syncFromServer(sub) {
+    return api('/my-preferences', { endpoint: sub.endpoint }).then(function (res) {
+      if (res.status !== 200 || !res.data || !res.data.ok) return;
+      if (res.data.subscribed) {
+        state.selected = cleanIds(res.data.selectedIds);
+        saveLocal();
         return;
       }
-      return navigator.serviceWorker.ready.then(function (reg) {
-        return reg.pushManager.getSubscription().then(function (existing) {
-          if (existing) {
-            if (!window.confirm('알림을 끌까요? 끄면 본방·마감 전에 오는 띵동 알림이 오지 않아요.')) return;
-            var endpoint = existing.endpoint;
-            return existing.unsubscribe().then(function () {
-              return fetch(PUSH_WORKER + '/unsubscribe', {
-                method: 'POST',
-                headers: { 'Content-Type': 'application/json' },
-                body: JSON.stringify({ endpoint: endpoint })
-              })['catch'](function () {});
-            }).then(function () {
-              setOn(false);
-              toast('알림을 껐어요. 다시 켜고 싶으면 🔔 알림 켜기를 눌러 주세요.');
-            });
-          }
-          return fetch(PUSH_WORKER + '/vapid-public-key')
-            .then(function (r) { return r.json(); })
-            .then(function (data) {
-              if (!data || !data.publicKey) throw new Error('vapid key missing');
-              return reg.pushManager.subscribe({
-                userVisibleOnly: true,
-                applicationServerKey: urlBase64ToUint8Array(data.publicKey)
-              });
-            })
-            .then(function (sub) {
-              var json = sub.toJSON ? sub.toJSON() : { endpoint: sub.endpoint, keys: {} };
-              return fetch(PUSH_WORKER + '/subscribe', {
-                method: 'POST',
-                headers: { 'Content-Type': 'application/json' },
-                body: JSON.stringify({
-                  endpoint: sub.endpoint,
-                  keys: { p256dh: json.keys && json.keys.p256dh, auth: json.keys && json.keys.auth }
-                })
-              }).then(function (r) { if (!r.ok) throw new Error('subscribe failed'); return r.json(); }).then(function () {
-                setOn(true);
-                toast('알림이 켜졌어요! 본방·마감 전에 띵동 알려 드릴게요.');
-              });
-            });
-        });
-      });
-    })['catch'](function () {
-      toast('알림을 켜지 못했어요. 잠시 뒤 다시 시도해 주세요.');
+      /* 서버에 구독 기록이 없으면(만료·초기화) 지금 브라우저 구독 + 로컬 선택값으로 다시 등록 */
+      return registerSubscription(sub, state.selected);
     });
-  });
-  document.addEventListener('visibilitychange', function () {
-    if (!document.hidden) refreshLabel();
-  });
+  }
+  function refreshFromBrowser() {
+    return getPushSub().then(function (sub) {
+      if (!sub) {
+        state.subscribed = false;
+        state.endpoint = null;
+        render();
+        return;
+      }
+      state.subscribed = true;
+      state.endpoint = sub.endpoint;
+      render();
+      return syncFromServer(sub).then(function () { render(); }).catch(function () {});
+    });
+  }
+
+  function onNotifyClick() {
+    if (state.busy) return;
+    if (state.subscribed) {
+      var n = state.selected.length;
+      var msg = n > 0
+        ? '현재 ' + n + '개 일정의 5분 전 알림이 켜져 있어요. 전체 알림을 끌까요?'
+        : '알림이 켜져 있어요. 전체 알림을 끌까요?';
+      if (!window.confirm(msg)) return;
+      setBusy(true);
+      navigator.serviceWorker.ready
+        .then(function (reg) { return reg.pushManager.getSubscription(); })
+        .then(function (sub) {
+          if (!sub) return;
+          var endpoint = sub.endpoint;
+          return sub.unsubscribe().then(function () {
+            return api('/unsubscribe', { endpoint: endpoint }).catch(function () {});
+          });
+        })
+        .then(function () {
+          state.subscribed = false;
+          state.endpoint = null;
+          state.selected = [];
+          saveLocal();
+          render();
+          toast('알림을 껐어요. 다시 켜고 싶으면 🔔 알림 설정을 눌러 주세요.');
+        })
+        .catch(function () {
+          toast('알림을 끄지 못했어요. 잠시 뒤 다시 시도해 주세요.');
+        })
+        .then(function () { setBusy(false); });
+      return;
+    }
+    setBusy(true);
+    ensurePermission()
+      .then(function () { return subscribeNew(state.selected.slice()); })
+      .then(function () {
+        render();
+        var count = state.selected.length;
+        toast(count > 0
+          ? '알림이 켜졌어요! 켜 둔 ' + count + '개 일정은 시작 5분 전에 띵동 알려 드릴게요.'
+          : '알림이 켜졌어요! 원하는 일정의 ‘🔕 5분 전 알림’ 버튼을 눌러 골라 주세요.');
+      })
+      .catch(function (err) {
+        if (!noticeShown(err)) toast('알림을 켜지 못했어요. 잠시 뒤 다시 시도해 주세요.');
+      })
+      .then(function () { setBusy(false); });
+  }
+
+  function onBellClick(el) {
+    if (state.busy) return;
+    var id = el.getAttribute('data-bell-id');
+    if (!id) return;
+    var isOn = !!state.subscribed && hasSelected(id);
+    if (!isOn) {
+      var nextIds = state.selected.slice();
+      if (nextIds.indexOf(id) === -1) nextIds.push(id);
+      setBusy(true);
+      var work;
+      if (state.subscribed) {
+        work = api('/preferences', { endpoint: state.endpoint, selectedIds: nextIds }).then(function (res) {
+          if (res.status === 404) return subscribeNew(nextIds);
+          if (!res.ok || !res.data || !res.data.ok) throw new Error('preferences failed');
+          state.selected = cleanIds(res.data.selectedIds);
+          saveLocal();
+          return res.data;
+        });
+      } else {
+        work = ensurePermission().then(function () { return subscribeNew(nextIds); });
+      }
+      work.then(function () {
+        render();
+        toast('이 일정 5분 전 알림을 켰어요! 시작 5분 전에 띵동 알려 드릴게요.');
+      }).catch(function (err) {
+        if (!noticeShown(err)) toast('알림 설정을 저장하지 못했어요. 잠시 뒤 다시 시도해 주세요.');
+      }).then(function () { setBusy(false); });
+      return;
+    }
+    var remaining = state.selected.filter(function (x) { return x !== id; });
+    setBusy(true);
+    api('/preferences', { endpoint: state.endpoint, selectedIds: remaining }).then(function (res) {
+      if (res.status === 404) {
+        state.subscribed = false;
+        state.endpoint = null;
+        state.selected = remaining;
+        saveLocal();
+        return;
+      }
+      if (!res.ok || !res.data || !res.data.ok) throw new Error('preferences failed');
+      state.selected = cleanIds(res.data.selectedIds);
+      saveLocal();
+    }).then(function () {
+      render();
+      toast('이 일정 알림을 껐어요.');
+    }).catch(function () {
+      toast('알림 설정을 저장하지 못했어요. 잠시 뒤 다시 시도해 주세요.');
+    }).then(function () { setBusy(false); });
+  }
+
+  for (var i = 0; i < bellEls.length; i++) {
+    (function (el) {
+      el.addEventListener('click', function () { onBellClick(el); });
+    })(bellEls[i]);
+  }
+  if (heroBtn) heroBtn.addEventListener('click', onNotifyClick);
+  if (btn) btn.addEventListener('click', onNotifyClick);
+
+  state.selected = loadLocal();
+  render();
+
+  if (!supported) {
+    if (btn) btn.hidden = true;
+    if (heroBtn) heroBtn.hidden = true;
+  } else {
+    if (btn) btn.hidden = false;
+    if (heroBtn) heroBtn.hidden = false;
+  }
+  if (window.__resceneRefreshInstallRow) window.__resceneRefreshInstallRow();
+
+  if (supported) {
+    refreshFromBrowser();
+    document.addEventListener('visibilitychange', function () {
+      if (!document.hidden && !state.busy) refreshFromBrowser();
+    });
+  }
 })();
 </script>
 </body>

@@ -1,22 +1,51 @@
 {
-  "updatedAt": "2027-01-02T16:25:00+09:00",
-  "note": "리센느 보드 웹 푸시 예약 알림 목록. Cloudflare Worker rescene-push의 Cron(매 10분)이 fireAt 이후 30분 안에 한 번만 발송합니다. 지난 항목은 지워도 되고, 남겨도 다시 울리지 않습니다.",
+  "updatedAt": "2027-01-02T18:05:00+09:00",
+  "note": "리센느 보드 웹 푸시 일정별 5분 전 알림 목록 (v1.7.119). Cloudflare Worker rescene-push의 Cron(매 1분)이 fireAt 이후 15분 안에 한 번만 발송합니다. 모든 항목은 optIn: true = 기본 꺼짐이며, 보드에서 그 일정의 ‘🔕 5분 전 알림’을 켠 사용자에게만 발송됩니다. (optIn: false 로 명시한 항목만 전체 구독자 브로드캐스트) 지난 항목은 지워도 되고, 남겨도 다시 울리지 않습니다.",
   "items": [
     {
       "id": "20270102-junchamshi-431",
-      "fireAt": "2027-01-02T22:40:00+09:00",
-      "title": "📺 오늘 밤 11:10 전참시 431회!",
-      "body": "리센느 완전체 출연 · 30분 뒤 MBC 본방 시작해요.",
+      "fireAt": "2027-01-02T23:05:00+09:00",
+      "optIn": true,
+      "title": "📺 5분 뒤 전참시 431회 본방!",
+      "body": "23:10 MBC 리센느 완전체 출연 시작해요.",
       "url": "/rescene-board/",
       "tag": "junchamshi-431"
     },
     {
-      "id": "20270103-vote-deadline",
-      "fireAt": "2027-01-03T18:00:00+09:00",
-      "title": "🗳️ 오늘 마감 투표 2종!",
-      "body": "골든디스크 최애돌 인기상 · 멜론 주간인기상 12월 5주차 마감일이에요.",
+      "id": "20270110-goldendisc-day2",
+      "fireAt": "2027-01-10T19:55:00+09:00",
+      "optIn": true,
+      "title": "🏆 5분 뒤 골든디스크 DAY 2!",
+      "body": "20:00 KST 본식 시작해요 (JTBC2·PRIZM·ABEMA·TVBS).",
       "url": "/rescene-board/",
-      "tag": "vote-20270103"
+      "tag": "goldendisc-day2"
+    },
+    {
+      "id": "20270116-dawards-2027",
+      "fireAt": "2027-01-16T15:55:00+09:00",
+      "optIn": true,
+      "title": "🏆 5분 뒤 디 어워즈 2027!",
+      "body": "16:00 레드카펫 · 17:30 본식 시작해요.",
+      "url": "/rescene-board/",
+      "tag": "dawards-2027"
+    },
+    {
+      "id": "20270131-musicndrama-fansign",
+      "fireAt": "2027-01-31T17:55:00+09:00",
+      "optIn": true,
+      "title": "✍️ 5분 뒤 뮤직앤드라마 팬사인회!",
+      "body": "18:00 1부 대면 팬사인회 시작해요.",
+      "url": "/rescene-board/",
+      "tag": "musicndrama-fansign"
+    },
+    {
+      "id": "20270219-concert-seoul-d1",
+      "fireAt": "2027-02-19T19:55:00+09:00",
+      "optIn": true,
+      "title": "🎤 5분 뒤 리센느 첫콘 1일차!",
+      "body": "20:00 올림픽공원 올림픽홀 공연 시작해요.",
+      "url": "/rescene-board/",
+      "tag": "concert-seoul-d1"
     }
   ]
 }
