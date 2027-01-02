@@ -1,0 +1,22 @@
+{
+  "updatedAt": "2027-01-02T16:25:00+09:00",
+  "note": "리센느 보드 웹 푸시 예약 알림 목록. Cloudflare Worker rescene-push의 Cron(매 10분)이 fireAt 이후 30분 안에 한 번만 발송합니다. 지난 항목은 지워도 되고, 남겨도 다시 울리지 않습니다.",
+  "items": [
+    {
+      "id": "20270102-junchamshi-431",
+      "fireAt": "2027-01-02T22:40:00+09:00",
+      "title": "📺 오늘 밤 11:10 전참시 431회!",
+      "body": "리센느 완전체 출연 · 30분 뒤 MBC 본방 시작해요.",
+      "url": "/rescene-board/",
+      "tag": "junchamshi-431"
+    },
+    {
+      "id": "20270103-vote-deadline",
+      "fireAt": "2027-01-03T18:00:00+09:00",
+      "title": "🗳️ 오늘 마감 투표 2종!",
+      "body": "골든디스크 최애돌 인기상 · 멜론 주간인기상 12월 5주차 마감일이에요.",
+      "url": "/rescene-board/",
+      "tag": "vote-20270103"
+    }
+  ]
+}

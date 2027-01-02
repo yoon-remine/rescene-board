@@ -1,10 +1,12 @@
-/* 리센느 보드 서비스워커 (v1.7.105 · PWA)
+/* 리센느 보드 서비스워커 (v1.7.117 · PWA + 🔔 웹 푸시)
    - HTML 문서(내비게이션·*.html): Network-First → 배포 즉시 최신본, 오프라인일 때만 캐시 폴백
    - 정적 자산(manifest·아이콘·assets/*): Stale-While-Revalidate(캐시 우선 + 백그라운드 갱신)
    - 외부 도메인(YouTube, 폰트 CDN, 이미지 CDN 등) 요청은 가로채지 않고 그대로 통과
+   - push: Cloudflare Worker(rescene-push)가 보낸 JSON { title, body, url, tag }로 알림 표시
+   - notificationclick: 이미 열린 /rescene-board/ 창을 포커스하거나 새 창으로 이동
 */
 const CACHE_PREFIX = 'rescene-board-';
-const CACHE_NAME = 'rescene-board-v1';
+const CACHE_NAME = 'rescene-board-v2';
 const SCOPE = '/rescene-board/';
 
 /* 첫 설치 시 미리 받아 둘 핵심 자산 (오프라인에서도 바로 열리도록) */
@@ -131,4 +133,45 @@ self.addEventListener('fetch', (event) => {
   } else {
     event.respondWith(staleWhileRevalidate(event, request));
   }
+});
+
+/* ---------- Web Push 수신 (v1.7.117 · 🔔 알림) ---------- */
+self.addEventListener('push', (event) => {
+  let data = {};
+  try {
+    if (event.data) data = event.data.json();
+  } catch (err) {
+    try { data = { body: event.data.text() }; } catch (e) { data = {}; }
+  }
+  if (!data || typeof data !== 'object') data = {};
+  const title = data.title || '🔔 리센느 보드 알림';
+  const body = data.body || '';
+  const url = data.url || '/rescene-board/';
+  const tag = data.tag || 'rescene-board';
+  event.waitUntil(
+    self.registration.showNotification(title, {
+      body: body,
+      icon: '/rescene-board/assets/icon-192.png',
+      badge: '/rescene-board/assets/icon-192.png',
+      tag: tag,
+      data: { url: url }
+    })
+  );
+});
+
+/* ---------- 알림 탭: 열린 보드 창 포커스 → 없으면 새 창 ---------- */
+self.addEventListener('notificationclick', (event) => {
+  event.notification.close();
+  const targetUrl = (event.notification.data && event.notification.data.url) || '/rescene-board/';
+  event.waitUntil(
+    self.clients.matchAll({ type: 'window', includeUncontrolled: true }).then((clientList) => {
+      for (const client of clientList) {
+        if (client.url.indexOf('/rescene-board/') !== -1 && 'focus' in client) {
+          return client.focus();
+        }
+      }
+      if (self.clients.openWindow) return self.clients.openWindow(targetUrl);
+      return undefined;
+    })
+  );
 });

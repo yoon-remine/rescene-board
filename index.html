@@ -1907,7 +1907,9 @@
   /* v1.7.105 · PWA 홈 화면 설치 버튼 + 미지원 환경 2줄 안내 토스트 */
   .install-row {
     display: flex;
+    flex-wrap: wrap;
     justify-content: center;
+    gap: 8px;
     margin-top: 10px;
   }
   .install-row[hidden] { display: none; }
@@ -1932,6 +1934,16 @@
   .install-btn:hover { background: var(--accent-soft); }
   .install-btn:active { transform: translateY(1px); }
   .install-btn[hidden] { display: none; }
+  /* v1.7.117 · 🔔 웹 푸시 알림 버튼 + 안내 토스트 */
+  .install-btn.push-btn.is-on {
+    background: var(--accent-soft);
+    border-color: var(--accent-text);
+  }
+  .install-guide.push-toast {
+    padding: 10px 14px;
+    text-align: center;
+    line-height: 1.5;
+  }
   .install-guide {
     position: fixed;
     left: 50%;
@@ -2010,9 +2022,9 @@
             </span>
           </div>
         </div>
-        <div class="last-checked" id="lastChecked" data-updated="2027-01-02T15:30:00+09:00">
+        <div class="last-checked" id="lastChecked" data-updated="2027-01-02T16:25:00+09:00">
           <span class="pulse-dot" aria-hidden="true"></span>
-          <span>마지막 확인 · 2027.01.02 15:30 KST</span>
+          <span>마지막 확인 · 2027.01.02 16:25 KST</span>
         </div>
         <div class="hero-nav-links">
           <a class="archive-link" href="archive.html">📖 지난 기록 · 리센느 연대기 →</a>
@@ -2039,7 +2051,7 @@
         <div class="stat-lbl">굿즈·콜라보</div>
       </div>
       <div class="stat-box" data-goto="videos" role="button" tabindex="0">
-        <div class="stat-val" id="videoCount">81</div>
+        <div class="stat-val" id="videoCount">82</div>
         <div class="stat-lbl">영상·무대</div>
       </div>
     </div>
@@ -3194,12 +3206,27 @@
         <span class="pill pink">바로 재생 지원</span>
       </div>
       <div class="filter-bar" data-filter-group="videos">
-        <button type="button" class="filter-btn active" data-filter="all">전체 (81)</button>
+        <button type="button" class="filter-btn active" data-filter="all">전체 (82)</button>
         <button type="button" class="filter-btn" data-filter="stage">🎵 무대·라이브 (28)</button>
         <button type="button" class="filter-btn" data-filter="tv">📺 예능·방송 (18)</button>
-        <button type="button" class="filter-btn" data-filter="official">💜 자컨·콜라보 (35)</button>
+        <button type="button" class="filter-btn" data-filter="official">💜 자컨·콜라보 (36)</button>
       </div>
       <div class="vid-grid">
+        <div class="vid-card" data-cat="official" data-vid="0GEAgUgAuXA" data-url="https://www.youtube.com/watch?v=0GEAgUgAuXA">
+          <button type="button" class="vid-thumb" aria-label="영상 재생">
+            <img src="https://i.ytimg.com/vi/0GEAgUgAuXA/hqdefault.jpg" alt="되고파 2027년 네 최애" loading="lazy">
+            <span class="vid-play">▶</span>
+          </button>
+          <div class="vid-body">
+            <div class="vid-meta"><span class="src-badge official">공식</span><span>2027.01.02 공개 · RESCENE</span></div>
+            <div class="vid-title">되고파 2027년 네 최애</div>
+            <div class="vid-desc">리센느 공식 유튜브 단체 쇼츠 (멤버 전원)</div>
+            <div class="vid-actions">
+              <button type="button" class="vid-watch-btn">▶ 보드에서 바로 보기</button>
+              <a class="src-link" href="https://www.youtube.com/shorts/0GEAgUgAuXA" target="_blank" rel="noopener">유튜브 열기 ↗</a>
+            </div>
+          </div>
+        </div>
         <div class="vid-card" data-cat="official" data-vid="gpXY-7dB3B8" data-url="https://www.youtube.com/watch?v=gpXY-7dB3B8">
           <button type="button" class="vid-thumb" aria-label="영상 재생">
             <img src="https://i.ytimg.com/vi/gpXY-7dB3B8/hqdefault.jpg" alt="2026 아니고 이제 2027" loading="lazy">
@@ -4453,17 +4480,19 @@
 
   <div class="footer-note">
     1인 제작 · 운영: <strong>@yoon___remine</strong> (IG·Threads) / <strong>@윤승-z6i</strong> (YouTube)<br>
-    2027.01.02 00:04 KST 기준 확인 · 검증 완료 · 모든 항목에 공식 공지/기사/판매처 출처를 함께 표기했습니다.<br>
+    2027.01.02 16:25 KST 기준 확인 · 검증 완료 · 모든 항목에 공식 공지/기사/판매처 출처를 함께 표기했습니다.<br>
     이 페이지는 리마인이 만든 비공식 팬 페이지입니다. 일정은 변경될 수 있으니 공식 공지를 함께 확인해 주세요. 오류 제보 환영합니다.<br>
     본 보드는 상업적 이용 없이 팬심으로 1인 운영 중인 비영리 팬 페이지입니다. 권리자 요청 시 해당 자료는 즉시 삭제·조치하겠습니다.<br>
     <a class="footer-archive-link" href="archive.html">📖 지난 기록 · 리센느 연대기 보기 →</a>
     · <a class="footer-archive-link footer-calendar-link" href="calendar.html">🗓️ 월간 캘린더 보기 →</a>
   </div>
 
-  <!-- v1.7.105 · PWA: 홈 화면에 앱처럼 설치 (standalone이면 숨김) -->
+  <!-- v1.7.105 · PWA: 홈 화면에 앱처럼 설치 (standalone이면 숨김) · v1.7.117 · 🔔 웹 푸시 알림 -->
   <div class="install-row" id="installRow" hidden>
     <button type="button" class="install-btn" id="installAppBtn">📲 앱으로 설치</button>
+    <button type="button" class="install-btn push-btn" id="notifyBtn" aria-pressed="false" hidden>🔔 알림 켜기</button>
   </div>
+  <div class="install-guide push-toast" id="pushToast" role="status" aria-live="polite" hidden></div>
   <div class="install-guide" id="installGuide" role="status" aria-live="polite" hidden>
     <button type="button" class="install-guide-close" id="installGuideClose" aria-label="안내 닫기">✕</button>
     <div class="install-guide-line">📱 <strong>아이폰</strong> — 사파리 아래 <strong>공유</strong> 버튼 → <strong>홈 화면에 추가</strong></div>
@@ -5376,6 +5405,7 @@
   var guideClose = document.getElementById('installGuideClose');
   var deferredPrompt = null;
   var guideTimer = null;
+  var installedNow = false;
 
   function isStandalone() {
     return (window.matchMedia && window.matchMedia('(display-mode: standalone)').matches) ||
@@ -5393,10 +5423,14 @@
   }
   function refreshBtn() {
     var standalone = isStandalone();
-    if (btn) btn.hidden = standalone;
-    if (row) row.hidden = standalone;
+    var hideInstall = standalone || installedNow;
+    if (btn) btn.hidden = hideInstall;
+    var notifyBtn = document.getElementById('notifyBtn');
+    var notifyVisible = !!(notifyBtn && !notifyBtn.hidden);
+    if (row) row.hidden = hideInstall && !notifyVisible;
     if (standalone) hideGuide();
   }
+  window.__resceneRefreshInstallRow = refreshBtn;
 
   window.addEventListener('beforeinstallprompt', function (e) {
     e.preventDefault();
@@ -5406,9 +5440,9 @@
 
   window.addEventListener('appinstalled', function () {
     deferredPrompt = null;
+    installedNow = true;
     hideGuide();
-    if (btn) btn.hidden = true;
-    if (row) row.hidden = true;
+    refreshBtn();
   });
 
   if (btn) {
@@ -5422,8 +5456,8 @@
             p.userChoice.then(function (choice) {
               if (choice && choice.outcome === 'accepted') {
                 hideGuide();
-                if (btn) btn.hidden = true;
-                if (row) row.hidden = true;
+                installedNow = true;
+                refreshBtn();
               }
             })['catch'](function () {});
           }
@@ -5454,6 +5488,126 @@ if ('serviceWorker' in navigator) {
     navigator.serviceWorker.register('/rescene-board/sw.js')['catch'](function () {});
   });
 }
+</script>
+<script>
+/* v1.7.117 · 🔔 웹 푸시 알림 (Cloudflare Worker rescene-push + VAPID, 앱을 닫아도 띵동) */
+(function () {
+  'use strict';
+  var PUSH_WORKER = 'https://rescene-push.safy54910.workers.dev';
+  var btn = document.getElementById('notifyBtn');
+  var toastEl = document.getElementById('pushToast');
+  if (!btn) return;
+  var supported = ('serviceWorker' in navigator) && ('PushManager' in window) && ('Notification' in window) && window.isSecureContext;
+  if (!supported) { btn.hidden = true; return; }
+  var toastTimer = null;
+
+  function isStandalone() {
+    return (window.matchMedia && window.matchMedia('(display-mode: standalone)').matches) || window.navigator.standalone === true;
+  }
+  function isIOS() {
+    return /iP(hone|ad|od)/.test(navigator.userAgent) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
+  }
+  function toast(msg) {
+    if (!toastEl) return;
+    toastEl.textContent = msg;
+    toastEl.hidden = false;
+    if (toastTimer) clearTimeout(toastTimer);
+    toastTimer = setTimeout(function () { toastEl.hidden = true; }, 6500);
+  }
+  function setOn(on) {
+    btn.textContent = on ? '🔔 알림 켜짐' : '🔔 알림 켜기';
+    btn.classList.toggle('is-on', !!on);
+    btn.setAttribute('aria-pressed', on ? 'true' : 'false');
+  }
+  function urlBase64ToUint8Array(base64String) {
+    var padding = '='.repeat((4 - (base64String.length % 4)) % 4);
+    var base64 = (base64String + padding).replace(/-/g, '+').replace(/_/g, '/');
+    var raw = atob(base64);
+    var out = new Uint8Array(raw.length);
+    for (var i = 0; i < raw.length; i++) out[i] = raw.charCodeAt(i);
+    return out;
+  }
+  function refreshLabel() {
+    if (Notification.permission !== 'granted') { setOn(false); return Promise.resolve(); }
+    return navigator.serviceWorker.ready
+      .then(function (reg) { return reg.pushManager.getSubscription(); })
+      .then(function (sub) { setOn(!!sub); })['catch'](function () {});
+  }
+
+  btn.hidden = false;
+  if (window.__resceneRefreshInstallRow) window.__resceneRefreshInstallRow();
+  refreshLabel();
+
+  btn.addEventListener('click', function () {
+    if (isIOS() && !isStandalone()) {
+      toast('아이폰은 홈 화면에 추가한 앱에서 열어야 알림을 켤 수 있어요.');
+      return;
+    }
+    if (Notification.permission === 'denied') {
+      toast('알림이 차단되어 있어요. 브라우저·앱 사이트 설정에서 알림을 허용으로 바꿔 주세요.');
+      return;
+    }
+    var permissionRequest;
+    if (Notification.permission === 'granted') {
+      permissionRequest = Promise.resolve('granted');
+    } else {
+      try { permissionRequest = Notification.requestPermission(); } catch (e) { permissionRequest = null; }
+      if (!permissionRequest || !permissionRequest.then) permissionRequest = Promise.resolve(Notification.permission);
+    }
+    permissionRequest.then(function (perm) {
+      if (perm !== 'granted') {
+        toast('알림 권한이 허용되지 않았어요. 사이트 설정에서 알림을 허용으로 바꿔 주세요.');
+        return;
+      }
+      return navigator.serviceWorker.ready.then(function (reg) {
+        return reg.pushManager.getSubscription().then(function (existing) {
+          if (existing) {
+            if (!window.confirm('알림을 끌까요? 끄면 본방·마감 전에 오는 띵동 알림이 오지 않아요.')) return;
+            var endpoint = existing.endpoint;
+            return existing.unsubscribe().then(function () {
+              return fetch(PUSH_WORKER + '/unsubscribe', {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify({ endpoint: endpoint })
+              })['catch'](function () {});
+            }).then(function () {
+              setOn(false);
+              toast('알림을 껐어요. 다시 켜고 싶으면 🔔 알림 켜기를 눌러 주세요.');
+            });
+          }
+          return fetch(PUSH_WORKER + '/vapid-public-key')
+            .then(function (r) { return r.json(); })
+            .then(function (data) {
+              if (!data || !data.publicKey) throw new Error('vapid key missing');
+              return reg.pushManager.subscribe({
+                userVisibleOnly: true,
+                applicationServerKey: urlBase64ToUint8Array(data.publicKey)
+              });
+            })
+            .then(function (sub) {
+              var json = sub.toJSON ? sub.toJSON() : { endpoint: sub.endpoint, keys: {} };
+              return fetch(PUSH_WORKER + '/subscribe', {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify({
+                  endpoint: sub.endpoint,
+                  keys: { p256dh: json.keys && json.keys.p256dh, auth: json.keys && json.keys.auth }
+                })
+              }).then(function (r) { if (!r.ok) throw new Error('subscribe failed'); return r.json(); }).then(function () {
+                setOn(true);
+                toast('알림이 켜졌어요! 본방·마감 전에 띵동 알려 드릴게요.');
+              });
+            });
+        });
+      });
+    })['catch'](function () {
+      toast('알림을 켜지 못했어요. 잠시 뒤 다시 시도해 주세요.');
+    });
+  });
+  document.addEventListener('visibilitychange', function () {
+    if (!document.hidden) refreshLabel();
+  });
+})();
 </script>
 </body>
 </html>
