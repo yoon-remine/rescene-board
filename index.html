@@ -486,8 +486,25 @@
     background: #ffedd5;
     border: 1px solid #fed7aa;
     color: #c2410c;
+    text-decoration: none;
     white-space: nowrap;
     transition: background 0.15s ease, border-color 0.15s ease;
+  }
+
+  /* v1.7.120 · 오늘 챙길 것 항목의 5분 전 알림 버튼 (같은 data-bell-id 는 다가오는 일정 토글과 한 몸으로 동기화) */
+  .today-item .bell-row {
+    margin-top: 4px;
+    gap: 5px;
+  }
+
+  .today-item .bell-row .today-go {
+    align-self: center;
+    margin-top: 0;
+  }
+
+  .today-item .bell-row .bell-toggle {
+    padding: 3px 10px;
+    font-size: 11px;
   }
 
   .today-item.today-link:active .today-go,
@@ -2211,13 +2228,16 @@
       <div class="today-date">2027.01.02 (토)</div>
     </div>
     <div class="today-list">
-      <a class="today-item today-link" href="https://www.youtube.com/watch?v=xvwckL3vx10" target="_blank" rel="noopener noreferrer">
+      <div class="today-item">
         <span class="today-tag">📺 오늘 23:10 방송</span>
         <div class="today-name">MBC 〈전지적 참견 시점〉 431회 리센느 출연</div>
         <div class="ev-meta-chip">🎬 방송 · D-DAY · 꿈을 향한 리센느의 여정</div>
         <div class="today-sub">오늘(1/2 토) 23:10 MBC 본방송 · 가오슝 야시장 선공개 영상 공개</div>
-        <span class="today-go">선공개 보기 ↗</span>
-      </a>
+        <div class="bell-row">
+          <button type="button" class="bell-toggle js-bell-toggle" data-bell-id="20270102-junchamshi-431" aria-pressed="false">🔕 5분 전 알림</button>
+          <a class="today-go" href="https://www.youtube.com/watch?v=xvwckL3vx10" target="_blank" rel="noopener noreferrer">선공개 보기 ↗</a>
+        </div>
+      </div>
       <a class="today-item today-link" href="https://awards.hanteo.com/" target="_blank" rel="noopener noreferrer">
         <span class="today-tag vote">🗳️ 본상 2차(파이널)</span>
         <div class="today-name">한터뮤직어워즈 2026 본상 투표 2차 (음총팀: 본상 집중)</div>
@@ -2485,6 +2505,9 @@
           <div class="tl-info">
             <div class="tl-title">CU 리센느 호빵 3종 1차 점포 출시 &amp; 포켓CU 예약구매</div>
             <div class="tl-desc">평일 14:00 오픈 (주말 미진행 · 소진 시 조기 종료) · 1차 12/22(화)~1/1(금): 미나미 고기가득 야호빵·리브&amp;제나 매콤 소세지호빵(12/23 점포 출시) · 2차 12/29(화)~1/8(금): 원이&amp;메이 달구마 단팥호빵(12/30 점포 출시)</div>
+            <div class="bell-row">
+              <button type="button" class="bell-toggle js-bell-toggle" data-bell-id="cu-hobbang-preorder" aria-pressed="false" data-label-off="🔕 평일 13:55 알림 (~1/8)" data-label-on="🔔 평일 13:55 알림 ON (~1/8)" data-toast-on="평일 13:55 알림을 켰어요! 1/8(금)까지 평일 오픈 5분 전에 알려 드릴게요.">🔕 평일 13:55 알림 (~1/8)</button>
+            </div>
             <div class="src-row">
               <span class="src-badge official">공식</span>
               <a class="src-link" href="https://x.com/BGFretail/status/2134609848709091827" target="_blank" rel="noopener">BGF리테일 공식 X 공지 ↗</a>
@@ -2500,6 +2523,9 @@
           <div class="tl-info">
             <div class="tl-title">CU 리센느 삼각김밥 6종 포켓CU 예약구매 앵콜 연장 (위클리팝업)</div>
             <div class="tl-desc">12/28(월)~2027.01.29(금) 평일 11:00 재입고 오픈 (주말 미진행 · 일별 준비수량 소진 시 조기 마감) · 각 1,800원 · 12/28(월)~ 원이 콘치즈참치·제나 불닭마요참치(12/29 화 오프라인 출시) · 1/4(월)~ 미나미 쇼가야키·메이 삼겹김치(1/5 화 출시) · 1/11(월)~ 리브 마라삼겹·원이 해물짬뽕(1/12 화 출시) · 배너 캡처 확인(포켓CU 앱 위클리팝업)</div>
+            <div class="bell-row">
+              <button type="button" class="bell-toggle js-bell-toggle" data-bell-id="cu-kimbap-preorder" aria-pressed="false" data-label-off="🔕 평일 10:55 알림 (~1/29)" data-label-on="🔔 평일 10:55 알림 ON (~1/29)" data-toast-on="평일 10:55 알림을 켰어요! 1/29(금)까지 평일 오픈 5분 전에 알려 드릴게요.">🔕 평일 10:55 알림 (~1/29)</button>
+            </div>
             <div class="src-row">
               <span class="src-badge community">제보</span>
               <a class="src-link" href="https://gall.dcinside.com/mgallery/board/view/?id=rescene1&amp;no=1259037" target="_blank" rel="noopener">디시 배너 캡처 ↗</a>
@@ -5595,7 +5621,8 @@ if ('serviceWorker' in navigator) {
 </script>
 <script>
 /* v1.7.117 · 🔔 웹 푸시 알림 (Cloudflare Worker rescene-push + VAPID, 앱을 닫아도 띵동)
-   v1.7.119 · 상단 🔔 알림 설정 버튼 + 일정별 5분 전 알림 토글(기본 꺼짐 · 사용자가 켠 일정만) */
+   v1.7.119 · 상단 🔔 알림 설정 버튼 + 일정별 5분 전 알림 토글(기본 꺼짐 · 사용자가 켠 일정만)
+   v1.7.120 · 🔥 오늘 챙길 것에서도 알림 설정(같은 data-bell-id 는 어느 쪽을 눌러도 함께 켜짐) + 평일 반복 알림 라벨(data-label-on/off · data-toast-on) */
 (function () {
   'use strict';
   var PUSH_WORKER = 'https://rescene-push.safy54910.workers.dev';
@@ -5673,7 +5700,10 @@ if ('serviceWorker' in navigator) {
       var on = !!state.subscribed && hasSelected(el.getAttribute('data-bell-id'));
       el.classList.toggle('is-on', on);
       el.setAttribute('aria-pressed', on ? 'true' : 'false');
-      el.textContent = on ? '🔔 5분 전 알림 ON' : '🔕 5분 전 알림';
+      /* 같은 data-bell-id 를 가진 토글(오늘 챙길 것 ↔ 다가오는 일정)은 모두 같이 바뀐다. */
+      el.textContent = on
+        ? (el.getAttribute('data-label-on') || '🔔 5분 전 알림 ON')
+        : (el.getAttribute('data-label-off') || '🔕 5분 전 알림');
     }
   }
   function setBusy(b) {
@@ -5861,7 +5891,7 @@ if ('serviceWorker' in navigator) {
       }
       work.then(function () {
         render();
-        toast('이 일정 5분 전 알림을 켰어요! 시작 5분 전에 띵동 알려 드릴게요.');
+        toast(el.getAttribute('data-toast-on') || '이 일정 5분 전 알림을 켰어요! 시작 5분 전에 띵동 알려 드릴게요.');
       }).catch(function (err) {
         if (!noticeShown(err)) toast('알림 설정을 저장하지 못했어요. 잠시 뒤 다시 시도해 주세요.');
       }).then(function () { setBusy(false); });

@@ -1,6 +1,6 @@
 {
-  "updatedAt": "2027-01-02T18:05:00+09:00",
-  "note": "리센느 보드 웹 푸시 일정별 5분 전 알림 목록 (v1.7.119). Cloudflare Worker rescene-push의 Cron(매 1분)이 fireAt 이후 15분 안에 한 번만 발송합니다. 모든 항목은 optIn: true = 기본 꺼짐이며, 보드에서 그 일정의 ‘🔕 5분 전 알림’을 켠 사용자에게만 발송됩니다. (optIn: false 로 명시한 항목만 전체 구독자 브로드캐스트) 지난 항목은 지워도 되고, 남겨도 다시 울리지 않습니다.",
+  "updatedAt": "2027-01-02T19:10:00+09:00",
+  "note": "리센느 보드 웹 푸시 5분 전 알림 목록 (v1.7.120). Cloudflare Worker rescene-push의 Cron(매 1분)이 발송 창(15분) 안에 항목당 한 번만 보냅니다. 모든 항목은 optIn: true = 기본 꺼짐이며, 보드에서 그 일정의 ‘🔕 5분 전 알림’을 켠 사용자에게만 발송됩니다. (optIn: false 로 명시한 항목만 전체 구독자 브로드캐스트) ① 1회성 항목은 fireAt(ISO8601) 기준 · sent:<id> 14일 기록. ② 반복 항목은 recur{startDate,endDate,daysOfWeek[0=일..6=토],time,tz:'Asia/Seoul'} 기준 — KST 날짜가 startDate~endDate 안이고 그 요일이면 매일 그 시각에 울리고 sent:<id>:<YYYY-MM-DD> 로 하루 1회만 기록합니다. 지난 항목은 남겨 두어도 다시 울리지 않습니다.",
   "items": [
     {
       "id": "20270102-junchamshi-431",
@@ -46,6 +46,36 @@
       "body": "20:00 올림픽공원 올림픽홀 공연 시작해요.",
       "url": "/rescene-board/",
       "tag": "concert-seoul-d1"
+    },
+    {
+      "id": "cu-hobbang-preorder",
+      "recur": {
+        "startDate": "2026-12-22",
+        "endDate": "2027-01-08",
+        "daysOfWeek": [1, 2, 3, 4, 5],
+        "time": "13:55",
+        "tz": "Asia/Seoul"
+      },
+      "optIn": true,
+      "title": "🥟 5분 뒤 CU 호빵 예약구매 오픈!",
+      "body": "14:00 포켓CU 오픈 시작해요 (평일만 · ~1/8).",
+      "url": "/rescene-board/",
+      "tag": "cu-hobbang-preorder"
+    },
+    {
+      "id": "cu-kimbap-preorder",
+      "recur": {
+        "startDate": "2026-12-28",
+        "endDate": "2027-01-29",
+        "daysOfWeek": [1, 2, 3, 4, 5],
+        "time": "10:55",
+        "tz": "Asia/Seoul"
+      },
+      "optIn": true,
+      "title": "🍙 5분 뒤 CU 삼각김밥 예약구매 오픈!",
+      "body": "11:00 포켓CU 위클리팝업 재입고 시작해요 (평일만 · ~1/29).",
+      "url": "/rescene-board/",
+      "tag": "cu-kimbap-preorder"
     }
   ]
 }
