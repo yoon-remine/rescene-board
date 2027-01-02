@@ -3,6 +3,9 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com data:; img-src 'self' data:; frame-src 'none'; connect-src 'self'; manifest-src 'self'; worker-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'">
+<meta name="robots" content="noai, noimageai">
+<meta name="referrer" content="strict-origin-when-cross-origin">
 <title>🗓️ 리센느 월간 캘린더 — RESCENE · JANUARY 2027</title>
 <meta name="description" content="리센느(RESCENE) 월간 일정 캘린더. 2026년 12월 · 2027년 1월 · 2월의 방송·시상식·팬사인회·콜라보 출시 일정을 파스텔 겨울 포스터 감성으로 한눈에. 실선 = 확정, 점선 = 예정. 공식 출처 링크 포함.">
 <meta property="og:type" content="website">
@@ -1310,7 +1313,12 @@
   function pad2(n) { return (n < 10 ? '0' : '') + n; }
   function esc(s) {
     return String(s == null ? '' : s)
-      .replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
+      .replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;').replace(/'/g, '&#39;');
+  }
+  /* v1.7.131 · 출처 링크는 http(s) URL만 허용(javascript: 등 차단) */
+  function safeHref(u) {
+    var s = String(u == null ? '' : u).trim();
+    return /^https?:\/\//i.test(s) ? s : '#';
   }
   function parseKey(k) { var p = k.split('-'); return { y: parseInt(p[0], 10), m: parseInt(p[1], 10), d: parseInt(p[2], 10) }; }
   function dowOf(k) { var p = parseKey(k); return new Date(Date.UTC(p.y, p.m - 1, p.d)).getUTCDay(); }
@@ -1377,7 +1385,7 @@
       timeTxt = e.timeFull || e.time || '';
     }
     var srcHTML = (e.src || []).map(function(s) {
-      return '<span class="src-badge">' + esc(s[0]) + '</span><a href="' + esc(s[2]) + '" target="_blank" rel="noopener noreferrer">' + esc(s[1]) + '</a>';
+      return '<span class="src-badge">' + esc(s[0]) + '</span><a href="' + esc(safeHref(s[2])) + '" target="_blank" rel="noopener noreferrer">' + esc(s[1]) + '</a>';
     }).join('');
     return '<article class="detail-card tone-' + e.tone + (e.solid ? '' : ' dashed') + (focus ? ' is-focus' : '') + '">'
       + '<div class="dc-top">'

@@ -1,4 +1,4 @@
-/* 리센느 보드 서비스워커 (v1.7.117 · v1.7.119 PWA + 🔔 웹 푸시)
+/* 리센느 보드 서비스워커 (v1.7.117 · v1.7.119 PWA + 🔔 웹 푸시 · v1.7.131 알림 URL 안전 검증)
    - HTML 문서(내비게이션·*.html): Network-First → 배포 즉시 최신본, 오프라인일 때만 캐시 폴백
    - 정적 자산(manifest·아이콘·assets/*): Stale-While-Revalidate(캐시 우선 + 백그라운드 갱신)
    - 외부 도메인(YouTube, 폰트 CDN, 이미지 CDN 등) 요청은 가로채지 않고 그대로 통과
@@ -135,7 +135,21 @@ self.addEventListener('fetch', (event) => {
   }
 });
 
-/* ---------- Web Push 수신 (v1.7.117 · 🔔 알림 / v1.7.119 · renotify·vibrate 보강) ---------- */
+/* v1.7.131 · 알림 클릭 URL 안전 검증: 같은 오리진의 /rescene-board/ 경로만 허용(외부 URL·javascript: 등 차단) */
+const NOTIFY_DEFAULT_URL = '/rescene-board/';
+function safeNotificationUrl(raw) {
+  if (typeof raw !== 'string' || !raw) return NOTIFY_DEFAULT_URL;
+  try {
+    const u = new URL(raw, self.location.origin);
+    if (u.origin !== self.location.origin) return NOTIFY_DEFAULT_URL;
+    if (u.pathname !== '/rescene-board' && u.pathname.indexOf('/rescene-board/') !== 0) return NOTIFY_DEFAULT_URL;
+    return u.pathname + u.search + u.hash;
+  } catch (err) {
+    return NOTIFY_DEFAULT_URL;
+  }
+}
+
+/* ---------- Web Push 수신 (v1.7.117 · 🔔 알림 / v1.7.119 · renotify·vibrate 보강 / v1.7.131 URL·문자열 검증) ---------- */
 self.addEventListener('push', (event) => {
   let data = {};
   try {
@@ -143,11 +157,11 @@ self.addEventListener('push', (event) => {
   } catch (err) {
     try { data = { body: event.data.text() }; } catch (e) { data = {}; }
   }
-  if (!data || typeof data !== 'object') data = {};
-  const title = data.title || '🔔 리센느 보드 알림';
-  const body = data.body || '';
-  const url = data.url || '/rescene-board/';
-  const tag = data.tag || 'rescene-board';
+  if (!data || typeof data !== 'object' || Array.isArray(data)) data = {};
+  const title = (typeof data.title === 'string' && data.title) ? data.title.slice(0, 120) : '🔔 리센느 보드 알림';
+  const body = typeof data.body === 'string' ? data.body.slice(0, 300) : '';
+  const url = safeNotificationUrl(data.url);
+  const tag = (typeof data.tag === 'string' && data.tag) ? data.tag.slice(0, 64) : 'rescene-board';
   event.waitUntil(
     self.registration.showNotification(title, {
       body: body,
@@ -165,7 +179,7 @@ self.addEventListener('push', (event) => {
 /* ---------- 알림 탭: 열린 보드 창 포커스 → 없으면 새 창 ---------- */
 self.addEventListener('notificationclick', (event) => {
   event.notification.close();
-  const targetUrl = (event.notification.data && event.notification.data.url) || '/rescene-board/';
+  const targetUrl = safeNotificationUrl(event.notification.data && event.notification.data.url);
   event.waitUntil(
     self.clients.matchAll({ type: 'window', includeUncontrolled: true }).then((clientList) => {
       for (const client of clientList) {

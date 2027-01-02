@@ -3,6 +3,9 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com data:; img-src 'self' data: https://i.ytimg.com; frame-src https://www.youtube.com; connect-src 'self' https://rescene-push.safy54910.workers.dev; manifest-src 'self'; worker-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'">
+<meta name="robots" content="noai, noimageai">
+<meta name="referrer" content="strict-origin-when-cross-origin">
 <title>리센느(RESCENE) 일정·이벤트 모음</title>
 <meta name="description" content="리센느(RESCENE) 일정, 이벤트, 투표 마감을 한곳에 모은 비공식 팬 페이지. 오늘 챙길 것부터 다가오는 일정까지 한눈에 정리했습니다.">
 <meta property="og:type" content="website">
@@ -278,6 +281,24 @@
     margin-top: 1px;
   }
 
+  /* v1.7.131 · 데뷔일 경과 일수 (2024.03.26 = 1일차 · 자정마다 JS 자동 갱신) */
+  .dday-divider {
+    width: 26px;
+    height: 1px;
+    margin: 4px auto 3px;
+    background: rgba(255, 255, 255, 0.24);
+  }
+
+  .dday-debut {
+    font-size: 9.5px;
+    font-weight: 600;
+    line-height: 1.25;
+    letter-spacing: -0.01em;
+    color: #f3f0ff;
+    white-space: nowrap;
+    font-variant-numeric: tabular-nums;
+  }
+
   .hero-stats {
     display: grid;
     grid-template-columns: repeat(4, minmax(0, 1fr));
@@ -320,6 +341,8 @@
     .dday-pill { padding: 5px 9px; border-radius: 11px; }
     .dday-num { font-size: 17px; }
     .dday-label { font-size: 9px; }
+    .dday-divider { margin: 3px auto 2px; }
+    .dday-debut { font-size: 9px; }
     .hero-nav-links { margin-top: 9px; gap: 5px; flex-wrap: nowrap; }
     .hero-nav-links .archive-link { font-size: 11px; padding: 4px 9px; gap: 4px; }
     .hero-nav-links .archive-link.notify-hero-btn { padding: 5px 10px; font-size: 11px; }
@@ -2180,7 +2203,7 @@
       <span>메뉴</span>
     </button>
     <div class="mobile-credit" aria-label="1인 제작 계정">
-      <span class="credit-label">1인 제작 · </span><a class="credit-link" href="https://www.instagram.com/yoon___remine" target="_blank" rel="noopener">IG</a>·<a class="credit-link" href="https://www.threads.com/@yoon___remine" target="_blank" rel="noopener">Threads @yoon___remine</a><span class="credit-sep">·</span><a class="credit-link" href="https://www.youtube.com/@%EC%9C%A4%EC%8A%B9-z6i" target="_blank" rel="noopener"><span class="credit-prefix">YouTube </span>@윤승-z6i</a>
+      <span class="credit-label">1인 제작 · </span><a class="credit-link" href="https://www.instagram.com/yoon___remine" target="_blank" rel="noopener noreferrer">IG</a>·<a class="credit-link" href="https://www.threads.com/@yoon___remine" target="_blank" rel="noopener noreferrer">Threads @yoon___remine</a><span class="credit-sep">·</span><a class="credit-link" href="https://www.youtube.com/@%EC%9C%A4%EC%8A%B9-z6i" target="_blank" rel="noopener noreferrer"><span class="credit-prefix">YouTube </span>@윤승-z6i</a>
     </div>
   </div>
 
@@ -2189,7 +2212,7 @@
     <div class="hero-eyebrow">
       <div class="hero-kicker">RESCENE · REMINE GUIDE</div>
       <div class="hero-credit" aria-label="1인 제작 계정">
-        <span class="credit-label">1인 제작 · </span><a class="credit-link" href="https://www.instagram.com/yoon___remine" target="_blank" rel="noopener">IG</a>·<a class="credit-link" href="https://www.threads.com/@yoon___remine" target="_blank" rel="noopener">Threads @yoon___remine</a><span class="credit-sep">·</span><a class="credit-link" href="https://www.youtube.com/@%EC%9C%A4%EC%8A%B9-z6i" target="_blank" rel="noopener">YouTube @윤승-z6i</a>
+        <span class="credit-label">1인 제작 · </span><a class="credit-link" href="https://www.instagram.com/yoon___remine" target="_blank" rel="noopener noreferrer">IG</a>·<a class="credit-link" href="https://www.threads.com/@yoon___remine" target="_blank" rel="noopener noreferrer">Threads @yoon___remine</a><span class="credit-sep">·</span><a class="credit-link" href="https://www.youtube.com/@%EC%9C%A4%EC%8A%B9-z6i" target="_blank" rel="noopener noreferrer">YouTube @윤승-z6i</a>
       </div>
     </div>
     <div class="hero-top">
@@ -2201,9 +2224,11 @@
           <span>01.03 01:40</span>
         </div>
       </div>
-      <div class="dday-pill">
+      <div class="dday-pill" id="heroDdayPill" aria-label="첫 단독 콘서트 D-47 · 데뷔 1014일">
         <div class="dday-num" id="ddayText">D-47</div>
         <div class="dday-label">첫콘 02.19</div>
+        <div class="dday-divider" aria-hidden="true"></div>
+        <div class="dday-debut" id="debutDaysText" title="데뷔일 2024.03.26 = 1일차 기준 (KST 자정마다 자동 갱신)">데뷔 1014일</div>
       </div>
     </div>
 
@@ -2362,7 +2387,7 @@
           </div>
           <div class="src-row">
             <span class="src-badge official">공식</span>
-            <a class="src-link" href="https://magazine.myloveidol.com/ko/posts/choeaedol-event-115071" target="_blank" rel="noopener">최애돌 공식 공지 ↗</a>
+            <a class="src-link" href="https://magazine.myloveidol.com/ko/posts/choeaedol-event-115071" target="_blank" rel="noopener noreferrer">최애돌 공식 공지 ↗</a>
           </div>
         </div>
 
@@ -2378,7 +2403,7 @@
           </div>
           <div class="src-row">
             <span class="src-badge official">공식</span>
-            <a class="src-link" href="https://teapawt.org/melon/status/2130861027340484799" target="_blank" rel="noopener">멜론 공식 X 공지 ↗</a>
+            <a class="src-link" href="https://teapawt.org/melon/status/2130861027340484799" target="_blank" rel="noopener noreferrer">멜론 공식 X 공지 ↗</a>
           </div>
         </div>
 
@@ -2394,7 +2419,7 @@
           </div>
           <div class="src-row">
             <span class="src-badge official">공식</span>
-            <a class="src-link" href="https://www.melon.com/melonaward/weekAward.htm" target="_blank" rel="noopener">멜론 주간인기상 ↗</a>
+            <a class="src-link" href="https://www.melon.com/melonaward/weekAward.htm" target="_blank" rel="noopener noreferrer">멜론 주간인기상 ↗</a>
           </div>
         </div>
 
@@ -2410,7 +2435,7 @@
           </div>
           <div class="src-row">
             <span class="src-badge official">공식</span>
-            <a class="src-link" href="https://www.instagram.com/p/DhPRdmOP_I4/" target="_blank" rel="noopener">카사베르디 인스타 공지 ↗</a>
+            <a class="src-link" href="https://www.instagram.com/p/DhPRdmOP_I4/" target="_blank" rel="noopener noreferrer">카사베르디 인스타 공지 ↗</a>
           </div>
         </div>
 
@@ -2426,9 +2451,9 @@
           </div>
           <div class="src-row">
             <span class="src-badge official">공식</span>
-            <a class="src-link" href="https://mkma.co.kr/vote/guide" target="_blank" rel="noopener">MKMA 공식 투표 안내 ↗</a>
+            <a class="src-link" href="https://mkma.co.kr/vote/guide" target="_blank" rel="noopener noreferrer">MKMA 공식 투표 안내 ↗</a>
             <span>·</span>
-            <a class="src-link" href="https://x.com/Fandora_ofcl" target="_blank" rel="noopener">팬도라 공식 X ↗</a>
+            <a class="src-link" href="https://x.com/Fandora_ofcl" target="_blank" rel="noopener noreferrer">팬도라 공식 X ↗</a>
           </div>
         </div>
 
@@ -2444,15 +2469,15 @@
           </div>
           <div class="src-row">
             <span class="src-badge official">공식</span>
-            <a class="src-link" href="https://awards.hanteo.com/" target="_blank" rel="noopener">한터 공식 ↗</a>
+            <a class="src-link" href="https://awards.hanteo.com/" target="_blank" rel="noopener noreferrer">한터 공식 ↗</a>
             <span>·</span>
-            <a class="src-link" href="https://x.com/ResceneStream/status/2133760119272083955" target="_blank" rel="noopener">음총팀 본상 안내 ↗</a>
+            <a class="src-link" href="https://x.com/ResceneStream/status/2133760119272083955" target="_blank" rel="noopener noreferrer">음총팀 본상 안내 ↗</a>
             <span>·</span>
-            <a class="src-link" href="https://zrr.kr/jPVvxu" target="_blank" rel="noopener">후즈팬 ↗</a>
+            <a class="src-link" href="https://zrr.kr/jPVvxu" target="_blank" rel="noopener noreferrer">후즈팬 ↗</a>
             <span>·</span>
-            <a class="src-link" href="https://zrr.kr/w7MFfW" target="_blank" rel="noopener">엠넷플러스 ↗</a>
+            <a class="src-link" href="https://zrr.kr/w7MFfW" target="_blank" rel="noopener noreferrer">엠넷플러스 ↗</a>
             <span>·</span>
-            <a class="src-link" href="https://zrr.kr/GTLL7I" target="_blank" rel="noopener">쿠궁 ↗</a>
+            <a class="src-link" href="https://zrr.kr/GTLL7I" target="_blank" rel="noopener noreferrer">쿠궁 ↗</a>
           </div>
         </div>
 
@@ -2468,9 +2493,9 @@
           </div>
           <div class="src-row">
             <span class="src-badge official">공식</span>
-            <a class="src-link" href="https://x.com/Whosfan_Ofcl/status/2133034394914853355" target="_blank" rel="noopener">후즈팬 공식 X ↗</a>
+            <a class="src-link" href="https://x.com/Whosfan_Ofcl/status/2133034394914853355" target="_blank" rel="noopener noreferrer">후즈팬 공식 X ↗</a>
             <span>·</span>
-            <a class="src-link" href="https://www.etnews.com/20261211000308" target="_blank" rel="noopener">전자신문 ↗</a>
+            <a class="src-link" href="https://www.etnews.com/20261211000308" target="_blank" rel="noopener noreferrer">전자신문 ↗</a>
           </div>
         </div>
 
@@ -2486,10 +2511,10 @@
           </div>
           <div class="src-row">
             <span class="src-badge official">안내</span>
-            <a class="src-link" href="https://x.com/ResceneStream/status/2133203096805515556" target="_blank" rel="noopener">음총팀 X 안내 ↗</a>
+            <a class="src-link" href="https://x.com/ResceneStream/status/2133203096805515556" target="_blank" rel="noopener noreferrer">음총팀 X 안내 ↗</a>
             <span>·</span>
             <span class="src-badge official">공식</span>
-            <a class="src-link" href="https://www.dreamuscompany.com/notice/r_view/0/971" target="_blank" rel="noopener">드림어스컴퍼니 공지 ↗</a>
+            <a class="src-link" href="https://www.dreamuscompany.com/notice/r_view/0/971" target="_blank" rel="noopener noreferrer">드림어스컴퍼니 공지 ↗</a>
           </div>
         </div>
 
@@ -2505,7 +2530,7 @@
           </div>
           <div class="src-row">
             <span class="src-badge official">공식</span>
-            <a class="src-link" href="https://www.instagram.com/p/DhSYwJ9BglS/" target="_blank" rel="noopener">CU 공식 인스타 안내 ↗</a>
+            <a class="src-link" href="https://www.instagram.com/p/DhSYwJ9BglS/" target="_blank" rel="noopener noreferrer">CU 공식 인스타 안내 ↗</a>
           </div>
         </div>
 
@@ -2521,7 +2546,7 @@
           </div>
           <div class="src-row">
             <span class="src-badge official">공식</span>
-            <a class="src-link" href="https://www.instagram.com/p/DhkR838BDPs/" target="_blank" rel="noopener">CU 공식 인스타 안내 ↗</a>
+            <a class="src-link" href="https://www.instagram.com/p/DhkR838BDPs/" target="_blank" rel="noopener noreferrer">CU 공식 인스타 안내 ↗</a>
           </div>
         </div>
 
@@ -2537,7 +2562,7 @@
           </div>
           <div class="src-row">
             <span class="src-badge official">공식</span>
-            <a class="src-link" href="https://www.instagram.com/p/DhhK0uSixs_/" target="_blank" rel="noopener">CU 공식 인스타 안내 ↗</a>
+            <a class="src-link" href="https://www.instagram.com/p/DhhK0uSixs_/" target="_blank" rel="noopener noreferrer">CU 공식 인스타 안내 ↗</a>
           </div>
         </div>
       </div>
@@ -2578,7 +2603,7 @@
             </div>
             <div class="src-row">
               <span class="src-badge official">공식</span>
-              <a class="src-link" href="https://x.com/BGFretail/status/2134609848709091827" target="_blank" rel="noopener">BGF리테일 공식 X 공지 ↗</a>
+              <a class="src-link" href="https://x.com/BGFretail/status/2134609848709091827" target="_blank" rel="noopener noreferrer">BGF리테일 공식 X 공지 ↗</a>
             </div>
           </div>
         </div>
@@ -2596,7 +2621,7 @@
             </div>
             <div class="src-row">
               <span class="src-badge community">제보</span>
-              <a class="src-link" href="https://gall.dcinside.com/mgallery/board/view/?id=rescene1&amp;no=1259037" target="_blank" rel="noopener">디시 배너 캡처 ↗</a>
+              <a class="src-link" href="https://gall.dcinside.com/mgallery/board/view/?id=rescene1&amp;no=1259037" target="_blank" rel="noopener noreferrer">디시 배너 캡처 ↗</a>
             </div>
           </div>
         </div>
@@ -2623,7 +2648,7 @@
             </div>
             <div class="src-row">
               <span class="src-badge official">공식</span>
-              <a class="src-link" href="https://www.myloveidol.com/goldendisc/ko/" target="_blank" rel="noopener">골든디스크 투표 안내 ↗</a>
+              <a class="src-link" href="https://www.myloveidol.com/goldendisc/ko/" target="_blank" rel="noopener noreferrer">골든디스크 투표 안내 ↗</a>
             </div>
           </div>
         </div>
@@ -2641,9 +2666,9 @@
             </div>
             <div class="src-row">
               <span class="src-badge official">공식</span>
-              <a class="src-link" href="https://d-awards.world/" target="_blank" rel="noopener">디 어워즈 공식 홈페이지 ↗</a>
+              <a class="src-link" href="https://d-awards.world/" target="_blank" rel="noopener noreferrer">디 어워즈 공식 홈페이지 ↗</a>
               <span>·</span>
-              <a class="src-link" href="https://www.instagram.com/p/DhNGTQ7n2lm/" target="_blank" rel="noopener">추가 티켓 공지 ↗</a>
+              <a class="src-link" href="https://www.instagram.com/p/DhNGTQ7n2lm/" target="_blank" rel="noopener noreferrer">추가 티켓 공지 ↗</a>
             </div>
           </div>
         </div>
@@ -2658,11 +2683,11 @@
             <div class="tl-desc">고양 킨텍스 제1전시장 1홀 · 12/28 공개 1차 아티스트 라인업 포함(현장 출연 확정) · 리센느 본상(TOP10)·인기상 등 후보</div>
             <div class="src-row">
               <span class="src-badge official">공식</span>
-              <a class="src-link" href="https://awards.hanteo.com/" target="_blank" rel="noopener">한터 공식 홈페이지 ↗</a>
+              <a class="src-link" href="https://awards.hanteo.com/" target="_blank" rel="noopener noreferrer">한터 공식 홈페이지 ↗</a>
               <span>·</span>
-              <a class="src-link" href="https://www.hanteonews.com/ko/article/94417" target="_blank" rel="noopener">한터뉴스 ↗</a>
+              <a class="src-link" href="https://www.hanteonews.com/ko/article/94417" target="_blank" rel="noopener noreferrer">한터뉴스 ↗</a>
               <span>·</span>
-              <a class="src-link" href="https://news.nate.com/view/20261215n03828" target="_blank" rel="noopener">스포츠경향 ↗</a>
+              <a class="src-link" href="https://news.nate.com/view/20261215n03828" target="_blank" rel="noopener noreferrer">스포츠경향 ↗</a>
             </div>
           </div>
         </div>
@@ -2680,7 +2705,7 @@
             </div>
             <div class="src-row">
               <span class="src-badge official">공식</span>
-              <a class="src-link" href="https://bit.ly/3XVzdLP" target="_blank" rel="noopener">뮤직앤드라마 공식 공지 ↗</a>
+              <a class="src-link" href="https://bit.ly/3XVzdLP" target="_blank" rel="noopener noreferrer">뮤직앤드라마 공식 공지 ↗</a>
             </div>
           </div>
         </div>
@@ -2695,7 +2720,7 @@
             <div class="tl-desc">올라보엑스 제작 리센느 공식 캐릭터 레미니, 티맵모빌리티 협업 프로젝트로 어도비 비헨스(Behance) 블루라벨 3회 선정 · 2027년 1월부터 주요 거점 광고 송출 예정 (정확한 시작일·기간 미표기) · 연내 국내외 브랜드·IP 협업 순차 공개 계획</div>
             <div class="src-row">
               <span class="src-badge press">언론</span>
-              <a class="src-link" href="https://www.dhnews.co.kr/news/view/1065590665680316" target="_blank" rel="noopener">대학저널 보도 ↗</a>
+              <a class="src-link" href="https://www.dhnews.co.kr/news/view/1065590665680316" target="_blank" rel="noopener noreferrer">대학저널 보도 ↗</a>
             </div>
           </div>
         </div>
@@ -2718,9 +2743,9 @@
             </div>
             <div class="src-row">
               <span class="src-badge press">언론</span>
-              <a class="src-link" href="https://www.topstarnews.net/news/articleView.html?idxno=16283549" target="_blank" rel="noopener">톱스타뉴스 ↗</a>
+              <a class="src-link" href="https://www.topstarnews.net/news/articleView.html?idxno=16283549" target="_blank" rel="noopener noreferrer">톱스타뉴스 ↗</a>
               <span>·</span>
-              <a class="src-link" href="https://x.com/RESCENEofficial" target="_blank" rel="noopener">리센느 공식 X ↗</a>
+              <a class="src-link" href="https://x.com/RESCENEofficial" target="_blank" rel="noopener noreferrer">리센느 공식 X ↗</a>
             </div>
           </div>
         </div>
@@ -2740,7 +2765,7 @@
             <div class="tl-desc">대전컨벤션센터(DCC) 2·3·4홀 더뮤즈엔터테인먼트 대관 일정 기준 예상 (공식 미발표 · 추후 변경 가능)</div>
             <div class="src-row">
               <span class="src-badge unverified">예상</span>
-              <a class="src-link" href="http://www.dcckorea.or.kr/event/calendarList.do?menuKey=178" target="_blank" rel="noopener">대전컨벤션센터(DCC) 행사일정 ↗</a>
+              <a class="src-link" href="http://www.dcckorea.or.kr/event/calendarList.do?menuKey=178" target="_blank" rel="noopener noreferrer">대전컨벤션센터(DCC) 행사일정 ↗</a>
             </div>
           </div>
         </div>
@@ -2755,7 +2780,7 @@
             <div class="tl-desc">2024년 3월 26일 데뷔 기념일</div>
             <div class="src-row">
               <span class="src-badge anniv">기념일</span>
-              <a class="src-link" href="https://artist.mnetplus.world/main/stg/rescene-official" target="_blank" rel="noopener">리센느 공식 Mnet Plus ↗</a>
+              <a class="src-link" href="https://artist.mnetplus.world/main/stg/rescene-official" target="_blank" rel="noopener noreferrer">리센느 공식 Mnet Plus ↗</a>
             </div>
           </div>
         </div>
@@ -2775,7 +2800,7 @@
             <div class="tl-desc">2004년 5월 25일생 · 리센느 리더</div>
             <div class="src-row">
               <span class="src-badge anniv">생일</span>
-              <a class="src-link" href="https://artist.mnetplus.world/main/stg/rescene-official" target="_blank" rel="noopener">리센느 공식 Mnet Plus ↗</a>
+              <a class="src-link" href="https://artist.mnetplus.world/main/stg/rescene-official" target="_blank" rel="noopener noreferrer">리센느 공식 Mnet Plus ↗</a>
             </div>
           </div>
         </div>
@@ -2795,7 +2820,7 @@
             <div class="tl-desc">2008년 8월 19일생</div>
             <div class="src-row">
               <span class="src-badge anniv">생일</span>
-              <a class="src-link" href="https://artist.mnetplus.world/main/stg/rescene-official" target="_blank" rel="noopener">리센느 공식 Mnet Plus ↗</a>
+              <a class="src-link" href="https://artist.mnetplus.world/main/stg/rescene-official" target="_blank" rel="noopener noreferrer">리센느 공식 Mnet Plus ↗</a>
             </div>
           </div>
         </div>
@@ -2815,7 +2840,7 @@
             <div class="tl-desc">2006년 10월 11일생</div>
             <div class="src-row">
               <span class="src-badge anniv">생일</span>
-              <a class="src-link" href="https://artist.mnetplus.world/main/stg/rescene-official" target="_blank" rel="noopener">리센느 공식 Mnet Plus ↗</a>
+              <a class="src-link" href="https://artist.mnetplus.world/main/stg/rescene-official" target="_blank" rel="noopener noreferrer">리센느 공식 Mnet Plus ↗</a>
             </div>
           </div>
         </div>
@@ -2835,7 +2860,7 @@
             <div class="tl-desc">2008년 11월 27일생</div>
             <div class="src-row">
               <span class="src-badge anniv">생일</span>
-              <a class="src-link" href="https://artist.mnetplus.world/main/stg/rescene-official" target="_blank" rel="noopener">리센느 공식 Mnet Plus ↗</a>
+              <a class="src-link" href="https://artist.mnetplus.world/main/stg/rescene-official" target="_blank" rel="noopener noreferrer">리센느 공식 Mnet Plus ↗</a>
             </div>
           </div>
         </div>
@@ -2850,7 +2875,7 @@
             <div class="tl-desc">2006년 11월 29일생</div>
             <div class="src-row">
               <span class="src-badge anniv">생일</span>
-              <a class="src-link" href="https://artist.mnetplus.world/main/stg/rescene-official" target="_blank" rel="noopener">리센느 공식 Mnet Plus ↗</a>
+              <a class="src-link" href="https://artist.mnetplus.world/main/stg/rescene-official" target="_blank" rel="noopener noreferrer">리센느 공식 Mnet Plus ↗</a>
             </div>
           </div>
         </div>
@@ -2870,7 +2895,7 @@
             <div class="tl-desc">2026년 성과·데이터 집대성 콘텐츠(정확한 오픈 날짜 미공지) · 11월 Global-K Chart 월간 2위 (1위 BIGBANG, 2위 리센느, 3위 IVE)</div>
             <div class="src-row">
               <span class="src-badge official">공식</span>
-              <a class="src-link" href="http://www.melon.com/musicstory/inform.htm?mstorySeq=17423" target="_blank" rel="noopener">멜론매거진 ↗</a>
+              <a class="src-link" href="http://www.melon.com/musicstory/inform.htm?mstorySeq=17423" target="_blank" rel="noopener noreferrer">멜론매거진 ↗</a>
             </div>
           </div>
         </div>
@@ -2885,7 +2910,7 @@
             <div class="tl-desc">서울 전석 매진 기념 추가 공연 · 쿠팡플레이 단독 예매 (상세 일정 추후 공지)</div>
             <div class="src-row">
               <span class="src-badge official">공식</span>
-              <a class="src-link" href="https://x.com/CoupangPlay/status/2132267748692787380" target="_blank" rel="noopener">쿠팡플레이 공식 X ↗</a>
+              <a class="src-link" href="https://x.com/CoupangPlay/status/2132267748692787380" target="_blank" rel="noopener noreferrer">쿠팡플레이 공식 X ↗</a>
             </div>
           </div>
         </div>
@@ -2946,7 +2971,7 @@
           </div>
           <div class="src-row">
             <span class="src-badge sns">공식 SNS</span>
-            <a class="src-link" href="https://www.instagram.com/p/DhWmczCy5sE/" target="_blank" rel="noopener">인스타 공지 ↗</a>
+            <a class="src-link" href="https://www.instagram.com/p/DhWmczCy5sE/" target="_blank" rel="noopener noreferrer">인스타 공지 ↗</a>
           </div>
         </div>
         <div class="goods-card">
@@ -2966,7 +2991,7 @@
           </div>
           <div class="src-row">
             <span class="src-badge mall">공식몰</span>
-            <a class="src-link" href="https://reministore.com" target="_blank" rel="noopener">레미니 공식 스토어 ↗</a>
+            <a class="src-link" href="https://reministore.com" target="_blank" rel="noopener noreferrer">레미니 공식 스토어 ↗</a>
           </div>
         </div>
         <div class="goods-card">
@@ -2983,7 +3008,7 @@
           </div>
           <div class="src-row">
             <span class="src-badge official">공식</span>
-            <a class="src-link" href="https://x.com/BEATROAD1/status/2135193605593612494" target="_blank" rel="noopener">비트로드 X 공지 ↗</a>
+            <a class="src-link" href="https://x.com/BEATROAD1/status/2135193605593612494" target="_blank" rel="noopener noreferrer">비트로드 X 공지 ↗</a>
           </div>
         </div>
         <div class="goods-card" data-fcfs="true">
@@ -3003,9 +3028,9 @@
           </div>
           <div class="src-row">
             <span class="src-badge fcfs">재고 한정</span>
-            <a class="src-link" href="https://x.com/ksendy_official/status/2134932125988114814" target="_blank" rel="noopener">〈lip bomb〉 공지 ↗</a>
+            <a class="src-link" href="https://x.com/ksendy_official/status/2134932125988114814" target="_blank" rel="noopener noreferrer">〈lip bomb〉 공지 ↗</a>
             <span>·</span>
-            <a class="src-link" href="https://x.com/ksendy_official/status/2134977378841657630" target="_blank" rel="noopener">〈PULSE〉 공지 ↗</a>
+            <a class="src-link" href="https://x.com/ksendy_official/status/2134977378841657630" target="_blank" rel="noopener noreferrer">〈PULSE〉 공지 ↗</a>
           </div>
         </div>
         <div class="goods-card">
@@ -3022,9 +3047,9 @@
           </div>
           <div class="src-row">
             <span class="src-badge anniv">팬메이드</span>
-            <a class="src-link" href="https://claude.ai/artifact/8pbyKVsgqdGoqswdYSjnyC" target="_blank" rel="noopener">온라인 감상 ↗</a>
+            <a class="src-link" href="https://claude.ai/artifact/8pbyKVsgqdGoqswdYSjnyC" target="_blank" rel="noopener noreferrer">온라인 감상 ↗</a>
             <span>·</span>
-            <a class="src-link" href="https://x.com/manhyang0326" target="_blank" rel="noopener">주최 측 X ↗</a>
+            <a class="src-link" href="https://x.com/manhyang0326" target="_blank" rel="noopener noreferrer">주최 측 X ↗</a>
           </div>
         </div>
         <div class="goods-card">
@@ -3053,13 +3078,13 @@
           </div>
           <div class="src-row">
             <span class="src-badge official">공식·보도</span>
-            <a class="src-link" href="https://www.instagram.com/p/DhSYwJ9BglS/" target="_blank" rel="noopener">CU 인스타 (스탬프 이벤트) ↗</a>
+            <a class="src-link" href="https://www.instagram.com/p/DhSYwJ9BglS/" target="_blank" rel="noopener noreferrer">CU 인스타 (스탬프 이벤트) ↗</a>
             <span>·</span>
-            <a class="src-link" href="https://x.com/BGFretail/status/2134609848709091827" target="_blank" rel="noopener">BGF리테일 공식 X (예약구매) ↗</a>
+            <a class="src-link" href="https://x.com/BGFretail/status/2134609848709091827" target="_blank" rel="noopener noreferrer">BGF리테일 공식 X (예약구매) ↗</a>
             <span>·</span>
-            <a class="src-link" href="https://www.dailian.co.kr/news/view/1729479/" target="_blank" rel="noopener">데일리안 보도 ↗</a>
+            <a class="src-link" href="https://www.dailian.co.kr/news/view/1729479/" target="_blank" rel="noopener noreferrer">데일리안 보도 ↗</a>
             <span class="src-sep">·</span>
-            <a class="src-link" href="https://www.youtube.com/watch?v=SdjOHC0WJ6c" target="_blank" rel="noopener">CU 공식 유튜브 쇼츠 ↗</a>
+            <a class="src-link" href="https://www.youtube.com/watch?v=SdjOHC0WJ6c" target="_blank" rel="noopener noreferrer">CU 공식 유튜브 쇼츠 ↗</a>
           </div>
         </div>
         <div class="goods-card" data-fcfs="true">
@@ -3069,7 +3094,7 @@
           </div>
           <div class="src-row">
             <span class="src-badge mall">공식몰</span>
-            <a class="src-link" href="https://link.withmuu.com/YQc7yk" target="_blank" rel="noopener">위드뮤 판매 페이지 ↗</a>
+            <a class="src-link" href="https://link.withmuu.com/YQc7yk" target="_blank" rel="noopener noreferrer">위드뮤 판매 페이지 ↗</a>
           </div>
         </div>
 
@@ -3096,16 +3121,16 @@
           </div>
           <div class="src-row">
             <span class="src-badge mall">공식몰</span>
-            <a class="src-link" href="https://theotherstage.co.kr/" target="_blank" rel="noopener">디아더스테이지 공식 몰 ↗</a>
+            <a class="src-link" href="https://theotherstage.co.kr/" target="_blank" rel="noopener noreferrer">디아더스테이지 공식 몰 ↗</a>
             <span>·</span>
             <span class="src-badge official">공식</span>
-            <a class="src-link" href="https://www.instagram.com/theotherstage_official/" target="_blank" rel="noopener">공식 인스타 ↗</a>
+            <a class="src-link" href="https://www.instagram.com/theotherstage_official/" target="_blank" rel="noopener noreferrer">공식 인스타 ↗</a>
             <span>·</span>
-            <a class="src-link" href="https://www.instagram.com/reel/Dg98kCrBGjb/" target="_blank" rel="noopener">Scene 02 릴스 ↗</a>
+            <a class="src-link" href="https://www.instagram.com/reel/Dg98kCrBGjb/" target="_blank" rel="noopener noreferrer">Scene 02 릴스 ↗</a>
             <span>·</span>
-            <a class="src-link" href="https://www.instagram.com/reel/DhAXAymhJ6X/" target="_blank" rel="noopener">Scene 03 릴스 ↗</a>
+            <a class="src-link" href="https://www.instagram.com/reel/DhAXAymhJ6X/" target="_blank" rel="noopener noreferrer">Scene 03 릴스 ↗</a>
             <span>·</span>
-            <a class="src-link" href="https://kko.to/unxcQgpeDW" target="_blank" rel="noopener">카톡 선물하기 ↗</a>
+            <a class="src-link" href="https://kko.to/unxcQgpeDW" target="_blank" rel="noopener noreferrer">카톡 선물하기 ↗</a>
           </div>
         </div>
 
@@ -3116,7 +3141,7 @@
           </div>
           <div class="src-row">
             <span class="src-badge mall">공식몰</span>
-            <a class="src-link" href="https://helloiamwoni.com/product/list.html?cate_no=42" target="_blank" rel="noopener">안원잘부 스토어 ↗</a>
+            <a class="src-link" href="https://helloiamwoni.com/product/list.html?cate_no=42" target="_blank" rel="noopener noreferrer">안원잘부 스토어 ↗</a>
           </div>
         </div>
 
@@ -3127,7 +3152,7 @@
           </div>
           <div class="src-row">
             <span class="src-badge mall">공식몰</span>
-            <a class="src-link" href="https://link.withmuu.com/KWLFVS" target="_blank" rel="noopener">위드뮤 판매 페이지 ↗</a>
+            <a class="src-link" href="https://link.withmuu.com/KWLFVS" target="_blank" rel="noopener noreferrer">위드뮤 판매 페이지 ↗</a>
           </div>
         </div>
 
@@ -3138,7 +3163,7 @@
           </div>
           <div class="src-row">
             <span class="src-badge press">언론</span>
-            <a class="src-link" href="https://www.inews24.com/view/2025405" target="_blank" rel="noopener">아이뉴스24 ↗</a>
+            <a class="src-link" href="https://www.inews24.com/view/2025405" target="_blank" rel="noopener noreferrer">아이뉴스24 ↗</a>
           </div>
         </div>
 
@@ -3149,7 +3174,7 @@
           </div>
           <div class="src-row">
             <span class="src-badge press">언론</span>
-            <a class="src-link" href="https://www.sentv.co.kr/article/view/sentv202609100178" target="_blank" rel="noopener">서울경제TV ↗</a>
+            <a class="src-link" href="https://www.sentv.co.kr/article/view/sentv202609100178" target="_blank" rel="noopener noreferrer">서울경제TV ↗</a>
           </div>
         </div>
 
@@ -3160,7 +3185,7 @@
           </div>
           <div class="src-row">
             <span class="src-badge mall">공식몰</span>
-            <a class="src-link" href="https://gift.kakao.com/product/13996977" target="_blank" rel="noopener">카카오톡 선물하기 ↗</a>
+            <a class="src-link" href="https://gift.kakao.com/product/13996977" target="_blank" rel="noopener noreferrer">카카오톡 선물하기 ↗</a>
           </div>
         </div>
 
@@ -3178,7 +3203,7 @@
           </div>
           <div class="src-row">
             <span class="src-badge official">공식</span>
-            <a class="src-link" href="https://www.instagram.com/p/DhPRdmOP_I4/" target="_blank" rel="noopener">카사베르디 인스타 공지 ↗</a>
+            <a class="src-link" href="https://www.instagram.com/p/DhPRdmOP_I4/" target="_blank" rel="noopener noreferrer">카사베르디 인스타 공지 ↗</a>
           </div>
         </div>
 
@@ -3189,7 +3214,7 @@
           </div>
           <div class="src-row">
             <span class="src-badge mall">공식몰</span>
-            <a class="src-link" href="https://kream.co.kr/brand-stores/remini" target="_blank" rel="noopener">KREAM 레미니샵 ↗</a>
+            <a class="src-link" href="https://kream.co.kr/brand-stores/remini" target="_blank" rel="noopener noreferrer">KREAM 레미니샵 ↗</a>
           </div>
         </div>
 
@@ -3200,11 +3225,11 @@
           </div>
           <div class="src-row">
             <span class="src-badge official">공식</span>
-            <a class="src-link" href="https://culip.co.kr/ko" target="_blank" rel="noopener">큐립 공식 홈페이지 ↗</a>
+            <a class="src-link" href="https://culip.co.kr/ko" target="_blank" rel="noopener noreferrer">큐립 공식 홈페이지 ↗</a>
             <span>·</span>
-            <a class="src-link" href="https://www.youtube.com/watch?v=B4lsbe4AsQM" target="_blank" rel="noopener">30초 광고 영상 ↗</a>
+            <a class="src-link" href="https://www.youtube.com/watch?v=B4lsbe4AsQM" target="_blank" rel="noopener noreferrer">30초 광고 영상 ↗</a>
             <span>·</span>
-            <a class="src-link" href="https://www.youtube.com/watch?v=l_XrIclRqco" target="_blank" rel="noopener">Merry CuLipsmas! ↗</a>
+            <a class="src-link" href="https://www.youtube.com/watch?v=l_XrIclRqco" target="_blank" rel="noopener noreferrer">Merry CuLipsmas! ↗</a>
           </div>
         </div>
 
@@ -3228,11 +3253,11 @@
           </div>
           <div class="src-row">
             <span class="src-badge unverified">미확인</span>
-            <a class="src-link" href="https://gall.dcinside.com/mgallery/board/view/?id=rescene1&no=1150031&page=1" target="_blank" rel="noopener">기존 제보 글 ↗</a>
+            <a class="src-link" href="https://gall.dcinside.com/mgallery/board/view/?id=rescene1&no=1150031&page=1" target="_blank" rel="noopener noreferrer">기존 제보 글 ↗</a>
             <span>·</span>
-            <a class="src-link" href="https://gall.dcinside.com/mgallery/board/view/?id=rescene1&no=1190763" target="_blank" rel="noopener">1차 발주 제보(12/17) ↗</a>
+            <a class="src-link" href="https://gall.dcinside.com/mgallery/board/view/?id=rescene1&no=1190763" target="_blank" rel="noopener noreferrer">1차 발주 제보(12/17) ↗</a>
             <span>·</span>
-            <a class="src-link" href="https://gall.dcinside.com/mgallery/board/view/?id=rescene1&no=1250515" target="_blank" rel="noopener">2차 발주 제보(12/24) ↗</a>
+            <a class="src-link" href="https://gall.dcinside.com/mgallery/board/view/?id=rescene1&no=1250515" target="_blank" rel="noopener noreferrer">2차 발주 제보(12/24) ↗</a>
           </div>
         </div>
       </div>
@@ -3264,7 +3289,7 @@
             <div class="vid-desc">MBC 전지적 참견 시점 431회 공식 클립 · 가오슝 레스토랑 베이징덕 먹방</div>
             <div class="vid-actions">
               <button type="button" class="vid-watch-btn">▶ 보드에서 바로 보기</button>
-              <a class="src-link" href="https://www.youtube.com/watch?v=B90sANrB1mE" target="_blank" rel="noopener">유튜브 열기 ↗</a>
+              <a class="src-link" href="https://www.youtube.com/watch?v=B90sANrB1mE" target="_blank" rel="noopener noreferrer">유튜브 열기 ↗</a>
             </div>
           </div>
         </div>
@@ -3279,7 +3304,7 @@
             <div class="vid-desc">MBC 전지적 참견 시점 431회 공식 클립 · 가오슝 레스토랑 코스요리</div>
             <div class="vid-actions">
               <button type="button" class="vid-watch-btn">▶ 보드에서 바로 보기</button>
-              <a class="src-link" href="https://www.youtube.com/watch?v=-0YpJGTivf0" target="_blank" rel="noopener">유튜브 열기 ↗</a>
+              <a class="src-link" href="https://www.youtube.com/watch?v=-0YpJGTivf0" target="_blank" rel="noopener noreferrer">유튜브 열기 ↗</a>
             </div>
           </div>
         </div>
@@ -3294,7 +3319,7 @@
             <div class="vid-desc">MBC 전지적 참견 시점 431회 공식 클립 · MBC 방송연예대상 비하인드</div>
             <div class="vid-actions">
               <button type="button" class="vid-watch-btn">▶ 보드에서 바로 보기</button>
-              <a class="src-link" href="https://www.youtube.com/watch?v=ZOvC7CdG478" target="_blank" rel="noopener">유튜브 열기 ↗</a>
+              <a class="src-link" href="https://www.youtube.com/watch?v=ZOvC7CdG478" target="_blank" rel="noopener noreferrer">유튜브 열기 ↗</a>
             </div>
           </div>
         </div>
@@ -3309,7 +3334,7 @@
             <div class="vid-desc">MBC 전지적 참견 시점 431회 공식 클립 · 가오슝 시상식 연습실 비하인드</div>
             <div class="vid-actions">
               <button type="button" class="vid-watch-btn">▶ 보드에서 바로 보기</button>
-              <a class="src-link" href="https://www.youtube.com/watch?v=mtwZdHJeP_A" target="_blank" rel="noopener">유튜브 열기 ↗</a>
+              <a class="src-link" href="https://www.youtube.com/watch?v=mtwZdHJeP_A" target="_blank" rel="noopener noreferrer">유튜브 열기 ↗</a>
             </div>
           </div>
         </div>
@@ -3324,7 +3349,7 @@
             <div class="vid-desc">쇼! 음악중심 무대 모음 (With · LOVE ATTACK · Busy Boy · Bloom · Pinball · Runaway · Pretty Girl · Inside Out)</div>
             <div class="vid-actions">
               <button type="button" class="vid-watch-btn">▶ 보드에서 바로 보기</button>
-              <a class="src-link" href="https://www.youtube.com/watch?v=ELKWL5vDBlI" target="_blank" rel="noopener">유튜브 열기 ↗</a>
+              <a class="src-link" href="https://www.youtube.com/watch?v=ELKWL5vDBlI" target="_blank" rel="noopener noreferrer">유튜브 열기 ↗</a>
             </div>
           </div>
         </div>
@@ -3339,7 +3364,7 @@
             <div class="vid-desc">리센느 공식 유튜브 리브·미나미 쇼츠 (0:42)</div>
             <div class="vid-actions">
               <button type="button" class="vid-watch-btn">▶ 보드에서 바로 보기</button>
-              <a class="src-link" href="https://www.youtube.com/shorts/m02oZi6d3lM" target="_blank" rel="noopener">유튜브 열기 ↗</a>
+              <a class="src-link" href="https://www.youtube.com/shorts/m02oZi6d3lM" target="_blank" rel="noopener noreferrer">유튜브 열기 ↗</a>
             </div>
           </div>
         </div>
@@ -3354,7 +3379,7 @@
             <div class="vid-desc">리센느 공식 유튜브 단체 쇼츠 (멤버 전원)</div>
             <div class="vid-actions">
               <button type="button" class="vid-watch-btn">▶ 보드에서 바로 보기</button>
-              <a class="src-link" href="https://www.youtube.com/shorts/0GEAgUgAuXA" target="_blank" rel="noopener">유튜브 열기 ↗</a>
+              <a class="src-link" href="https://www.youtube.com/shorts/0GEAgUgAuXA" target="_blank" rel="noopener noreferrer">유튜브 열기 ↗</a>
             </div>
           </div>
         </div>
@@ -3369,7 +3394,7 @@
             <div class="vid-desc">리센느 공식 유튜브 쇼츠 (원이)</div>
             <div class="vid-actions">
               <button type="button" class="vid-watch-btn">▶ 보드에서 바로 보기</button>
-              <a class="src-link" href="https://www.youtube.com/shorts/gpXY-7dB3B8" target="_blank" rel="noopener">유튜브 열기 ↗</a>
+              <a class="src-link" href="https://www.youtube.com/shorts/gpXY-7dB3B8" target="_blank" rel="noopener noreferrer">유튜브 열기 ↗</a>
             </div>
           </div>
         </div>
@@ -3384,7 +3409,7 @@
             <div class="vid-desc">MBC 〈전지적 참견 시점〉 431회 선공개 클립 (본 방송 1/2 토 23:10)</div>
             <div class="vid-actions">
               <button type="button" class="vid-watch-btn">▶ 보드에서 바로 보기</button>
-              <a class="src-link" href="https://www.youtube.com/watch?v=xvwckL3vx10" target="_blank" rel="noopener">유튜브 열기 ↗</a>
+              <a class="src-link" href="https://www.youtube.com/watch?v=xvwckL3vx10" target="_blank" rel="noopener noreferrer">유튜브 열기 ↗</a>
             </div>
           </div>
         </div>
@@ -3399,7 +3424,7 @@
             <div class="vid-desc">리센느 공식 유튜브 쇼츠 (MEOVV · TUIDE 협업)</div>
             <div class="vid-actions">
               <button type="button" class="vid-watch-btn">▶ 보드에서 바로 보기</button>
-              <a class="src-link" href="https://www.youtube.com/watch?v=K9CAaHu_piw" target="_blank" rel="noopener">유튜브 열기 ↗</a>
+              <a class="src-link" href="https://www.youtube.com/watch?v=K9CAaHu_piw" target="_blank" rel="noopener noreferrer">유튜브 열기 ↗</a>
             </div>
           </div>
         </div>
@@ -3414,7 +3439,7 @@
             <div class="vid-desc">리센느 공식 유튜브 2027 새해 인사 스페셜 클립</div>
             <div class="vid-actions">
               <button type="button" class="vid-watch-btn">▶ 보드에서 바로 보기</button>
-              <a class="src-link" href="https://www.youtube.com/watch?v=6gAYNUrr5Vo" target="_blank" rel="noopener">유튜브 열기 ↗</a>
+              <a class="src-link" href="https://www.youtube.com/watch?v=6gAYNUrr5Vo" target="_blank" rel="noopener noreferrer">유튜브 열기 ↗</a>
             </div>
           </div>
         </div>
@@ -3429,7 +3454,7 @@
             <div class="vid-desc">리센느 공식 유튜브 공개 영상 (MEOVV · TUIDE 협업)</div>
             <div class="vid-actions">
               <button type="button" class="vid-watch-btn">▶ 보드에서 바로 보기</button>
-              <a class="src-link" href="https://www.youtube.com/watch?v=H7_7cZGzD9U" target="_blank" rel="noopener">유튜브 열기 ↗</a>
+              <a class="src-link" href="https://www.youtube.com/watch?v=H7_7cZGzD9U" target="_blank" rel="noopener noreferrer">유튜브 열기 ↗</a>
             </div>
           </div>
         </div>
@@ -3444,7 +3469,7 @@
             <div class="vid-desc">우리은행 공식 유튜브 리센느 2027년 새해 인사 영상</div>
             <div class="vid-actions">
               <button type="button" class="vid-watch-btn">▶ 보드에서 바로 보기</button>
-              <a class="src-link" href="https://www.youtube.com/watch?v=rvsdyMfulBk" target="_blank" rel="noopener">유튜브 열기 ↗</a>
+              <a class="src-link" href="https://www.youtube.com/watch?v=rvsdyMfulBk" target="_blank" rel="noopener noreferrer">유튜브 열기 ↗</a>
             </div>
           </div>
         </div>
@@ -3459,7 +3484,7 @@
             <div class="vid-desc">SBS 〈특집 모닝와이드〉 3부 리센느 출연분 포함 공식 전체 다시보기 (개별 공식 클립은 미확인)</div>
             <div class="vid-actions">
               <button type="button" class="vid-watch-btn">▶ 보드에서 바로 보기</button>
-              <a class="src-link" href="https://www.youtube.com/watch?v=Kx9GBONcyME" target="_blank" rel="noopener">유튜브 열기 ↗</a>
+              <a class="src-link" href="https://www.youtube.com/watch?v=Kx9GBONcyME" target="_blank" rel="noopener noreferrer">유튜브 열기 ↗</a>
             </div>
           </div>
         </div>
@@ -3474,7 +3499,7 @@
             <div class="vid-desc">리센느 포함 전 출연진 합동 무대 공식 클립</div>
             <div class="vid-actions">
               <button type="button" class="vid-watch-btn">▶ 보드에서 바로 보기</button>
-              <a class="src-link" href="https://www.youtube.com/watch?v=hrGlJwQsu70" target="_blank" rel="noopener">유튜브 열기 ↗</a>
+              <a class="src-link" href="https://www.youtube.com/watch?v=hrGlJwQsu70" target="_blank" rel="noopener noreferrer">유튜브 열기 ↗</a>
             </div>
           </div>
         </div>
@@ -3489,7 +3514,7 @@
             <div class="vid-desc">하트오브우먼 공식 유튜브 비하인드 · 리센느 제나 챌린지 비하인드 구간 포함</div>
             <div class="vid-actions">
               <button type="button" class="vid-watch-btn">▶ 보드에서 바로 보기</button>
-              <a class="src-link" href="https://www.youtube.com/watch?v=MtgbxEOcZyo" target="_blank" rel="noopener">유튜브 열기 ↗</a>
+              <a class="src-link" href="https://www.youtube.com/watch?v=MtgbxEOcZyo" target="_blank" rel="noopener noreferrer">유튜브 열기 ↗</a>
             </div>
           </div>
         </div>
@@ -3504,7 +3529,7 @@
             <div class="vid-desc">MEOVV 공식 유튜브 쇼츠 · 2026 MBC 가요대제전 스페셜 무대 백스테이지 콜라보</div>
             <div class="vid-actions">
               <button type="button" class="vid-watch-btn">▶ 보드에서 바로 보기</button>
-              <a class="src-link" href="https://www.youtube.com/watch?v=Ma58pw3YHEk" target="_blank" rel="noopener">유튜브 열기 ↗</a>
+              <a class="src-link" href="https://www.youtube.com/watch?v=Ma58pw3YHEk" target="_blank" rel="noopener noreferrer">유튜브 열기 ↗</a>
             </div>
           </div>
         </div>
@@ -3519,7 +3544,7 @@
             <div class="vid-desc">리센느 공식 유튜브 쇼츠 · 메이·제나(08즈) 새해 첫날 스무 살 기념 챌린지</div>
             <div class="vid-actions">
               <button type="button" class="vid-watch-btn">▶ 보드에서 바로 보기</button>
-              <a class="src-link" href="https://www.youtube.com/watch?v=x-Sg965VKcg" target="_blank" rel="noopener">유튜브 열기 ↗</a>
+              <a class="src-link" href="https://www.youtube.com/watch?v=x-Sg965VKcg" target="_blank" rel="noopener noreferrer">유튜브 열기 ↗</a>
             </div>
           </div>
         </div>
@@ -3534,7 +3559,7 @@
             <div class="vid-desc">2026 MBC 가요대제전 : 샤라웃 리센느 본무대 공식 클립</div>
             <div class="vid-actions">
               <button type="button" class="vid-watch-btn">▶ 보드에서 바로 보기</button>
-              <a class="src-link" href="https://www.youtube.com/watch?v=gy0_YSJPgp4" target="_blank" rel="noopener">유튜브 열기 ↗</a>
+              <a class="src-link" href="https://www.youtube.com/watch?v=gy0_YSJPgp4" target="_blank" rel="noopener noreferrer">유튜브 열기 ↗</a>
             </div>
           </div>
         </div>
@@ -3549,7 +3574,7 @@
             <div class="vid-desc">2026 MBC 가요대제전 리브&amp;미나미 스페셜 무대 공식 클립</div>
             <div class="vid-actions">
               <button type="button" class="vid-watch-btn">▶ 보드에서 바로 보기</button>
-              <a class="src-link" href="https://www.youtube.com/watch?v=3oOZyDGX0PQ" target="_blank" rel="noopener">유튜브 열기 ↗</a>
+              <a class="src-link" href="https://www.youtube.com/watch?v=3oOZyDGX0PQ" target="_blank" rel="noopener noreferrer">유튜브 열기 ↗</a>
             </div>
           </div>
         </div>
@@ -3564,7 +3589,7 @@
             <div class="vid-desc">2026 MBC 가요대제전 쥬얼즈 콜라보 스페셜 무대 공식 클립</div>
             <div class="vid-actions">
               <button type="button" class="vid-watch-btn">▶ 보드에서 바로 보기</button>
-              <a class="src-link" href="https://www.youtube.com/watch?v=IRpcmwLNsjA" target="_blank" rel="noopener">유튜브 열기 ↗</a>
+              <a class="src-link" href="https://www.youtube.com/watch?v=IRpcmwLNsjA" target="_blank" rel="noopener noreferrer">유튜브 열기 ↗</a>
             </div>
           </div>
         </div>
@@ -3579,7 +3604,7 @@
             <div class="vid-desc">2026 MBC 가요대제전 08즈 콜라보 스페셜 무대 공식 클립</div>
             <div class="vid-actions">
               <button type="button" class="vid-watch-btn">▶ 보드에서 바로 보기</button>
-              <a class="src-link" href="https://www.youtube.com/watch?v=6baW7iC-fsw" target="_blank" rel="noopener">유튜브 열기 ↗</a>
+              <a class="src-link" href="https://www.youtube.com/watch?v=6baW7iC-fsw" target="_blank" rel="noopener noreferrer">유튜브 열기 ↗</a>
             </div>
           </div>
         </div>
@@ -3594,7 +3619,7 @@
             <div class="vid-desc">MBC 2026 쇼! 음악중심 리센느 무대 모음 플레이리스트</div>
             <div class="vid-actions">
               <button type="button" class="vid-watch-btn">▶ 보드에서 바로 보기</button>
-              <a class="src-link" href="https://www.youtube.com/watch?v=NUkJRpODjgs" target="_blank" rel="noopener">유튜브 열기 ↗</a>
+              <a class="src-link" href="https://www.youtube.com/watch?v=NUkJRpODjgs" target="_blank" rel="noopener noreferrer">유튜브 열기 ↗</a>
             </div>
           </div>
         </div>
@@ -3609,7 +3634,7 @@
             <div class="vid-desc">MBC M 쇼챔피언 세로직캠MIX 공식 클립</div>
             <div class="vid-actions">
               <button type="button" class="vid-watch-btn">▶ 보드에서 바로 보기</button>
-              <a class="src-link" href="https://www.youtube.com/watch?v=n0vO6_fsMDk" target="_blank" rel="noopener">유튜브 열기 ↗</a>
+              <a class="src-link" href="https://www.youtube.com/watch?v=n0vO6_fsMDk" target="_blank" rel="noopener noreferrer">유튜브 열기 ↗</a>
             </div>
           </div>
         </div>
@@ -3624,7 +3649,7 @@
             <div class="vid-desc">2026 뮤직뱅크 글로벌 페스티벌 인 재팬 DAY 2 원이·미나미 스페셜 무대</div>
             <div class="vid-actions">
               <button type="button" class="vid-watch-btn">▶ 보드에서 바로 보기</button>
-              <a class="src-link" href="https://www.youtube.com/watch?v=OAbBMiM-k9s" target="_blank" rel="noopener">유튜브 열기 ↗</a>
+              <a class="src-link" href="https://www.youtube.com/watch?v=OAbBMiM-k9s" target="_blank" rel="noopener noreferrer">유튜브 열기 ↗</a>
             </div>
           </div>
         </div>
@@ -3639,7 +3664,7 @@
             <div class="vid-desc">리센느 공식 유튜브 쇼츠 (리브·메이·제나)</div>
             <div class="vid-actions">
               <button type="button" class="vid-watch-btn">▶ 보드에서 바로 보기</button>
-              <a class="src-link" href="https://www.youtube.com/watch?v=qYGqvz7GjNQ" target="_blank" rel="noopener">유튜브 열기 ↗</a>
+              <a class="src-link" href="https://www.youtube.com/watch?v=qYGqvz7GjNQ" target="_blank" rel="noopener noreferrer">유튜브 열기 ↗</a>
             </div>
           </div>
         </div>
@@ -3654,7 +3679,7 @@
             <div class="vid-desc">멜론 공식 유튜브 쇼츠 (2026 연말결산 관련)</div>
             <div class="vid-actions">
               <button type="button" class="vid-watch-btn">▶ 보드에서 바로 보기</button>
-              <a class="src-link" href="https://www.youtube.com/watch?v=YOnfmC0pG-c" target="_blank" rel="noopener">유튜브 열기 ↗</a>
+              <a class="src-link" href="https://www.youtube.com/watch?v=YOnfmC0pG-c" target="_blank" rel="noopener noreferrer">유튜브 열기 ↗</a>
             </div>
           </div>
         </div>
@@ -3669,7 +3694,7 @@
             <div class="vid-desc">SBS 비디오머그 인터뷰 리센느 출연분</div>
             <div class="vid-actions">
               <button type="button" class="vid-watch-btn">▶ 보드에서 바로 보기</button>
-              <a class="src-link" href="https://www.youtube.com/watch?v=XxF8IdVSb1s" target="_blank" rel="noopener">유튜브 열기 ↗</a>
+              <a class="src-link" href="https://www.youtube.com/watch?v=XxF8IdVSb1s" target="_blank" rel="noopener noreferrer">유튜브 열기 ↗</a>
             </div>
           </div>
         </div>
@@ -3684,7 +3709,7 @@
             <div class="vid-desc">UP 코노 시즌 2 EP.11 izna 편 (메이·제나 MC 출연)</div>
             <div class="vid-actions">
               <button type="button" class="vid-watch-btn">▶ 보드에서 바로 보기</button>
-              <a class="src-link" href="https://www.youtube.com/watch?v=lHlL-rOnUic" target="_blank" rel="noopener">유튜브 열기 ↗</a>
+              <a class="src-link" href="https://www.youtube.com/watch?v=lHlL-rOnUic" target="_blank" rel="noopener noreferrer">유튜브 열기 ↗</a>
             </div>
           </div>
         </div>
@@ -3699,7 +3724,7 @@
             <div class="vid-desc">2026 뮤직뱅크 글로벌 페스티벌 인 재팬 DAY 2 리센느 무대 공식 클립</div>
             <div class="vid-actions">
               <button type="button" class="vid-watch-btn">▶ 보드에서 바로 보기</button>
-              <a class="src-link" href="https://www.youtube.com/watch?v=D2K4FatyUP0" target="_blank" rel="noopener">유튜브 열기 ↗</a>
+              <a class="src-link" href="https://www.youtube.com/watch?v=D2K4FatyUP0" target="_blank" rel="noopener noreferrer">유튜브 열기 ↗</a>
             </div>
           </div>
         </div>
@@ -3714,7 +3739,7 @@
             <div class="vid-desc">2026 SBS 연예대상 2부 오프닝 축하무대 공식 클립 (단독 무대)</div>
             <div class="vid-actions">
               <button type="button" class="vid-watch-btn">여기서 보기</button>
-              <a class="src-link" href="https://www.youtube.com/watch?v=gCvNleRiO3M" target="_blank" rel="noopener">유튜브 ↗</a>
+              <a class="src-link" href="https://www.youtube.com/watch?v=gCvNleRiO3M" target="_blank" rel="noopener noreferrer">유튜브 ↗</a>
             </div>
           </div>
         </div>
@@ -3729,7 +3754,7 @@
             <div class="vid-desc">리센느 공식 유튜브 MMA 2026 비하인드 영상</div>
             <div class="vid-actions">
               <button type="button" class="vid-watch-btn">여기서 보기</button>
-              <a class="src-link" href="https://www.youtube.com/watch?v=MiWQw_FD77s" target="_blank" rel="noopener">유튜브 ↗</a>
+              <a class="src-link" href="https://www.youtube.com/watch?v=MiWQw_FD77s" target="_blank" rel="noopener noreferrer">유튜브 ↗</a>
             </div>
           </div>
         </div>
@@ -3744,7 +3769,7 @@
             <div class="vid-desc">리센느 공식 유튜브 미나미 챌린지 쇼츠</div>
             <div class="vid-actions">
               <button type="button" class="vid-watch-btn">여기서 보기</button>
-              <a class="src-link" href="https://www.youtube.com/watch?v=RXgOQAHKSKY" target="_blank" rel="noopener">유튜브 ↗</a>
+              <a class="src-link" href="https://www.youtube.com/watch?v=RXgOQAHKSKY" target="_blank" rel="noopener noreferrer">유튜브 ↗</a>
             </div>
           </div>
         </div>
@@ -3759,8 +3784,8 @@
             <div class="vid-desc">izna 최정은 × 미나미 〈IWALY (사랑으로 남길)〉 챌린지 · 공식 유튜브 쇼츠 &amp; 인스타 릴스</div>
             <div class="vid-actions">
               <button type="button" class="vid-watch-btn">여기서 보기</button>
-              <a class="src-link" href="https://www.youtube.com/shorts/eZ0QKQZzuSI" target="_blank" rel="noopener">유튜브 ↗</a>
-              <a class="src-link" href="https://www.instagram.com/reel/Dhc4NV_Mmah/" target="_blank" rel="noopener">릴스 ↗</a>
+              <a class="src-link" href="https://www.youtube.com/shorts/eZ0QKQZzuSI" target="_blank" rel="noopener noreferrer">유튜브 ↗</a>
+              <a class="src-link" href="https://www.instagram.com/reel/Dhc4NV_Mmah/" target="_blank" rel="noopener noreferrer">릴스 ↗</a>
             </div>
           </div>
         </div>
@@ -3775,7 +3800,7 @@
             <div class="vid-desc">SBS 가요대전 DAY 1(12.24) 무대 · 원이(WONI) 공식 4K 직캠</div>
             <div class="vid-actions">
               <button type="button" class="vid-watch-btn">여기서 보기</button>
-              <a class="src-link" href="https://www.youtube.com/watch?v=VCSg1vZ9gvg" target="_blank" rel="noopener">유튜브 ↗</a>
+              <a class="src-link" href="https://www.youtube.com/watch?v=VCSg1vZ9gvg" target="_blank" rel="noopener noreferrer">유튜브 ↗</a>
             </div>
           </div>
         </div>
@@ -3790,7 +3815,7 @@
             <div class="vid-desc">SBS 가요대전 DAY 1(12.24) 무대 · 리브(LIV) 공식 4K 직캠</div>
             <div class="vid-actions">
               <button type="button" class="vid-watch-btn">여기서 보기</button>
-              <a class="src-link" href="https://www.youtube.com/watch?v=QR8Fi7iafcM" target="_blank" rel="noopener">유튜브 ↗</a>
+              <a class="src-link" href="https://www.youtube.com/watch?v=QR8Fi7iafcM" target="_blank" rel="noopener noreferrer">유튜브 ↗</a>
             </div>
           </div>
         </div>
@@ -3805,7 +3830,7 @@
             <div class="vid-desc">SBS 가요대전 DAY 1(12.24) 무대 · 미나미(MINAMI) 공식 4K 직캠</div>
             <div class="vid-actions">
               <button type="button" class="vid-watch-btn">여기서 보기</button>
-              <a class="src-link" href="https://www.youtube.com/watch?v=tvatlm6ExNU" target="_blank" rel="noopener">유튜브 ↗</a>
+              <a class="src-link" href="https://www.youtube.com/watch?v=tvatlm6ExNU" target="_blank" rel="noopener noreferrer">유튜브 ↗</a>
             </div>
           </div>
         </div>
@@ -3820,7 +3845,7 @@
             <div class="vid-desc">SBS 가요대전 DAY 1(12.24) 무대 · 메이(MAY) 공식 4K 직캠</div>
             <div class="vid-actions">
               <button type="button" class="vid-watch-btn">여기서 보기</button>
-              <a class="src-link" href="https://www.youtube.com/watch?v=LBtJCpx5mXU" target="_blank" rel="noopener">유튜브 ↗</a>
+              <a class="src-link" href="https://www.youtube.com/watch?v=LBtJCpx5mXU" target="_blank" rel="noopener noreferrer">유튜브 ↗</a>
             </div>
           </div>
         </div>
@@ -3835,7 +3860,7 @@
             <div class="vid-desc">SBS 가요대전 DAY 1(12.24) 무대 · 제나(ZENA) 공식 4K 직캠</div>
             <div class="vid-actions">
               <button type="button" class="vid-watch-btn">여기서 보기</button>
-              <a class="src-link" href="https://www.youtube.com/watch?v=GVjZO7gWAX0" target="_blank" rel="noopener">유튜브 ↗</a>
+              <a class="src-link" href="https://www.youtube.com/watch?v=GVjZO7gWAX0" target="_blank" rel="noopener noreferrer">유튜브 ↗</a>
             </div>
           </div>
         </div>
@@ -3850,7 +3875,7 @@
             <div class="vid-desc">리브 × &amp;TEAM 마키 〈백화요란 (Inside Out)〉 챌린지 공식 유튜브 쇼츠</div>
             <div class="vid-actions">
               <button type="button" class="vid-watch-btn">여기서 보기</button>
-              <a class="src-link" href="https://www.youtube.com/watch?v=c9Geg8pDhSA" target="_blank" rel="noopener">유튜브 ↗</a>
+              <a class="src-link" href="https://www.youtube.com/watch?v=c9Geg8pDhSA" target="_blank" rel="noopener noreferrer">유튜브 ↗</a>
             </div>
           </div>
         </div>
@@ -3865,7 +3890,7 @@
             <div class="vid-desc">MBC 〈전지적 참견 시점〉 430회 본방송 클립 · 김성규 리센느 덕질 일상</div>
             <div class="vid-actions">
               <button type="button" class="vid-watch-btn">여기서 보기</button>
-              <a class="src-link" href="https://www.youtube.com/watch?v=QYlQ8u8K35E" target="_blank" rel="noopener">유튜브 ↗</a>
+              <a class="src-link" href="https://www.youtube.com/watch?v=QYlQ8u8K35E" target="_blank" rel="noopener noreferrer">유튜브 ↗</a>
             </div>
           </div>
         </div>
@@ -3880,7 +3905,7 @@
             <div class="vid-desc">원이 × 이즈나(izna) 마이 〈With〉 챌린지 공식 유튜브 쇼츠</div>
             <div class="vid-actions">
               <button type="button" class="vid-watch-btn">여기서 보기</button>
-              <a class="src-link" href="https://www.youtube.com/watch?v=M_1Qd2sozoE" target="_blank" rel="noopener">유튜브 ↗</a>
+              <a class="src-link" href="https://www.youtube.com/watch?v=M_1Qd2sozoE" target="_blank" rel="noopener noreferrer">유튜브 ↗</a>
             </div>
           </div>
         </div>
@@ -3895,7 +3920,7 @@
             <div class="vid-desc">2026 KBS 연예대상 40주년 축하무대 중 &lsquo;WITH&rsquo; 구간 KBS 공식 유튜브 쇼츠</div>
             <div class="vid-actions">
               <button type="button" class="vid-watch-btn">여기서 보기</button>
-              <a class="src-link" href="https://www.youtube.com/shorts/Me4z0ZKGT0I" target="_blank" rel="noopener">유튜브 ↗</a>
+              <a class="src-link" href="https://www.youtube.com/shorts/Me4z0ZKGT0I" target="_blank" rel="noopener noreferrer">유튜브 ↗</a>
             </div>
           </div>
         </div>
@@ -3910,7 +3935,7 @@
             <div class="vid-desc">2027.01.02(토) 23:10 MBC 방송 예정 · 리센느 출연 회차 공식 예고 영상</div>
             <div class="vid-actions">
               <button type="button" class="vid-watch-btn">여기서 보기</button>
-              <a class="src-link" href="https://www.youtube.com/watch?v=KXdly3dL_FU" target="_blank" rel="noopener">유튜브 ↗</a>
+              <a class="src-link" href="https://www.youtube.com/watch?v=KXdly3dL_FU" target="_blank" rel="noopener noreferrer">유튜브 ↗</a>
             </div>
           </div>
         </div>
@@ -3925,7 +3950,7 @@
             <div class="vid-desc">2026 KBS 연예대상 40주년 축하무대 본 방송(21:20 KBS 2TV, 여의도 KBS홀) 영상 · &lsquo;LOVE ATTACK + With&rsquo; 구성</div>
             <div class="vid-actions">
               <button type="button" class="vid-watch-btn">여기서 보기</button>
-              <a class="src-link" href="https://www.youtube.com/watch?v=cBNg6ZrdNrE" target="_blank" rel="noopener">유튜브 ↗</a>
+              <a class="src-link" href="https://www.youtube.com/watch?v=cBNg6ZrdNrE" target="_blank" rel="noopener noreferrer">유튜브 ↗</a>
             </div>
           </div>
         </div>
@@ -3940,7 +3965,7 @@
             <div class="vid-desc">2026 KBS 연예대상 여의도 레드카펫 인터뷰·현장 영상 (스타뉴스 STARNEWS)</div>
             <div class="vid-actions">
               <button type="button" class="vid-watch-btn">여기서 보기</button>
-              <a class="src-link" href="https://www.youtube.com/watch?v=okuE08NQv3E" target="_blank" rel="noopener">유튜브 ↗</a>
+              <a class="src-link" href="https://www.youtube.com/watch?v=okuE08NQv3E" target="_blank" rel="noopener noreferrer">유튜브 ↗</a>
             </div>
           </div>
         </div>
@@ -3955,7 +3980,7 @@
             <div class="vid-desc">2026 KBS 연예대상 여의도 레드카펫·포토타임 현장 영상 (디스패치 / Dispatch)</div>
             <div class="vid-actions">
               <button type="button" class="vid-watch-btn">여기서 보기</button>
-              <a class="src-link" href="https://www.youtube.com/watch?v=3Jah8Rr9fEY" target="_blank" rel="noopener">유튜브 ↗</a>
+              <a class="src-link" href="https://www.youtube.com/watch?v=3Jah8Rr9fEY" target="_blank" rel="noopener noreferrer">유튜브 ↗</a>
             </div>
           </div>
         </div>
@@ -3970,7 +3995,7 @@
             <div class="vid-desc">2026 SBS 가요대전 DAY 1(12/24) 동방신기 &lsquo;주문-MIROTIC&rsquo; 스페셜 컬래버 무대 미나미 4K 직캠</div>
             <div class="vid-actions">
               <button type="button" class="vid-watch-btn">여기서 보기</button>
-              <a class="src-link" href="https://www.youtube.com/watch?v=w8XBN5Fz9d8" target="_blank" rel="noopener">유튜브 ↗</a>
+              <a class="src-link" href="https://www.youtube.com/watch?v=w8XBN5Fz9d8" target="_blank" rel="noopener noreferrer">유튜브 ↗</a>
             </div>
           </div>
         </div>
@@ -3985,8 +4010,8 @@
             <div class="vid-desc">리센느 공식 계정 공개 미나미 × 이즈나 최정은 〈백화요란 (Inside Out)〉 챌린지 (재업로드 링크 반영 · 유튜브 쇼츠·인스타 릴스 동시 공개)</div>
             <div class="vid-actions">
               <button type="button" class="vid-watch-btn">여기서 보기</button>
-              <a class="src-link" href="https://www.youtube.com/shorts/BJYMiM8J7eM" target="_blank" rel="noopener">유튜브 ↗</a>
-              <a class="src-link" href="https://www.instagram.com/reel/DhZ36wphSk2/" target="_blank" rel="noopener">릴스 ↗</a>
+              <a class="src-link" href="https://www.youtube.com/shorts/BJYMiM8J7eM" target="_blank" rel="noopener noreferrer">유튜브 ↗</a>
+              <a class="src-link" href="https://www.instagram.com/reel/DhZ36wphSk2/" target="_blank" rel="noopener noreferrer">릴스 ↗</a>
             </div>
           </div>
         </div>
@@ -4001,8 +4026,8 @@
             <div class="vid-desc">&amp;TEAM 공식 계정 공개 앤팀 마키 × 리센느 리브 〈Yukiakari〉 챌린지 (유튜브 쇼츠·인스타 릴스 동시 공개)</div>
             <div class="vid-actions">
               <button type="button" class="vid-watch-btn">여기서 보기</button>
-              <a class="src-link" href="https://www.youtube.com/shorts/OGCY4Svtn4k" target="_blank" rel="noopener">유튜브 ↗</a>
-              <a class="src-link" href="https://www.instagram.com/reel/DhZ0i9yhdbC/" target="_blank" rel="noopener">릴스 ↗</a>
+              <a class="src-link" href="https://www.youtube.com/shorts/OGCY4Svtn4k" target="_blank" rel="noopener noreferrer">유튜브 ↗</a>
+              <a class="src-link" href="https://www.instagram.com/reel/DhZ0i9yhdbC/" target="_blank" rel="noopener noreferrer">릴스 ↗</a>
             </div>
           </div>
         </div>
@@ -4017,8 +4042,8 @@
             <div class="vid-desc">리센느 공식 계정 공개 원이 × 엔믹스 설윤 〈With〉 챌린지 (유튜브 쇼츠·인스타 릴스 동시 공개)</div>
             <div class="vid-actions">
               <button type="button" class="vid-watch-btn">여기서 보기</button>
-              <a class="src-link" href="https://www.youtube.com/shorts/nUlWL5vxqhY" target="_blank" rel="noopener">유튜브 ↗</a>
-              <a class="src-link" href="https://www.instagram.com/reel/DhZxHl4hXlH/" target="_blank" rel="noopener">릴스 ↗</a>
+              <a class="src-link" href="https://www.youtube.com/shorts/nUlWL5vxqhY" target="_blank" rel="noopener noreferrer">유튜브 ↗</a>
+              <a class="src-link" href="https://www.instagram.com/reel/DhZxHl4hXlH/" target="_blank" rel="noopener noreferrer">릴스 ↗</a>
             </div>
           </div>
         </div>
@@ -4033,7 +4058,7 @@
             <div class="vid-desc">2026 아시아 아티스트 어워즈(가오슝 내셔널 스타디움) 리센느 현장 리액션캠</div>
             <div class="vid-actions">
               <button type="button" class="vid-watch-btn">여기서 보기</button>
-              <a class="src-link" href="https://www.youtube.com/watch?v=kNPwwOvyvgE" target="_blank" rel="noopener">유튜브 ↗</a>
+              <a class="src-link" href="https://www.youtube.com/watch?v=kNPwwOvyvgE" target="_blank" rel="noopener noreferrer">유튜브 ↗</a>
             </div>
           </div>
         </div>
@@ -4048,7 +4073,7 @@
             <div class="vid-desc">배우 김성규가 리센느빵·포토카드를 모으며 멤버들과 만나는 430회 선공개 영상 (본방송 12/26 토 23:10 MBC)</div>
             <div class="vid-actions">
               <button type="button" class="vid-watch-btn">여기서 보기</button>
-              <a class="src-link" href="https://www.youtube.com/watch?v=RS1RiDRDgL0" target="_blank" rel="noopener">유튜브 ↗</a>
+              <a class="src-link" href="https://www.youtube.com/watch?v=RS1RiDRDgL0" target="_blank" rel="noopener noreferrer">유튜브 ↗</a>
             </div>
           </div>
         </div>
@@ -4063,8 +4088,8 @@
             <div class="vid-desc">리센느 공식 유튜브 쇼츠·인스타그램 단체 릴스 동시 공개 크리스마스 영상</div>
             <div class="vid-actions">
               <button type="button" class="vid-watch-btn">여기서 보기</button>
-              <a class="src-link" href="https://www.youtube.com/watch?v=_Mn-LZbz9X8" target="_blank" rel="noopener">유튜브 ↗</a>
-              <a class="src-link" href="https://www.instagram.com/reel/DhXunBlB8Jr/" target="_blank" rel="noopener">릴스 ↗</a>
+              <a class="src-link" href="https://www.youtube.com/watch?v=_Mn-LZbz9X8" target="_blank" rel="noopener noreferrer">유튜브 ↗</a>
+              <a class="src-link" href="https://www.instagram.com/reel/DhXunBlB8Jr/" target="_blank" rel="noopener noreferrer">릴스 ↗</a>
             </div>
           </div>
         </div>
@@ -4074,7 +4099,7 @@
             <div class="vid-title">연말에 리센느처럼 놀기</div>
             <div class="vid-desc">리센느 공식 인스타그램 단체 릴스 (크리스마스 트리 앞 단체 영상 · 유튜브 쇼츠 동시 공개 미확인)</div>
             <div class="vid-actions">
-              <a class="src-link" href="https://www.instagram.com/reel/DhXmSjcSnEO/" target="_blank" rel="noopener">인스타 릴스 보기 ↗</a>
+              <a class="src-link" href="https://www.instagram.com/reel/DhXmSjcSnEO/" target="_blank" rel="noopener noreferrer">인스타 릴스 보기 ↗</a>
             </div>
           </div>
         </div>
@@ -4089,7 +4114,7 @@
             <div class="vid-desc">SBS 가요대전 〈Perfect Man〉 무대 다음 날 공개된 리센느 공식 유튜브 단체 쇼츠</div>
             <div class="vid-actions">
               <button type="button" class="vid-watch-btn">▶ 보드에서 바로 보기</button>
-              <a class="src-link" href="https://www.youtube.com/watch?v=kIgkmCKHPn0" target="_blank" rel="noopener">유튜브 열기 ↗</a>
+              <a class="src-link" href="https://www.youtube.com/watch?v=kIgkmCKHPn0" target="_blank" rel="noopener noreferrer">유튜브 열기 ↗</a>
             </div>
           </div>
         </div>
@@ -4104,8 +4129,8 @@
             <div class="vid-desc">엔믹스 설윤 × 리센느 원이 크리스마스 챌린지 · 공식 유튜브 쇼츠 &amp; 인스타 릴스</div>
             <div class="vid-actions">
               <button type="button" class="vid-watch-btn">▶ 보드에서 바로 보기</button>
-              <a class="src-link" href="https://www.youtube.com/shorts/zC1Odncqkz8" target="_blank" rel="noopener">유튜브 열기 ↗</a>
-              <a class="src-link" href="https://www.instagram.com/reel/DhXMRmAtIYf/" target="_blank" rel="noopener">릴스 ↗</a>
+              <a class="src-link" href="https://www.youtube.com/shorts/zC1Odncqkz8" target="_blank" rel="noopener noreferrer">유튜브 열기 ↗</a>
+              <a class="src-link" href="https://www.instagram.com/reel/DhXMRmAtIYf/" target="_blank" rel="noopener noreferrer">릴스 ↗</a>
             </div>
           </div>
         </div>
@@ -4120,8 +4145,8 @@
             <div class="vid-desc">크리스마스 당일 리센느 공식 유튜브 쇼츠 · 인스타그램 릴스 동시 공개 영상</div>
             <div class="vid-actions">
               <button type="button" class="vid-watch-btn">▶ 보드에서 바로 보기</button>
-              <a class="src-link" href="https://www.youtube.com/shorts/ByvEqpObShk" target="_blank" rel="noopener">유튜브 열기 ↗</a>
-              <a class="src-link" href="https://www.instagram.com/reel/DhXFa3dhSZL/" target="_blank" rel="noopener">릴스 ↗</a>
+              <a class="src-link" href="https://www.youtube.com/shorts/ByvEqpObShk" target="_blank" rel="noopener noreferrer">유튜브 열기 ↗</a>
+              <a class="src-link" href="https://www.instagram.com/reel/DhXFa3dhSZL/" target="_blank" rel="noopener noreferrer">릴스 ↗</a>
             </div>
           </div>
         </div>
@@ -4136,7 +4161,7 @@
             <div class="vid-desc">리센느 공식 유튜브 채널에 공개된 2026년 크리스마스 인사 스페셜 클립</div>
             <div class="vid-actions">
               <button type="button" class="vid-watch-btn">▶ 보드에서 바로 보기</button>
-              <a class="src-link" href="https://www.youtube.com/watch?v=1lplrn-CZW4" target="_blank" rel="noopener">유튜브 열기 ↗</a>
+              <a class="src-link" href="https://www.youtube.com/watch?v=1lplrn-CZW4" target="_blank" rel="noopener noreferrer">유튜브 열기 ↗</a>
             </div>
           </div>
         </div>
@@ -4151,7 +4176,7 @@
             <div class="vid-desc">제41회 골든디스크어워즈 디지털 음원 본상 후보 소개 영상 · 리센느 〈Pretty Girl〉 후보 (시상식 2027.01.10 하노이 DAY 2)</div>
             <div class="vid-actions">
               <button type="button" class="vid-watch-btn">▶ 보드에서 바로 보기</button>
-              <a class="src-link" href="https://www.youtube.com/watch?v=_yORYU-1X7s" target="_blank" rel="noopener">유튜브 열기 ↗</a>
+              <a class="src-link" href="https://www.youtube.com/watch?v=_yORYU-1X7s" target="_blank" rel="noopener noreferrer">유튜브 열기 ↗</a>
             </div>
           </div>
         </div>
@@ -4166,7 +4191,7 @@
             <div class="vid-desc">2026 SBS 가요대전 DAY 1 선후배 컬래버레이션 무대 (재공개 공식 링크) · 이서(IVE)×규진(NMIXX)×미나미(RESCENE)</div>
             <div class="vid-actions">
               <button type="button" class="vid-watch-btn">▶ 보드에서 바로 보기</button>
-              <a class="src-link" href="https://www.youtube.com/watch?v=6JKKErbCTbA" target="_blank" rel="noopener">유튜브 열기 ↗</a>
+              <a class="src-link" href="https://www.youtube.com/watch?v=6JKKErbCTbA" target="_blank" rel="noopener noreferrer">유튜브 열기 ↗</a>
             </div>
           </div>
         </div>
@@ -4181,7 +4206,7 @@
             <div class="vid-desc">대만 TVBS 뉴스 · 2026 SBS 가요대전 DAY 1 블루·화이트 크리스마스 의상 클립 (Shorts)</div>
             <div class="vid-actions">
               <button type="button" class="vid-watch-btn">▶ 보드에서 바로 보기</button>
-              <a class="src-link" href="https://www.youtube.com/shorts/6OWWZxHaNbc" target="_blank" rel="noopener">유튜브 열기 ↗</a>
+              <a class="src-link" href="https://www.youtube.com/shorts/6OWWZxHaNbc" target="_blank" rel="noopener noreferrer">유튜브 열기 ↗</a>
             </div>
           </div>
         </div>
@@ -4196,7 +4221,7 @@
             <div class="vid-desc">리센느 공식 유튜브 신규 업로드 영상</div>
             <div class="vid-actions">
               <button type="button" class="vid-watch-btn">▶ 보드에서 바로 보기</button>
-              <a class="src-link" href="https://www.youtube.com/watch?v=dmSJthxsIX0" target="_blank" rel="noopener">유튜브 열기 ↗</a>
+              <a class="src-link" href="https://www.youtube.com/watch?v=dmSJthxsIX0" target="_blank" rel="noopener noreferrer">유튜브 열기 ↗</a>
             </div>
           </div>
         </div>
@@ -4211,7 +4236,7 @@
             <div class="vid-desc">UP 코노 시즌 2 EP.10 튜이드 편 관련 리액션캠 클립</div>
             <div class="vid-actions">
               <button type="button" class="vid-watch-btn">▶ 보드에서 바로 보기</button>
-              <a class="src-link" href="https://www.youtube.com/watch?v=efnN9BmdFvw" target="_blank" rel="noopener">유튜브 열기 ↗</a>
+              <a class="src-link" href="https://www.youtube.com/watch?v=efnN9BmdFvw" target="_blank" rel="noopener noreferrer">유튜브 열기 ↗</a>
             </div>
           </div>
         </div>
@@ -4226,7 +4251,7 @@
             <div class="vid-desc">2026 SBS 가요대전 DAY 1 · 30주년 명곡 오마주 무대 (일산 킨텍스)</div>
             <div class="vid-actions">
               <button type="button" class="vid-watch-btn">▶ 보드에서 바로 보기</button>
-              <a class="src-link" href="https://www.youtube.com/watch?v=AC5Rc-SK18g" target="_blank" rel="noopener">유튜브 열기 ↗</a>
+              <a class="src-link" href="https://www.youtube.com/watch?v=AC5Rc-SK18g" target="_blank" rel="noopener noreferrer">유튜브 열기 ↗</a>
             </div>
           </div>
         </div>
@@ -4241,7 +4266,7 @@
             <div class="vid-desc">메이·제나 MC · 게스트 튜이드(TUIDE) 본편 공개 (12/24 19:00)</div>
             <div class="vid-actions">
               <button type="button" class="vid-watch-btn">▶ 보드에서 바로 보기</button>
-              <a class="src-link" href="https://www.youtube.com/watch?v=e11n7yI2PxE" target="_blank" rel="noopener">유튜브 열기 ↗</a>
+              <a class="src-link" href="https://www.youtube.com/watch?v=e11n7yI2PxE" target="_blank" rel="noopener noreferrer">유튜브 열기 ↗</a>
             </div>
           </div>
         </div>
@@ -4256,7 +4281,7 @@
             <div class="vid-desc">2026 SBS 가요대전 DAY 1 본무대 영상 공개 (일산 킨텍스)</div>
             <div class="vid-actions">
               <button type="button" class="vid-watch-btn">▶ 보드에서 바로 보기</button>
-              <a class="src-link" href="https://www.youtube.com/watch?v=qRFu_M5otgo" target="_blank" rel="noopener">유튜브 열기 ↗</a>
+              <a class="src-link" href="https://www.youtube.com/watch?v=qRFu_M5otgo" target="_blank" rel="noopener noreferrer">유튜브 열기 ↗</a>
             </div>
           </div>
         </div>
@@ -4271,7 +4296,7 @@
             <div class="vid-desc">리센느 공식 유튜브 2026 KGMA 비하인드 영상 공개 (12/23 20:00)</div>
             <div class="vid-actions">
               <button type="button" class="vid-watch-btn">▶ 보드에서 바로 보기</button>
-              <a class="src-link" href="https://www.youtube.com/watch?v=DoXIBnYtsJs" target="_blank" rel="noopener">유튜브 열기 ↗</a>
+              <a class="src-link" href="https://www.youtube.com/watch?v=DoXIBnYtsJs" target="_blank" rel="noopener noreferrer">유튜브 열기 ↗</a>
             </div>
           </div>
         </div>
@@ -4287,7 +4312,7 @@
             <div class="vid-desc">리센느 공식 유튜브 쇼츠 공개 (12/23 18:00 감지)</div>
             <div class="vid-actions">
               <button type="button" class="vid-watch-btn">▶ 보드에서 바로 보기</button>
-              <a class="src-link" href="https://www.youtube.com/watch?v=1WYw1CKocoM" target="_blank" rel="noopener">유튜브 열기 ↗</a>
+              <a class="src-link" href="https://www.youtube.com/watch?v=1WYw1CKocoM" target="_blank" rel="noopener noreferrer">유튜브 열기 ↗</a>
             </div>
           </div>
         </div>
@@ -4302,7 +4327,7 @@
             <div class="vid-desc">리센느 공식 유튜브 쇼츠 공개 (12/23 17:30 감지)</div>
             <div class="vid-actions">
               <button type="button" class="vid-watch-btn">▶ 보드에서 바로 보기</button>
-              <a class="src-link" href="https://www.youtube.com/watch?v=4tA-fY4EyNw" target="_blank" rel="noopener">유튜브 열기 ↗</a>
+              <a class="src-link" href="https://www.youtube.com/watch?v=4tA-fY4EyNw" target="_blank" rel="noopener noreferrer">유튜브 열기 ↗</a>
             </div>
           </div>
         </div>
@@ -4317,7 +4342,7 @@
             <div class="vid-desc">리센느 공식 유튜브 쇼츠 공개 (12/23 17:00 감지)</div>
             <div class="vid-actions">
               <button type="button" class="vid-watch-btn">▶ 보드에서 바로 보기</button>
-              <a class="src-link" href="https://www.youtube.com/watch?v=fb4xQkiElhs" target="_blank" rel="noopener">유튜브 열기 ↗</a>
+              <a class="src-link" href="https://www.youtube.com/watch?v=fb4xQkiElhs" target="_blank" rel="noopener noreferrer">유튜브 열기 ↗</a>
             </div>
           </div>
         </div>
@@ -4332,7 +4357,7 @@
             <div class="vid-desc">오늘(12/22) 18:00 공개된 리무진서비스 EP.248 2026 연말특집의 미나미 〈화이트 (WHITE)〉 쇼츠 · 23:10 KBS 2TV 〈스튜디오 K〉 방송</div>
             <div class="vid-actions">
               <button type="button" class="vid-watch-btn">▶ 보드에서 바로 보기</button>
-              <a class="src-link" href="https://www.youtube.com/watch?v=S5kXQ4E2R6Q" target="_blank" rel="noopener">유튜브 열기 ↗</a>
+              <a class="src-link" href="https://www.youtube.com/watch?v=S5kXQ4E2R6Q" target="_blank" rel="noopener noreferrer">유튜브 열기 ↗</a>
             </div>
           </div>
         </div>
@@ -4347,7 +4372,7 @@
             <div class="vid-desc">르세라핌 김채원·리센느 미나미 공동 게스트 · 18:00 유튜브 최초공개 · 23:10 KBS 2TV 〈스튜디오 K〉 방송 · 파스텔, 그대 내게 다시, Bambi, DAY BY DAY, 화이트 (White)</div>
             <div class="vid-actions">
               <button type="button" class="vid-watch-btn">▶ 보드에서 바로 보기</button>
-              <a class="src-link" href="https://www.youtube.com/watch?v=9sA1oJq8VD4" target="_blank" rel="noopener">유튜브 열기 ↗</a>
+              <a class="src-link" href="https://www.youtube.com/watch?v=9sA1oJq8VD4" target="_blank" rel="noopener noreferrer">유튜브 열기 ↗</a>
             </div>
           </div>
         </div>
@@ -4362,7 +4387,7 @@
             <div class="vid-desc">데뷔 1001일 기념 리센느 공식 유튜브 단체 쇼츠 영상</div>
             <div class="vid-actions">
               <button type="button" class="vid-watch-btn">▶ 보드에서 바로 보기</button>
-              <a class="src-link" href="https://www.youtube.com/watch?v=chZQG5Uw4iA" target="_blank" rel="noopener">유튜브 열기 ↗</a>
+              <a class="src-link" href="https://www.youtube.com/watch?v=chZQG5Uw4iA" target="_blank" rel="noopener noreferrer">유튜브 열기 ↗</a>
             </div>
           </div>
         </div>
@@ -4377,7 +4402,7 @@
             <div class="vid-desc">데뷔 1000일 당일 저녁 공식 유튜브에 공개된 미니 4집 [PULSE] 앨범 라이브 영상</div>
             <div class="vid-actions">
               <button type="button" class="vid-watch-btn">▶ 보드에서 바로 보기</button>
-              <a class="src-link" href="https://www.youtube.com/watch?v=Hi0kFhZi3xE" target="_blank" rel="noopener">유튜브 열기 ↗</a>
+              <a class="src-link" href="https://www.youtube.com/watch?v=Hi0kFhZi3xE" target="_blank" rel="noopener noreferrer">유튜브 열기 ↗</a>
             </div>
           </div>
         </div>
@@ -4393,7 +4418,7 @@
             <div class="vid-desc">12/26(토) 23:10 방송 · 리센느 찐팬 김성규의 리센느빵 원정 &amp; 실물 영접 예고</div>
             <div class="vid-actions">
               <button type="button" class="vid-play-btn">▶ 보드에서 바로 재생</button>
-              <a class="src-link" href="https://www.youtube.com/watch?v=4DmXKQEWqVc" target="_blank" rel="noopener">유튜브 열기 ↗</a>
+              <a class="src-link" href="https://www.youtube.com/watch?v=4DmXKQEWqVc" target="_blank" rel="noopener noreferrer">유튜브 열기 ↗</a>
             </div>
           </div>
         </div>
@@ -4408,7 +4433,7 @@
             <div class="vid-desc">데뷔 1000일 당일 18:00 KST에 진행된 공식 유튜브 라이브 다시보기</div>
             <div class="vid-actions">
               <button type="button" class="vid-watch-btn">▶ 보드에서 바로 보기</button>
-              <a class="src-link" href="https://www.youtube.com/watch?v=19-5vVUSgOQ" target="_blank" rel="noopener">유튜브 열기 ↗</a>
+              <a class="src-link" href="https://www.youtube.com/watch?v=19-5vVUSgOQ" target="_blank" rel="noopener noreferrer">유튜브 열기 ↗</a>
             </div>
           </div>
         </div>
@@ -4423,7 +4448,7 @@
             <div class="vid-desc">12/20 17:30 공개 · 솔파스튜디오 제작 (25:08) · 12/21 긴급 회동 Q&amp;A: 복귀 내년 2~3월경 논의 중(미확정), 회사·리센느 모두 최우선</div>
             <div class="vid-actions">
               <button type="button" class="vid-watch-btn">▶ 보드에서 바로 보기</button>
-              <a class="src-link" href="https://www.youtube.com/watch?v=AGNx3m1KJOQ" target="_blank" rel="noopener">유튜브 열기 ↗</a>
+              <a class="src-link" href="https://www.youtube.com/watch?v=AGNx3m1KJOQ" target="_blank" rel="noopener noreferrer">유튜브 열기 ↗</a>
             </div>
           </div>
         </div>
@@ -4438,7 +4463,7 @@
             <div class="vid-desc">리센느 음원총공팀이 데뷔 1000일 자정에 공개한 축하 영상 (1:12)</div>
             <div class="vid-actions">
               <button type="button" class="vid-watch-btn">▶ 보드에서 바로 보기</button>
-              <a class="src-link" href="https://www.youtube.com/watch?v=8FDyX-ib1_s" target="_blank" rel="noopener">유튜브 열기 ↗</a>
+              <a class="src-link" href="https://www.youtube.com/watch?v=8FDyX-ib1_s" target="_blank" rel="noopener noreferrer">유튜브 열기 ↗</a>
             </div>
           </div>
         </div>
@@ -4453,7 +4478,7 @@
             <div class="vid-desc">'95 서울가요제 본선 2부 솔로 무대 · 온라인 투표 최고 인기스타상 수상</div>
             <div class="vid-actions">
               <button type="button" class="vid-watch-btn">▶ 보드에서 바로 보기</button>
-              <a class="src-link" href="https://www.youtube.com/watch?v=fHrDDVz7dJE" target="_blank" rel="noopener">유튜브 열기 ↗</a>
+              <a class="src-link" href="https://www.youtube.com/watch?v=fHrDDVz7dJE" target="_blank" rel="noopener noreferrer">유튜브 열기 ↗</a>
             </div>
           </div>
         </div>
@@ -4469,7 +4494,7 @@
             <div class="vid-desc">12/22(화) 18:00 유튜브 최초공개 · 23:10 KBS 2TV 스튜디오 K 방송</div>
             <div class="vid-actions">
               <button type="button" class="vid-watch-btn">▶ 보드에서 바로 보기</button>
-              <a class="src-link" href="https://youtube.com/shorts/msy-YFfWCRA" target="_blank" rel="noopener">유튜브 열기 ↗</a>
+              <a class="src-link" href="https://youtube.com/shorts/msy-YFfWCRA" target="_blank" rel="noopener noreferrer">유튜브 열기 ↗</a>
             </div>
           </div>
         </div>
@@ -4485,7 +4510,7 @@
             <div class="vid-desc">리센느가 전하는 크리스마스 인사 콜라보 15초 영상</div>
             <div class="vid-actions">
               <button type="button" class="vid-watch-btn">▶ 보드에서 바로 보기</button>
-              <a class="src-link" href="https://www.youtube.com/watch?v=l_XrIclRqco" target="_blank" rel="noopener">유튜브 열기 ↗</a>
+              <a class="src-link" href="https://www.youtube.com/watch?v=l_XrIclRqco" target="_blank" rel="noopener noreferrer">유튜브 열기 ↗</a>
             </div>
           </div>
         </div>
@@ -4501,7 +4526,7 @@
             <div class="vid-desc">삼각김밥 6종·호빵 3종·PBiCK 과자 5종 콜라보 상품 공개 예고</div>
             <div class="vid-actions">
               <button type="button" class="vid-watch-btn">▶ 보드에서 바로 보기</button>
-              <a class="src-link" href="https://www.youtube.com/watch?v=SdjOHC0WJ6c" target="_blank" rel="noopener">유튜브 열기 ↗</a>
+              <a class="src-link" href="https://www.youtube.com/watch?v=SdjOHC0WJ6c" target="_blank" rel="noopener noreferrer">유튜브 열기 ↗</a>
             </div>
           </div>
         </div>
@@ -4517,7 +4542,7 @@
             <div class="vid-desc">새벽 깜짝 라이브 다시보기 (00:24~01:39 KST · 약 1시간 15분)</div>
             <div class="vid-actions">
               <button type="button" class="vid-watch-btn">▶ 보드에서 바로 보기</button>
-              <a class="src-link" href="https://www.youtube.com/watch?v=WS-DBtdcHHA" target="_blank" rel="noopener">유튜브 열기 ↗</a>
+              <a class="src-link" href="https://www.youtube.com/watch?v=WS-DBtdcHHA" target="_blank" rel="noopener noreferrer">유튜브 열기 ↗</a>
             </div>
           </div>
         </div>
@@ -4533,7 +4558,7 @@
             <div class="vid-desc">보드게임 리얼 버라이어티 1회 원이 출연 (허성태·에스쿱스·오너)</div>
             <div class="vid-actions">
               <button type="button" class="vid-watch-btn">▶ 보드에서 바로 보기</button>
-              <a class="src-link" href="https://www.youtube.com/watch?v=_lO6jP81QqI" target="_blank" rel="noopener">유튜브 열기 ↗</a>
+              <a class="src-link" href="https://www.youtube.com/watch?v=_lO6jP81QqI" target="_blank" rel="noopener noreferrer">유튜브 열기 ↗</a>
             </div>
           </div>
         </div>
@@ -4549,7 +4574,7 @@
             <div class="vid-desc">원이 개인 유튜브 채널 '안녕하세요원이입니다잘부탁드립니다'</div>
             <div class="vid-actions">
               <button type="button" class="vid-watch-btn">▶ 보드에서 바로 보기</button>
-              <a class="src-link" href="https://www.youtube.com/watch?v=JSSeRwunfDI" target="_blank" rel="noopener">유튜브 열기 ↗</a>
+              <a class="src-link" href="https://www.youtube.com/watch?v=JSSeRwunfDI" target="_blank" rel="noopener noreferrer">유튜브 열기 ↗</a>
             </div>
           </div>
         </div>
@@ -4565,7 +4590,7 @@
             <div class="vid-desc">리브·미나미·제나 유튜브 라이브 다시보기</div>
             <div class="vid-actions">
               <button type="button" class="vid-watch-btn">▶ 보드에서 바로 보기</button>
-              <a class="src-link" href="https://www.youtube.com/watch?v=lnoilhv6kTE" target="_blank" rel="noopener">유튜브 열기 ↗</a>
+              <a class="src-link" href="https://www.youtube.com/watch?v=lnoilhv6kTE" target="_blank" rel="noopener noreferrer">유튜브 열기 ↗</a>
             </div>
           </div>
         </div>
@@ -4581,7 +4606,7 @@
             <div class="vid-desc">리센느 대꾸 촬영 비하인드 영상</div>
             <div class="vid-actions">
               <button type="button" class="vid-watch-btn">▶ 보드에서 바로 보기</button>
-              <a class="src-link" href="https://youtu.be/xJXqKuw5lTY" target="_blank" rel="noopener">유튜브 열기 ↗</a>
+              <a class="src-link" href="https://youtu.be/xJXqKuw5lTY" target="_blank" rel="noopener noreferrer">유튜브 열기 ↗</a>
             </div>
           </div>
         </div>
@@ -4601,7 +4626,7 @@
       </div>
       <div class="vid-modal-foot">
         <span>일부 방송사 클립은 외부 재생 제한 시 아래 버튼으로 유튜브에서 볼 수 있어요.</span>
-        <a class="vid-modal-ext" id="vidModalExt" href="#" target="_blank" rel="noopener">유튜브에서 직접 보기 ↗</a>
+        <a class="vid-modal-ext" id="vidModalExt" href="#" target="_blank" rel="noopener noreferrer">유튜브에서 직접 보기 ↗</a>
       </div>
     </div>
   </div>
@@ -4639,12 +4664,30 @@
     var targetMidnight = Date.UTC(2027, 1, 19);
     var diff = Math.round((targetMidnight - todayMidnight) / (1000 * 60 * 60 * 24));
     var el = document.getElementById('ddayText');
-    if (!el) return;
-    if (diff > 0) el.textContent = 'D-' + diff;
-    else if (diff === 0) el.textContent = 'D-DAY';
-    else el.textContent = 'D+' + Math.abs(diff);
+    var ddayText = '';
+    if (diff > 0) ddayText = 'D-' + diff;
+    else if (diff === 0) ddayText = 'D-DAY';
+    else ddayText = 'D+' + Math.abs(diff);
+    if (el) el.textContent = ddayText;
+
+    /* v1.7.131 · 데뷔일 경과 일수: 데뷔일 2024-03-26 = 1일차, KST 오늘 자정 기준 (2026-12-20 = 1000일차) */
+    var debutEl = document.getElementById('debutDaysText');
+    var debutText = '';
+    if (debutEl) {
+      var debutDays = Math.floor((todayMidnight - Date.UTC(2024, 2, 26)) / 86400000) + 1;
+      if (debutDays >= 1) {
+        debutText = '데뷔 ' + debutDays + '일';
+        debutEl.textContent = debutText;
+        debutEl.setAttribute('data-days', String(debutDays));
+      }
+    }
+    var pill = document.getElementById('heroDdayPill');
+    if (pill && ddayText) {
+      pill.setAttribute('aria-label', '첫 단독 콘서트 ' + ddayText + (debutText ? ' · ' + debutText : ''));
+    }
   }
   updateDday();
+  setInterval(updateDday, 60000);
 
   function updateFreshness() {
     var lc = document.getElementById('lastChecked');
