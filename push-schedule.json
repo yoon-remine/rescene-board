@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2027-01-02T18:12:00+09:00",
+  "updatedAt": "2027-01-02T18:05:00+09:00",
   "note": "리센느 보드 웹 푸시 일정별 5분 전 알림 목록 (v1.7.119). Cloudflare Worker rescene-push의 Cron(매 1분)이 fireAt 이후 15분 안에 한 번만 발송합니다. 모든 항목은 optIn: true = 기본 꺼짐이며, 보드에서 그 일정의 ‘🔕 5분 전 알림’을 켠 사용자에게만 발송됩니다. (optIn: false 로 명시한 항목만 전체 구독자 브로드캐스트) 지난 항목은 지워도 되고, 남겨도 다시 울리지 않습니다.",
   "items": [
     {
@@ -46,15 +46,6 @@
       "body": "20:00 올림픽공원 올림픽홀 공연 시작해요.",
       "url": "/rescene-board/",
       "tag": "concert-seoul-d1"
-    },
-    {
-      "id": "cron-selftest-20270102-1816",
-      "fireAt": "2027-01-02T18:16:00+09:00",
-      "optIn": true,
-      "title": "cron selftest (임시 · 발송 대상 0명)",
-      "body": "1분 Cron·일정별 옵트인 동작 확인용 임시 항목입니다. 아무에게도 발송되지 않아야 정상입니다.",
-      "url": "/rescene-board/",
-      "tag": "cron-selftest"
     }
   ]
 }
