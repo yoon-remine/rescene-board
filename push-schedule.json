@@ -3,14 +3,6 @@
   "note": "리센느 보드 웹 푸시 예약 알림 목록. Cloudflare Worker rescene-push의 Cron(매 10분)이 fireAt 이후 30분 안에 한 번만 발송합니다. 지난 항목은 지워도 되고, 남겨도 다시 울리지 않습니다.",
   "items": [
     {
-      "id": "cron-selftest-20270102",
-      "fireAt": "2027-01-02T16:28:00+09:00",
-      "title": "cron selftest",
-      "body": "internal cron test (no subscribers)",
-      "url": "/rescene-board/",
-      "tag": "cron-selftest"
-    },
-    {
       "id": "20270102-junchamshi-431",
       "fireAt": "2027-01-02T22:40:00+09:00",
       "title": "📺 오늘 밤 11:10 전참시 431회!",
